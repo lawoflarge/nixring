@@ -5,7 +5,7 @@ Nixring: Spam Call Blocker for iOS (iPhone), iOS 17.0 or later.
 ## Free
 - Price: $0 to download and use.
 - Includes: spam and scam call blocking with a built-in, on-device blocklist of 80 known bad numbers, plus the first 10 numbers you add yourself. The free version shows advertising from Google.
-- No account, no sign-up, no tracking.
+- No account or sign-up. The free version shows ads.
 
 ## Nixring Pro
 - Price: optional subscription. $4.99 per week, or $29.99 per year.
