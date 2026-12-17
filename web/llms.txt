@@ -5,17 +5,17 @@
 ## App
 - [Block a number range with exceptions](https://nixring.vercel.app/block-number-ranges-iphone.html): A four-call simulation compares a single blocked number, a prefix rule and a whitelist exception. [German guide](https://nixring.vercel.app/de/nummernbereich-sperren-iphone.html).
 - [Download on the App Store](https://apps.apple.com/us/app/id6792562928): Free to download, iOS 17+, Utilities.
-- [Pricing](https://nixring.vercel.app/pricing.md): Free spam call blocking; optional Nixring Pro subscription ($4.99/week or $29.99/year).
+- [Pricing](https://nixring.vercel.app/pricing.md): Free call blocking with ads. The optional Pro subscription renews weekly or yearly. Apple shows the current local price before purchase.
 - [FAQ](https://nixring.vercel.app/#faq): Free blocker, how call blocking works, text filtering, privacy, cost, and setup.
 
 ## How it works
-- Spam call blocking: Nixring registers a Call Directory extension so iOS rejects known spam and scam numbers before your phone rings. The built-in on-device blocklist holds 80 numbers, and call blocking with it is free.
+- Spam call blocking: Nixring registers a Call Directory extension so iOS rejects known spam and scam numbers before your phone rings. The starter list has 80 exact entries. The free version also covers ten individual numbers you add.
 - Junk text filtering (Nixring Pro): a Message Filter extension routes junk and scam texts from unknown senders into the Junk folder, quietly and without a notification.
-- Nixring Pro also adds an auto-updating spam blocklist, a whitelist for real callers, prefix and range rules, unlimited blocked numbers, and full protection stats.
+- Nixring Pro removes ads and the ten-number limit. It adds list updates, a whitelist, and rules with one to five trailing digits. The combined list has a 300,000-entry cutoff for expanding rules.
 - Setup: open Nixring once, then enable it under Settings, Apps, Phone, Call Blocking and Identification; enable under Settings, Messages for junk-text filtering.
 
 ## Privacy
 - Matching runs locally. Optional app recommendations use aggregate view and open counts. The free version loads advertising from Google; Nixring Pro removes it.
-- Contacts, call history, and messages are never collected, uploaded, or sold. Nixring never asks for access to your contacts.
+- Nixring never requests your contacts or receives a call log. The optional message filter processes eligible texts on the iPhone. Only filter counts and a timestamp are saved locally.
 - [Privacy Policy](https://nixring.vercel.app/privacy.html)
 - Contact: levin.schwab@gmx.de

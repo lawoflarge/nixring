@@ -1,5 +1,6 @@
 /* The sample calls and rules share the same three digits. */
-.hero .wrap > h1 { max-width: 25ch; }
+.hero .wrap > h1 { max-width: 25ch; text-wrap: balance; letter-spacing: -.04em; line-height: 1.06; }
+.hero .wrap > .eyebrow { color: #9af6cd; }
 .hero .lede { max-width: 45rem; }
 .call-scene {
   --signal: #9af6cd;
@@ -64,10 +65,14 @@
   font-size: .92rem;
 }
 .call-desk { padding: clamp(1rem, 3vw, 1.7rem); }
-.call-desk .eyebrow { font-size: .69rem; line-height: 1.4; letter-spacing: .08em; }
 .call-desk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .call-desk legend { padding: 0; margin-bottom: .8rem; font-weight: 700; }
-.call-desk label { display: flex; align-items: center; gap: .7rem; min-height: 44px; cursor: pointer; }
+.call-desk label {
+  display: flex; align-items: center; gap: .7rem; min-height: 48px; cursor: pointer;
+  margin-bottom: 5px; border: 1px solid var(--line); border-radius: 10px;
+  padding: .5rem .7rem; line-height: 1.3;
+}
+.call-desk label:has(:checked) { border-color: var(--signal); background: var(--panel); }
 .call-desk label:hover { color: var(--brand-soft); }
 .call-desk label b { margin-left: auto; color: var(--ink-2); font-size: .81rem; }
 .call-desk input {
@@ -96,7 +101,7 @@
 .call-disclosure { margin-top: .9rem; color: var(--ink-3); font-size: .91rem; max-width: 43rem; }
 .call-guidance { display: flex; align-items: center; flex-wrap: wrap; gap: 2.25rem; }
 .call-guidance > div { flex: 1 0 min(100%, 23rem); }
-.call-guidance img { margin: auto; border-radius: 1.6rem; width: 13rem; height: auto; }
+.call-guidance .full-shot { margin: auto; width: min(70vw, 252px); box-shadow: 0 0 0 1px #415570, 0 15px 30px #0005; }
 @media (max-width: 49rem) {
   .call-scene { grid-template-columns: minmax(0, 1fr); }
   .line-stage { padding: 1.75rem .75rem; }
@@ -107,7 +112,7 @@
     align-items: center;
     padding: .9rem .65rem;
     border-radius: 1.75rem;
-    transform: perspective(700px) rotateY(10deg) rotate(-4deg);
+    transform: none;
   }
   .handset::before, .handset::after { display: none; }
   .handset svg { grid-column: 1; grid-row: 1 / 4; width: 100%; margin: 0; }
@@ -115,6 +120,9 @@
   .handset b { font-size: .96rem; }
 }
 @media (max-width: 26rem) {
+  .call-desk { padding-inline: .8rem; }
+  .call-desk label { font-size: .96rem; gap: .5rem; }
+  .call-desk label b { flex: none; }
   .call-desk li { grid-template-columns: 1fr auto; line-height: 1.4; }
   .call-desk li .mono { grid-row: 2; font-size: .8rem; }
   .call-desk li strong { grid-column: 2; grid-row: 1 / 3; }

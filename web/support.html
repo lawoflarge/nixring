@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Support & FAQ | Nixring</title>
 <meta name="description" content="Nixring support and FAQ: how to enable the Call Directory extension, how blocking works, and how to manage your subscription.">
@@ -27,13 +29,14 @@
   header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
     background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--border)}
   .nav-inner{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;align-items:center;
-    justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
+    justify-content:space-between;min-height:64px;flex-wrap:wrap}
+  .brand{display:flex;white-space:nowrap;flex:none;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
   .brand:hover{text-decoration:none}
   .brand img{width:34px;height:34px;border-radius:9px}
   .nav-links{display:flex;gap:24px;font-size:15px;color:var(--muted);font-weight:500}
   .nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--text);text-decoration:none}
-  @media(max-width:560px){.nav-links{display:none}}
+  @media(max-width:560px){.nav-links{gap:16px}.nav-links a:first-child{display:none}}
+  @media(max-width:370px){.nav-links a:nth-child(2){display:none}}
   .doc{padding:56px 0 72px}
   .doc h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;font-weight:800;margin-bottom:8px}
   .sub{color:var(--muted);font-size:17px;margin-bottom:36px}
@@ -61,6 +64,10 @@
   .foot-links{display:flex;gap:22px;font-size:15px;flex-wrap:wrap}
   .foot-links a{color:var(--muted)}.foot-links a:hover{color:var(--text);text-decoration:none}
   .copy{color:var(--muted);font-size:14px;margin-top:18px;text-align:center;width:100%}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px}
+  .doc{overflow-wrap:anywhere}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+  @media(prefers-color-scheme:light){:root{--accent:#006498}}
 </style>
 <!-- aso:head:start -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -68,7 +75,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#48D8F8">
+<meta name="theme-color" content="#070a13">
 <meta name="apple-itunes-app" content="app-id=6792562928, app-argument=https://nixring.vercel.app/support.html">
 <link rel="canonical" href="https://nixring.vercel.app/support.html">
 <meta property="og:type" content="website">
@@ -86,7 +93,7 @@
 <body>
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/"><img src="/logo-512.png" alt="Nixring logo">Nixring</a>
+    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="34" height="34">Nixring</a>
     <nav class="nav-links">
       <a href="/">Home</a>
       <a href="/privacy.html">Privacy</a>
@@ -112,7 +119,8 @@
       </ol>
     </div>
 
-    <h2>Enable text (SMS) filtering</h2>
+    <h2>Enable text filtering with Nixring Pro</h2>
+    <p>In Nixring, turn on <strong>Junk text filter</strong>. Then select Nixring as your SMS filter in iPhone Settings. Menu names can vary by iOS version.</p>
     <div class="steps-card">
       <ol>
         <li>Open <strong>Settings</strong> → <strong>Apps</strong> → <strong>Messages</strong>.</li>
@@ -120,13 +128,13 @@
         <li>Under <strong>SMS Filtering</strong>, select <strong>Nixring</strong>.</li>
       </ol>
     </div>
-    <p>Filtered texts from unknown senders are moved to a separate <strong>Junk</strong> tab in Messages, and you won't get a notification for them.</p>
+    <p>Check the <strong>Junk</strong> folder in Messages for texts that were sorted there by mistake. Nixring cannot read the iOS filter selection, so check it in Settings if filtering stops.</p>
 
     <h2>Frequently asked questions</h2>
 
     <div class="faq">
       <h3>How does Nixring block spam?</h3>
-      <p>Nixring hands iOS a list of known spam and scam numbers through Apple's Call Directory and Message Filter extensions. iOS then blocks matching calls and filters matching texts automatically. The app itself does not need to be running.</p>
+      <p>Apple’s Call Directory checks incoming calls against the list that Nixring supplies. Separately, the optional Pro message filter checks eligible texts from unknown senders for suspicious wording and links on your iPhone.</p>
     </div>
     <div class="faq">
       <h3>Nixring doesn't appear under Call Blocking &amp; Identification.</h3>
@@ -138,11 +146,11 @@
     </div>
     <div class="faq">
       <h3>Will Nixring block my real contacts or important calls?</h3>
-      <p>No. Nixring only blocks numbers on its spam blocklist. Numbers in your contacts and legitimate callers are unaffected.</p>
+      <p>A legitimate number can match your list or a range rule. Nixring doesn’t check your contacts. Remove a number you blocked by mistake, narrow the range, or add a trusted number to Whitelist in Pro. <a href="/block-number-ranges-iphone.html">Try four fictional calls</a> to see which numbers a rule affects.</p>
     </div>
     <div class="faq">
       <h3>Does Nixring send my data anywhere?</h3>
-      <p>Never. Call and message matching run on your iPhone. Ads, recommendations, and list updates can use the internet. See our <a href="/privacy.html">Privacy Policy</a> for full details.</p>
+      <p>Call and message matching run on your iPhone. Google ads in the free version, optional app recommendations, Pro list updates, and App Store purchases use the internet. See our <a href="/privacy.html">Privacy Policy</a> for details.</p>
     </div>
 
     <h2>Manage your subscription</h2>

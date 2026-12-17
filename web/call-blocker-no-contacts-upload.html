@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Call Blocker for iPhone That Never Asks for Contacts | Nixring</title>
 <meta name="description" content="How iOS call blocking really works: the app publishes a list, iOS does the blocking, and the extension is never told a call happened. What Nixring asks for and what it gives up.">
@@ -27,7 +29,7 @@
       "name": "Does Nixring ask for contacts access?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The app declares no contacts usage description and contains no code that reads the address book, so iOS never shows the permission prompt. The only usage description the app declares is the tracking prompt required for advertising in the free version."
+        "text": "No. Nixring uses a number list stored on your iPhone. The app does not request access to Contacts."
       }
     },
     {
@@ -43,7 +45,7 @@
       "name": "Does anything leave the phone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In Nixring Pro, one request for a public JSON file that everyone downloads identically, which carries nothing about you. In the free version the Google advertising SDK also communicates, and the App Store privacy label reflects that with identifiers and usage data used for tracking. Neither path can carry your contacts, your calls or your messages, because the app never has them."
+        "text": "The free app loads Google ads. Pro list updates fetch a public file. Optional recommendations and App Store purchases also use the network. Your contacts, incoming calls, and message contents are never uploaded by Nixring."
       }
     }
   ]
@@ -55,7 +57,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#48D8F8">
+<meta name="theme-color" content="#070a13">
 <meta name="apple-itunes-app" content="app-id=6792562928, app-argument=https://nixring.vercel.app/call-blocker-no-contacts-upload.html">
 <link rel="canonical" href="https://nixring.vercel.app/call-blocker-no-contacts-upload.html">
 <meta property="og:type" content="website">
@@ -74,7 +76,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap">
-      <a class="mark" href="/"><img src="/favicon-48.png" alt="Nixring app icon" width="28" height="28">Nixring</a>
+      <a class="mark" href="/"><img src="/apple-touch-icon.png" alt="" width="34" height="34">Nixring</a>
       <nav class="topnav" aria-label="Main">
         <a href="/free-spam-call-blocker-iphone.html">Free tier</a>
         <a href="/block-spam-texts-iphone.html">Spam texts</a>
@@ -84,16 +86,24 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <h1>A call blocker that never asks for your contacts</h1>
-        <p class="lede">Every spam blocker on iPhone runs inside the same permission model. The difference between them is which parts they ask for. This page walks through what Nixring asks for, which is close to nothing, and what that costs.</p>
-        <div class="cta">
-        <a class="aso-badge" data-aso-cta="hero-privacy" href="https://apps.apple.com/app/id6792562928?ct=hero-privacy&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55" loading="lazy"></a>
-        <p class="cta-note">Free download. No account, no sign up, no permission prompt for contacts.</p>
+    <section class="hero spectrum inbound">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Privacy guide</p>
+          <h1>A call blocker without <span class="hl">contact access</span></h1>
+          <p class="lede">Your address book stays out of the setup. Nixring sends a list of numbers to iOS on your phone. It never receives a call log.</p>
+          <div class="cta">
+            <a class="aso-badge" data-aso-cta="hero-privacy" href="https://apps.apple.com/app/id6792562928?ct=hero-privacy&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55"></a>
+            <a class="entry-link" href="/privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="cta-note">Free call blocking with ads. Pro removes ads.</p>
+        </div>
+        <figure class="receiver">
+          <a class="full-shot" href="/shots/06.webp"><img src="/shots/06-560.webp" srcset="/shots/06-560.webp 560w, /shots/06-840.webp 840w" sizes="(min-width: 811px) 310px, (max-width: 393px) 66vw, 260px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="Nixring Pro Settings with controls for list updates, link filtering, privacy, and support."></a>
+          <figcaption>Pro preview · Choose whether to download list updates.</figcaption>
+        </figure>
       </div>
-      </div>
-    </section>
+      </section>
 
     <section>
       <div class="wrap narrow">
@@ -102,7 +112,7 @@
         <p>It is easy to assume a blocker watches your calls. On iPhone it cannot. Apple hands third-party apps a publishing interface, not a monitoring one.</p>
         <ol class="steps">
           <li><h3>iOS starts the extension</h3><p>When you switch the app on in Settings, or when it asks for a reload, iOS launches the Call Directory extension in its own sandbox.</p></li>
-          <li><h3>It reads a file and hands over numbers</h3><p>The extension opens a JSON file in the app's shared container, builds the two sorted lists iOS requires, one for blocking and one for labelling, and passes them across. It makes no network request.</p></li>
+          <li><h3>It reads a file and hands over numbers</h3><p>The extension opens a JSON file in the app's shared container, builds the two sorted lists iOS requires, one for blocking and one for labeling, and passes them across. It makes no network request.</p></li>
           <li><h3>iOS takes over and the extension ends</h3><p>From then on iOS matches incoming calls itself. The extension is not woken for a call, receives no callback, and is told nothing about what happened.</p></li>
         </ol>
         <p>That is why there is no call history in the app, and why the shield screen counts numbers rather than blocked calls. There is nothing to count, because nothing is ever reported back.</p>
@@ -115,11 +125,11 @@
         <h2>What the app asks for, and what it does not</h2>
         <ul class="checks minus">
           <li><strong>Contacts.</strong> Never requested. The app declares no contacts usage description and contains no address book code, so the prompt never appears.</li>
-          <li><strong>Microphone, calls, call history.</strong> Never requested. No iOS API offers them to a blocker in the first place.</li>
+          <li><strong>Microphone, calls, call history.</strong> Nixring never requests them.</li>
           <li><strong>Location.</strong> Never requested.</li>
           <li><strong>Notifications.</strong> Not needed. The blocking is done by iOS and stays silent.</li>
         </ul>
-        <p>One prompt does appear in the free version: the tracking prompt that Apple requires before an advertising SDK may use the advertising identifier. That is the honest cost of a free tier funded by ads, and it is visible on the App Store privacy label as identifiers and usage data used to track you. Nixring Pro removes the advertising.</p>
+        <p>The free app includes Google ads and may request permission for tracking. You can decline tracking. Pro removes the ads. Both versions include optional app recommendations, which use aggregate counts of views and opens.</p>
         <div class="note">
           <p><strong>Neither version has an account.</strong> There is no sign up, no email, no password and no server holding a profile. Nixring Pro is unlocked through your App Store purchase, which the app checks with Apple rather than with a service of its own.</p>
         </div>
@@ -150,7 +160,7 @@
         </div>
         <div>
           <h3>Does Nixring ask for contacts access?</h3>
-          <p>No. The app declares no contacts usage description and contains no code that reads the address book, so iOS never shows the permission prompt. The only usage description the app declares is the tracking prompt required for advertising in the free version.</p>
+          <p>No. Nixring uses a number list stored on your iPhone. The app does not request access to Contacts.</p>
         </div>
         <div>
           <h3>What does the Call Directory extension see?</h3>
@@ -158,7 +168,7 @@
         </div>
         <div>
           <h3>Does anything leave the phone?</h3>
-          <p>In Nixring Pro, one request for a public JSON file that everyone downloads identically, which carries nothing about you. In the free version the Google advertising SDK also communicates, and the App Store privacy label reflects that with identifiers and usage data used for tracking. Neither path can carry your contacts, your calls or your messages, because the app never has them.</p>
+          <p>The free app loads Google ads. Pro list updates fetch a public file. Optional recommendations and App Store purchases also use the network. Your contacts, incoming calls, and message contents are never uploaded by Nixring.</p>
         </div>
       </div>
         <p><a href="/">Back to the Nixring home page</a></p>
@@ -212,21 +222,6 @@
       <p class="legal">Copyright 2026 Levin Schwab. Nixring is not affiliated with Apple Inc. App Store is a trademark of Apple Inc. Truecaller, RoboKiller, Hiya and YouMail are trademarks of their respective owners and are named here only to compare products.</p>
     </div>
   </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js" referrerpolicy="no-referrer"></script>
 </body>
 </html>
