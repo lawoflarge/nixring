@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nummernbereich auf dem iPhone sperren mit Ausnahme | Nixring</title>
 <meta name="description" content="Vier erfundene Anrufe zeigen, welche Nummern eine Regel sperrt. Teste, wie du mit Nixring Pro einen wichtigen Rückruf durchlässt.">
@@ -60,7 +62,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#48D8F8">
+<meta name="theme-color" content="#070a13">
 <meta name="apple-itunes-app" content="app-id=6792562928, app-argument=https://nixring.vercel.app/de/nummernbereich-sperren-iphone.html">
 <link rel="canonical" href="https://nixring.vercel.app/de/nummernbereich-sperren-iphone.html">
 <meta property="og:type" content="website">
@@ -79,7 +81,7 @@
   <a class="skip" href="#main">Zum Inhalt</a>
   <header class="topbar">
     <div class="wrap">
-      <a class="mark" href="/"><img src="/favicon-48.png" alt="" width="28" height="28">Nixring</a>
+      <a class="mark" href="/"><img src="/apple-touch-icon.png" alt="" width="34" height="34">Nixring</a>
       <nav class="topnav" aria-label="Navigation">
         <a href="/block-number-ranges-iphone.html" lang="en" hreflang="en">English</a>
         <a href="/free-spam-call-blocker-iphone.html" lang="en">Free tier</a>
@@ -90,6 +92,7 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
+        <p class="eyebrow">Vier erfundene Anrufe</p>
         <h1>Einen Nummernbereich auf dem iPhone sperren. <span class="hl">Mit einer Ausnahme.</span></h1>
         <p class="lede">Du wartest auf einen Rückruf aus der Fahrradwerkstatt. Zwei Werbenummern fangen genauso an. Wie sperrst du beide, ohne den Rückruf zu verpassen?</p>
         <div id="call-example" class="call-scene" data-stop="Gesperrt" data-pass="Kommt durch" data-missed="true">
@@ -113,7 +116,6 @@
             </div>
           </div>
           <div class="call-desk">
-            <p class="eyebrow">Vier erfundene Anrufe</p>
             <fieldset hidden>
               <legend>Welche Regel wählst du?</legend>
               <label><input type="radio" name="rule" value="one" data-explanation="Eine Werbenummer ist gesperrt. Die Werkstatt kommt durch, die zweite Werbenummer allerdings auch.">Nur 4213 sperren<b>Gratis</b></label>
@@ -150,7 +152,7 @@
               <p>Aktiviere Nixring in den iPhone-Einstellungen zum Blockieren und Identifizieren von Anrufen. Schalte in der App „Spam call blocking“ ein. Die Endung 4231 liegt außerhalb der Regel.</p></li>
           </ol>
         </div>
-        <img src="/shots/04.webp" width="221" height="480" loading="lazy" alt="Nixring mit den Reitern Numbers, Whitelist und Rules unter Blocklist">
+        <a class="full-shot" href="/shots/04.webp"><img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w" sizes="(max-width: 360px) 70vw, 252px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro · Rules · Trailing digits 1 (10 numbers)"></a>
       </div>
     </section>
     <section>
@@ -178,19 +180,6 @@
       <p>© 2026 Levin Schwab</p>
     </div>
   </footer>
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js" referrerpolicy="no-referrer"></script>
 </body>
 </html>

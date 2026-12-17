@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy | Nixring</title>
-<meta name="description" content="Nixring privacy policy: On-device spam blocking, no contacts or messages uploaded, no accounts; advertising and aggregate recommendation counts. Effective 2026-10-11.">
+<meta name="description" content="How Nixring handles local call blocking, SMS filtering, ads, app recommendations, and website analytics. Effective December 17, 2026.">
 
 <style>
   :root{
@@ -27,13 +29,14 @@
   header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
     background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--border)}
   .nav-inner{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;align-items:center;
-    justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
+    justify-content:space-between;min-height:64px;flex-wrap:wrap}
+  .brand{display:flex;white-space:nowrap;flex:none;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--text)}
   .brand:hover{text-decoration:none}
   .brand img{width:34px;height:34px;border-radius:9px}
   .nav-links{display:flex;gap:24px;font-size:15px;color:var(--muted);font-weight:500}
   .nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--text);text-decoration:none}
-  @media(max-width:560px){.nav-links{display:none}}
+  @media(max-width:560px){.nav-links{gap:16px}.nav-links a:first-child{display:none}}
+  @media(max-width:370px){.nav-links a:nth-child(2){display:none}}
   .doc{padding:56px 0 72px}
   .doc h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;font-weight:800;margin-bottom:8px}
   .eff{color:var(--muted);font-size:15px;margin-bottom:36px}
@@ -51,6 +54,10 @@
   .foot-links{display:flex;gap:22px;font-size:15px;flex-wrap:wrap}
   .foot-links a{color:var(--muted)}.foot-links a:hover{color:var(--text);text-decoration:none}
   .copy{color:var(--muted);font-size:14px;margin-top:18px;text-align:center;width:100%}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px}
+  .doc{overflow-wrap:anywhere}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+  @media(prefers-color-scheme:light){:root{--accent:#006498}}
 </style>
 <!-- aso:head:start -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -58,7 +65,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#48D8F8">
+<meta name="theme-color" content="#070a13">
 <meta name="apple-itunes-app" content="app-id=6792562928, app-argument=https://nixring.vercel.app/privacy.html">
 <link rel="canonical" href="https://nixring.vercel.app/privacy.html">
 <meta property="og:type" content="website">
@@ -76,7 +83,7 @@
 <body>
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/"><img src="/logo-512.png" alt="Nixring logo">Nixring</a>
+    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="34" height="34">Nixring</a>
     <nav class="nav-links">
       <a href="/">Home</a>
       <a href="/support.html">Support</a>
@@ -88,7 +95,7 @@
 <main class="doc">
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="eff">Effective 11 October 2026</p>
+    <p class="eff">Effective December 17, 2026</p>
 
     <div class="callout">
       <p>Short version: the blocking runs entirely on your device. Your contacts, calls and messages are never collected, uploaded or sold, and there is no account. The free version shows advertising from Google; Nixring Pro removes it. Blocklist updates and optional app recommendations also use a connection as described below.</p>
@@ -102,16 +109,17 @@
     <ul>
       <li>We do <strong>not</strong> collect, store, or transmit your contacts.</li>
       <li>We do <strong>not</strong> collect your call history or the phone numbers that call or text you.</li>
-      <li>We do <strong>not</strong> read the content of your calls or messages.</li>
+      <li>We do <strong>not</strong> receive call audio or message content. The optional SMS filter processes eligible messages on your iPhone.</li>
       <li>We do <strong>not</strong> use third-party data brokers, and neither the Call Directory extension nor the Message Filter extension contains any advertising or analytics code. Advertising in the free version of the app is described in section 6.</li>
       <li>We do <strong>not</strong> require an account, email address, or login.</li>
     </ul>
 
     <h2>3. How blocking works on-device</h2>
-    <p>Nixring uses Apple's <strong>Call Directory</strong> and <strong>Message Filter</strong> extensions. Nixring provides iOS with a blocklist of known spam and scam numbers, and iOS itself performs the blocking. This all happens locally on your device inside Apple's secure system framework. The numbers that call or text you are handled by iOS and are never seen by us or sent anywhere.</p>
+    <p>Nixring supplies a list of numbers to Apple’s <strong>Call Directory</strong>. iOS matches incoming calls against the list without reporting each call to Nixring.</p>
+    <p>When you enable text filtering with Pro, iOS can send a message from an unknown sender to Nixring’s <strong>Message Filter</strong> extension on your device. It checks the message locally and returns a classification. The extension does not save or upload the sender or message body.</p>
 
     <h2>4. Data stored on your device</h2>
-    <p>The spam blocklist and your app settings (for example, which categories you have enabled) are stored locally on your iPhone. This data stays on your device and is removed when you delete the app. It is never uploaded.</p>
+    <p>Your lists, rules, preferences, and filter statistics stay on your iPhone. Statistics include counts of messages classified as junk or promotions and the time a message was last filtered. They do not include the text or sender.</p>
 
     <h2>5. Subscriptions and payments</h2>
     <p>Nixring offers an optional auto-renewing subscription. All purchases and subscription management are handled by <strong>Apple's App Store and StoreKit</strong>. We never see or store your payment details. Apple's handling of your purchase is governed by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
@@ -128,10 +136,11 @@
 
     <h2>7. Blocklist updates and this website</h2>
     <p>With Nixring Pro the app downloads one public file, <a href="https://nixring.vercel.app/blocklist.json">blocklist.json</a>, to refresh the spam list. Every user downloads the same file without an account or persistent user identifier. The hosting provider necessarily receives an IP address to deliver the file and secure the service.</p>
-    <p>The marketing pages of this website use <strong>Vercel Web Analytics</strong>, which counts page views and clicks on the App Store link without cookies and without building a profile of you. The privacy, support and terms pages carry no measurement at all.</p>
+    <p>Our marketing pages and guides use <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener noreferrer">Vercel Web Analytics</a> to count visitors, page views, and App Store clicks without cookies. Vercel uses a temporary hash to estimate unique visitors and discards the session after 24 hours. Reports can include the referring site, browser, device type, and approximate location.</p>
+    <p>We remove query strings and fragments from the page URL sent to Analytics. App Store click events include the page path and the link placement. The <a href="/block-number-ranges-iphone.html">sample call exercise</a> runs with fictional data in your browser. It sends no rule choices or outcomes to Analytics. The privacy, support, and terms pages do not load Analytics.</p>
 
     <h2>8. Children's privacy</h2>
-    <p>Nixring does not knowingly collect information from children. The app has no account, asks for no personal details, and never reads your contacts, calls or messages. Advertising in the free version is described in section 6; Nixring Pro removes it. Optional recommendations use aggregate counts as described above.</p>
+    <p>Nixring does not knowingly collect information from children. The app requires no account and matching takes place on your iPhone. Section 6 describes ads in the free version. Nixring Pro removes those ads. Optional recommendations use the aggregate counts described above.</p>
 
     <h2>9. Changes to this policy</h2>
     <p>If this policy ever changes, we will update this page and revise the effective date above. Material changes will be reflected in an app update.</p>

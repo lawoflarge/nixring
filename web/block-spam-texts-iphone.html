@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Stop Spam Texts on iPhone: Apple's Filter and Beyond | Nixring</title>
 <meta name="description" content="Switch on Filter Unknown Senders first, then decide whether a message filter extension is worth it. What each one reaches, and the three things no SMS filter on iPhone can do.">
@@ -35,7 +37,7 @@
       "name": "Does Nixring read my text messages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "iOS hands the extension the sender and body of a single message from an unknown sender, in a sandbox with no network access, asks for a verdict, and discards it. Nixring stores nothing and sends nothing. Messages from people already in your Messages history are never shown to any filter extension at all."
+        "text": "Nixring’s extension checks the sender and message body on your iPhone when iOS routes a text from an unknown sender to the filter. It stores only classification counts and the time of the last filtered message. It never uploads or saves the sender or message body."
       }
     },
     {
@@ -43,7 +45,7 @@
       "name": "Is text filtering free in Nixring?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Junk and scam text filtering is part of Nixring Pro at 4.99 US dollars per week or 29.99 US dollars per year. Spam call blocking with the built-in list is free."
+        "text": "No. Text filtering requires Nixring Pro, available weekly or yearly. Apple shows the current local price before you subscribe. Call blocking with the built-in list is free."
       }
     }
   ]
@@ -55,7 +57,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#48D8F8">
+<meta name="theme-color" content="#070a13">
 <meta name="apple-itunes-app" content="app-id=6792562928, app-argument=https://nixring.vercel.app/block-spam-texts-iphone.html">
 <link rel="canonical" href="https://nixring.vercel.app/block-spam-texts-iphone.html">
 <meta property="og:type" content="website">
@@ -74,7 +76,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap">
-      <a class="mark" href="/"><img src="/favicon-48.png" alt="Nixring app icon" width="28" height="28">Nixring</a>
+      <a class="mark" href="/"><img src="/apple-touch-icon.png" alt="" width="34" height="34">Nixring</a>
       <nav class="topnav" aria-label="Main">
         <a href="/free-spam-call-blocker-iphone.html">Free tier</a>
         <a href="/block-spam-texts-iphone.html">Spam texts</a>
@@ -84,16 +86,24 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <h1>How to stop spam texts on iPhone</h1>
-        <p class="lede">Start with the switch Apple already gave you. If that is not enough, a message filter sorts by content instead of by sender. Here is what each one can and cannot reach.</p>
-        <div class="cta">
-        <a class="aso-badge" data-aso-cta="hero-sms" href="https://apps.apple.com/app/id6792562928?ct=hero-sms&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55" loading="lazy"></a>
-        <p class="cta-note">Junk text filtering is part of Nixring Pro. Free download to start.</p>
+    <section class="hero spectrum inbound">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">SMS filtering</p>
+          <h1>How to stop <span class="hl">spam texts on iPhone</span></h1>
+          <p class="lede">Start with the controls in Messages. If you also want eligible texts from unknown senders checked for suspicious links and phrases, Nixring Pro can filter them on your iPhone.</p>
+          <div class="cta">
+            <a class="aso-badge" data-aso-cta="hero-sms" href="https://apps.apple.com/app/id6792562928?ct=hero-sms&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55"></a>
+            <a class="entry-link" href="/support.html">See setup instructions <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="cta-note">SMS filtering requires Pro. Free call blocking includes ads.</p>
+        </div>
+        <figure class="receiver">
+          <a class="full-shot" href="/shots/05.webp"><img src="/shots/05-560.webp" srcset="/shots/05-560.webp 560w, /shots/05-840.webp 840w" sizes="(min-width: 811px) 310px, (max-width: 393px) 66vw, 260px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="Example Protection status screen with the call blocking and SMS filter diagnostics in Pro."></a>
+          <figcaption>Pro preview · The status and entry count are examples. Verify the SMS filter in iPhone Settings.</figcaption>
+        </figure>
       </div>
-      </div>
-    </section>
+      </section>
 
     <section>
       <div class="wrap narrow">
@@ -106,7 +116,7 @@
         </ol>
         <p>For many people this is the whole answer, and it is free. Try it for a week before paying anyone for anything.</p>
         <div class="note limit">
-          <p><strong>What it will not do.</strong> It sorts by who sent the message, not by what the message says. A parcel delivery scam and a real two-factor code from a bank both come from unknown senders, so both land in the same pile. And once you reply to a number even once, its later messages come straight back to your inbox.</p>
+          <p><strong>Check the unknown sender list.</strong> Both a delivery scam and a legitimate bank message can come from an unfamiliar sender. Sender filtering alone cannot tell you whether the text is trustworthy.</p>
         </div>
       </div>
     </section>
@@ -115,7 +125,7 @@
       <div class="wrap narrow">
         <p class="eyebrow">Step two</p>
         <h2>What a message filter extension does differently</h2>
-        <p>iOS lets one app at a time act as an SMS filter. When a message arrives from a sender you have never written to, iOS passes the sender and the body to that app inside a sandbox, waits for one of three verdicts, and then files the message. Nixring answers with junk, promotion, or leave it alone.</p>
+        <p>When iOS sends an eligible text from an unknown sender to the Nixring Pro filter, the extension checks the message on your iPhone and returns a classification. It can flag junk or a promotion, or let the message through.</p>
         <p>The classifier runs offline and looks at three things:</p>
         <ul class="checks">
           <li><strong>28 scam phrases.</strong> The wording that carries a smishing attempt, such as asking you to verify an account, warning that a parcel could not be delivered, or announcing a prize.</li>
@@ -133,9 +143,9 @@
     <section>
       <div class="wrap narrow">
         <p class="eyebrow">Limits worth knowing before you pay</p>
-        <h2>Three things no SMS filter on iPhone can do</h2>
+        <h2>Three limits of Nixring’s SMS filter</h2>
         <ul class="checks minus">
-          <li>It never sees messages from senders already in your Messages history. iOS only routes unknown senders to a filter.</li>
+          <li>The extension can only check messages that iOS routes to it from unknown senders.</li>
           <li>It cannot delete a message, reply to it, or report it to a carrier. The only outcome is which folder the message lands in.</li>
           <li>It cannot learn from your corrections, because it is never told whether its verdict was right.</li>
         </ul>
@@ -158,11 +168,11 @@
         </div>
         <div>
           <h3>Does Nixring read my text messages?</h3>
-          <p>iOS hands the extension the sender and body of a single message from an unknown sender, in a sandbox with no network access, asks for a verdict, and discards it. Nixring stores nothing and sends nothing. Messages from people already in your Messages history are never shown to any filter extension at all.</p>
+          <p>Nixring’s extension checks the sender and message body on your iPhone when iOS routes a text from an unknown sender to the filter. It stores only classification counts and the time of the last filtered message. It never uploads or saves the sender or message body.</p>
         </div>
         <div>
           <h3>Is text filtering free in Nixring?</h3>
-          <p>No. Junk and scam text filtering is part of Nixring Pro at 4.99 US dollars per week or 29.99 US dollars per year. Spam call blocking with the built-in list is free.</p>
+          <p>No. Text filtering requires Nixring Pro, available weekly or yearly. Apple shows the current local price before you subscribe. Call blocking with the built-in list is free.</p>
         </div>
       </div>
         <p><a href="/">Back to the Nixring home page</a></p>
@@ -216,21 +226,6 @@
       <p class="legal">Copyright 2026 Levin Schwab. Nixring is not affiliated with Apple Inc. App Store is a trademark of Apple Inc. Truecaller, RoboKiller, Hiya and YouMail are trademarks of their respective owners and are named here only to compare products.</p>
     </div>
   </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js" referrerpolicy="no-referrer"></script>
 </body>
 </html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 680" fill="none">
+  <defs>
+    <linearGradient id="wave">
+      <stop stop-color="#46dfff" stop-opacity="0"/>
+      <stop offset=".19" stop-color="#44e5fe"/>
+      <stop offset=".49" stop-color="#609eff"/>
+      <stop offset=".76" stop-color="#6b95ff"/>
+      <stop offset="1" stop-color="#5792ff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="trace" d="M0 308C108 308 105 68 179 70S277 534 352 526S459 148 531 159S612 501 760 450"/>
+    <g id="ribbon" stroke="url(#wave)" stroke-width="1.5">
+      <use xlink:href="#trace"/>
+      <use xlink:href="#trace" transform="translate(0 12)"/>
+      <use xlink:href="#trace" transform="translate(0 24)"/>
+      <use xlink:href="#trace" transform="translate(0 36)"/>
+      <use xlink:href="#trace" transform="translate(0 48)"/>
+    </g>
+  </defs>
+  <g transform="rotate(-14 380 340)">
+    <use xlink:href="#ribbon" opacity=".33"/>
+    <use xlink:href="#ribbon" transform="translate(0 60)" opacity=".65"/>
+    <use xlink:href="#ribbon" transform="translate(0 120)" opacity=".95"/>
+  </g>
+  <circle cx="380" cy="340" r="258" stroke="#54d6ff" stroke-opacity=".3" stroke-dasharray="1 11" stroke-width="17"/>
+  <circle cx="380" cy="340" r="233" stroke="#54d6ff" stroke-opacity=".32"/>
+  <g fill="#80ffe5">
+    <circle cx="147" cy="340" r="5"/>
+    <circle cx="147" cy="340" r="13" fill-opacity=".18"/>
+    <circle cx="613" cy="340" r="5"/>
+    <circle cx="613" cy="340" r="13" fill-opacity=".18"/>
+  </g>
+</svg>

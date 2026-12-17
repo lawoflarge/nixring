@@ -1,18 +1,18 @@
 # Nixring Pricing
 
-Nixring: Spam Call Blocker for iOS (iPhone), iOS 17.0 or later.
+Nixring is available for iPhone with iOS 17 or later.
 
 ## Free
-- Price: $0 to download and use.
-- Includes: spam and scam call blocking with a built-in, on-device blocklist of 80 known bad numbers, plus the first 10 numbers you add yourself. The free version shows advertising from Google.
-- No account or sign-up. The free version shows ads.
+- Download Nixring for free and turn on call blocking in iPhone Settings.
+- The starter list covers 80 exact numbers. You can add 10 individual numbers.
+- The free app includes Google ads. No account is required.
 
 ## Nixring Pro
-- Price: optional subscription. $4.99 per week, or $29.99 per year.
-- Either plan grants Pro; both auto-renew unless canceled at least 24 hours before the end of the current period, and can be managed or canceled any time in App Store settings.
-- Unlocks: junk and scam text filtering, an auto-updating spam blocklist, a whitelist for real callers, prefix and range call rules, unlimited blocked numbers, and full protection stats.
+- On December 17, 2026, the [U.S. App Store](https://apps.apple.com/us/app/id6792562928) listed Nixring Pro Weekly at $4.99 and Nixring Pro Yearly at $29.99.
+- Choose a weekly or yearly subscription. Apple’s purchase sheet shows the current local price, billing period, and any eligible offer before you confirm.
+- Both plans renew automatically unless canceled at least 24 hours before the current period ends. Manage subscriptions in your Apple Account settings.
+- Pro removes Google ads and the ten-number limit. It adds filtering for texts from unknown senders, optional list updates, exceptions for trusted callers, and fixed-length range rules.
 
 ## Notes
-- Spam call blocking with the built-in blocklist is free; Nixring Pro is optional.
-- Prices are set in USD; the App Store shows local-currency equivalents.
-- Source of truth: https://apps.apple.com/us/app/id6792562928
+- A range can generate between 10 and 100,000 candidate numbers. Expansion stops when the combined list reaches 300,000 distinct blocked numbers.
+- [Nixring on the App Store](https://apps.apple.com/us/app/id6792562928)

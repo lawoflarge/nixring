@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Block a Number Range on iPhone With Exceptions | Nixring</title>
 <meta name="description" content="Try four fictional calls. See which numbers a prefix rule blocks, what slips through, and how to keep one important callback with Nixring Pro.">
@@ -60,7 +62,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#48D8F8">
+<meta name="theme-color" content="#070a13">
 <meta name="apple-itunes-app" content="app-id=6792562928, app-argument=https://nixring.vercel.app/block-number-ranges-iphone.html">
 <link rel="canonical" href="https://nixring.vercel.app/block-number-ranges-iphone.html">
 <meta property="og:type" content="website">
@@ -79,7 +81,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap">
-      <a class="mark" href="/"><img src="/favicon-48.png" alt="" width="28" height="28">Nixring</a>
+      <a class="mark" href="/"><img src="/apple-touch-icon.png" alt="" width="34" height="34">Nixring</a>
       <nav class="topnav" aria-label="Main">
         <a href="/de/nummernbereich-sperren-iphone.html" lang="de" hreflang="de">Deutsch</a>
         <a href="/free-spam-call-blocker-iphone.html" lang="en">Free tier</a>
@@ -90,6 +92,7 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
+        <p class="eyebrow">Four fictional calls</p>
         <h1>Block a number range on iPhone. <span class="hl">Keep the call you want.</span></h1>
         <p class="lede">You’re waiting for the bike shop to call. Two sales lines share its prefix. Can you block both and still hear when your bike is ready?</p>
         <div id="call-example" class="call-scene" data-stop="Blocked" data-pass="Gets through" data-missed="true">
@@ -113,7 +116,6 @@
             </div>
           </div>
           <div class="call-desk">
-            <p class="eyebrow">Four fictional calls</p>
             <fieldset hidden>
               <legend>Which rule would you use?</legend>
               <label><input type="radio" name="rule" value="one" data-explanation="You blocked one sales line. The bike shop gets through, and so does the second sales line.">Block only 4213<b>Free</b></label>
@@ -129,7 +131,7 @@
             <p role="status" aria-atomic="true">All ten endings from 4210 to 4219 are blocked. That catches both sales calls and the bike shop.</p>
           </div>
         </div>
-        <p class="call-disclosure">The hidden digits match. Only the selected rule applies. The caller names are fictional labels for this demo.</p>
+        <p class="call-disclosure">This browser example uses four fictional callers with the same hidden digits. The selected rule applies only to these samples. It makes no calls and changes no setting on your iPhone.</p>
         <div class="cta">
           <a class="aso-badge" data-aso-cta="hero-ranges" href="https://apps.apple.com/app/id6792562928?ct=hero-ranges&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="165" height="55"></a>
           <p class="cta-note">Free for up to 10 custom numbers. Ranges and exceptions require Nixring Pro. iOS 17 or later.</p>
@@ -150,7 +152,7 @@
               <p>Enable Nixring in the iPhone’s Call Blocking &amp; Identification settings and turn on <b>Spam call blocking</b> in Nixring. A number ending in 4231 falls outside this rule.</p></li>
           </ol>
         </div>
-        <img src="/shots/04.webp" width="221" height="480" loading="lazy" alt="Nixring Blocklist with Numbers, Whitelist and Rules tabs">
+        <a class="full-shot" href="/shots/04.webp"><img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w" sizes="(max-width: 360px) 70vw, 252px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro Rules tab with an empty prefix and one trailing digit, covering ten possible endings."></a>
       </div>
     </section>
     <section>
@@ -216,21 +218,6 @@
       <p class="legal">Copyright 2026 Levin Schwab. Nixring is not affiliated with Apple Inc. App Store is a trademark of Apple Inc. Truecaller, RoboKiller, Hiya and YouMail are trademarks of their respective owners and are named here only to compare products.</p>
     </div>
   </footer>
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js" referrerpolicy="no-referrer"></script>
 </body>
 </html>
