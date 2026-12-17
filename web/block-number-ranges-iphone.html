@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block a Whole Number Range on iPhone by Prefix | Nixring</title>
-<meta name="description" content="iOS blocks one number at a time and its call blocking API has no wildcards. A prefix rule writes out 10 to 100,000 numbers for you. How it works and where it goes wrong.">
-<meta property="og:title" content="Block a Whole Number Range on iPhone by Prefix | Nixring">
-<meta property="og:description" content="iOS blocks one number at a time and its call blocking API has no wildcards. A prefix rule writes out 10 to 100,000 numbers for you. How it works and where it goes wrong.">
+<title>Block a Number Range on iPhone With Exceptions | Nixring</title>
+<meta name="description" content="Try four fictional calls. See which numbers a prefix rule blocks, what slips through, and how to keep one important callback with Nixring Pro.">
+<meta property="og:title" content="Block a Number Range on iPhone With Exceptions | Nixring">
+<meta property="og:description" content="Try four fictional calls. See which numbers a prefix rule blocks, what slips through, and how to keep one important callback with Nixring Pro.">
+<link rel="alternate" hreflang="en" href="https://nixring.vercel.app/block-number-ranges-iphone.html">
+<link rel="alternate" hreflang="de" href="https://nixring.vercel.app/de/nummernbereich-sperren-iphone.html">
+<link rel="alternate" hreflang="x-default" href="https://nixring.vercel.app/block-number-ranges-iphone.html">
 <link rel="stylesheet" href="/aso-tokens.css">
 <link rel="stylesheet" href="/aso-site.css">
+<link rel="stylesheet" href="/call-example.css">
+<script type="module" src="/call-example.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -16,10 +21,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Can I block a whole number range on iPhone?",
+      "name": "How do I block a range on iPhone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not with the Phone app, which blocks one number at a time. Apple's Call Directory API has no wildcards either: it accepts explicit numbers only. A range rule works around that by writing out every number in the range for you and handing the whole set to iOS."
+        "text": "Nixring Pro expands a prefix and a fixed count of trailing digits into individual phone numbers. Apple’s Call Directory receives those numbers. If your prefix is right but the total length differs, the rule misses that call."
       }
     },
     {
@@ -27,23 +32,23 @@
       "name": "How many numbers does one rule cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Between 10 and 100,000. A rule is a prefix plus a count of trailing digits between 1 and 5, so it covers ten to the power of that count. A prefix of +49 900 with 4 trailing digits covers the 10,000 numbers from +49 900 0000 to +49 900 9999."
+        "text": "One trailing digit gives 10 possible numbers. Two give 100, three give 1,000, four give 10,000 and five give 100,000. Each extra digit multiplies the coverage by ten."
       }
     },
     {
       "@type": "Question",
-      "name": "What happens if a rule catches a number I need?",
+      "name": "How do I keep one number reachable?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Put that number on the whitelist. A whitelist entry is applied before anything else and removes the number from the published list, so it beats every rule and every blocklist. Both the whitelist and range rules are part of Nixring Pro."
+        "text": "Add its full number to Whitelist in Nixring Pro. This excludes it from Nixring’s blocklist, even if another rule covers it. Your carrier and other iPhone settings can still silence a call."
       }
     },
     {
       "@type": "Question",
-      "name": "Is there a limit on how many numbers I can block?",
+      "name": "Can a large rule run out of room?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The app stops at 300,000 generated entries in total, so that rebuilding the list stays fast and stays inside what iOS will accept. Three rules of 100,000 numbers each will reach that ceiling."
+        "text": "Yes. Expansion stops at 300,000 distinct blocked numbers in the combined list. Built-in, custom and updated entries take space first. Overlapping rules share entries and exceptions leave gaps."
       }
     }
   ]
@@ -74,106 +79,96 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap">
-      <a class="mark" href="/"><img src="/favicon-48.png" alt="Nixring app icon" width="28" height="28">Nixring</a>
+      <a class="mark" href="/"><img src="/favicon-48.png" alt="" width="28" height="28">Nixring</a>
       <nav class="topnav" aria-label="Main">
-        <a href="/free-spam-call-blocker-iphone.html">Free tier</a>
-        <a href="/block-spam-texts-iphone.html">Spam texts</a>
-        <a href="/truecaller-alternative-iphone.html">Comparisons</a>
-        <a href="/support.html">Support</a>
+        <a href="/de/nummernbereich-sperren-iphone.html" lang="de" hreflang="de">Deutsch</a>
+        <a href="/free-spam-call-blocker-iphone.html" lang="en">Free tier</a>
+        <a href="/support.html" lang="en">Support</a>
       </nav>
     </div>
   </header>
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <h1>Block a whole number range on iPhone by prefix</h1>
-        <p class="lede">Premium-rate lines, shared-cost lines and a spammer working through a block all share a prefix. Blocking them one number at a time is hopeless. Here is how a range rule does it in one entry.</p>
-        <div class="cta">
-        <a class="aso-badge" data-aso-cta="hero-ranges" href="https://apps.apple.com/app/id6792562928?ct=hero-ranges&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55" loading="lazy"></a>
-        <p class="cta-note">Range rules are part of Nixring Pro. Free to download to try the rest.</p>
-      </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap narrow">
-        <p class="eyebrow">The constraint</p>
-        <h2>iOS has no wildcards, so the rule writes them out</h2>
-        <p>Apple's Call Directory takes a sorted list of explicit numbers. There is no pattern syntax, no asterisk, nothing that means everything starting with these digits. A range rule closes that gap by enumerating the range for you.</p>
-        <p>You give it two things: a prefix in digits, and how many trailing digits to fill in, between 1 and 5. The rule then covers every number from the prefix followed by all zeros to the prefix followed by all nines.</p>
-        <div class="tablewrap">
-          <table>
-            <caption>How the trailing digit count translates into coverage. The rule below uses the German premium-rate prefix 49 900 as its example.</caption>
-            <thead><tr><th scope="col">Trailing digits</th><th scope="col">Numbers covered</th><th scope="col">First and last in the range</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">1</th><td>10</td><td><span class="mono">+49 900 0</span> to <span class="mono">+49 900 9</span></td></tr>
-              <tr><th scope="row">2</th><td>100</td><td><span class="mono">+49 900 00</span> to <span class="mono">+49 900 99</span></td></tr>
-              <tr><th scope="row">3</th><td>1,000</td><td><span class="mono">+49 900 000</span> to <span class="mono">+49 900 999</span></td></tr>
-              <tr><th scope="row">4</th><td>10,000</td><td><span class="mono">+49 900 0000</span> to <span class="mono">+49 900 9999</span></td></tr>
-              <tr><th scope="row">5</th><td>100,000</td><td><span class="mono">+49 900 00000</span> to <span class="mono">+49 900 99999</span></td></tr>
-            </tbody>
-          </table>
+        <h1>Block a number range on iPhone. <span class="hl">Keep the call you want.</span></h1>
+        <p class="lede">You’re waiting for the bike shop to call. Two sales lines share its prefix. Can you block both and still hear when your bike is ready?</p>
+        <div id="call-example" class="call-scene" data-stop="Blocked" data-pass="Gets through" data-missed="true">
+          <div class="line-stage" aria-hidden="true">
+            <div class="handset">
+              <b>Bike shop</b>
+              <span class="mono">••• 4217</span>
+              <svg viewBox="0 0 180 124" width="180" height="124" fill="none">
+                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 113H167M26 120H70M122 120H148" opacity=".4" stroke-width="2"/>
+                  <path d="M26 24h13M32.5 17.5v13M155 38h10M160 33v10M83 14h8M87 10v8" stroke-width="3"/>
+                  <g stroke-width="5">
+                    <circle cx="43" cy="81" r="29"/><circle cx="138" cy="81" r="29"/>
+                    <path d="M43 81 72 42 91 82H43L71 42 116 38 91 82M64 27l8 15M54 26h23M138 81 110 18h18q14 0 7 9" stroke="white"/>
+                    <circle cx="91" cy="82" r="8" fill="#0e1a29"/>
+                    <path d="m91 82 9 12h7M43 80v2M138 80v2"/>
+                  </g>
+                </g>
+              </svg>
+              <strong>Blocked</strong>
+            </div>
+          </div>
+          <div class="call-desk">
+            <p class="eyebrow">Four fictional calls</p>
+            <fieldset hidden>
+              <legend>Which rule would you use?</legend>
+              <label><input type="radio" name="rule" value="one" data-explanation="You blocked one sales line. The bike shop gets through, and so does the second sales line.">Block only 4213<b>Free</b></label>
+              <label><input type="radio" name="rule" value="range" data-explanation="All ten endings from 4210 to 4219 are blocked. That catches both sales calls and the bike shop." checked>Block 4210 to 4219<b>Pro</b></label>
+              <label><input type="radio" name="rule" value="except" data-explanation="The bike shop gets through on 4217. The other nine endings stay blocked, including both sales lines.">Same range, allow 4217<b>Pro</b></label>
+            </fieldset>
+            <ul>
+              <li data-ending="4213" data-blocked="true"><span class="mono">••• 4213</span> <span>Sales call</span> <strong>Blocked</strong></li>
+              <li data-ending="4217" data-blocked="true"><span class="mono">••• 4217</span> <span>Bike shop</span> <strong>Blocked</strong></li>
+              <li data-ending="4218" data-blocked="true"><span class="mono">••• 4218</span> <span>Sales retry</span> <strong>Blocked</strong></li>
+              <li data-ending="4231" data-blocked="false"><span class="mono">••• 4231</span> <span>Neighbor</span> <strong>Gets through</strong></li>
+            </ul>
+            <p role="status" aria-atomic="true">All ten endings from 4210 to 4219 are blocked. That catches both sales calls and the bike shop.</p>
+          </div>
         </div>
-        <p>Four trailing digits is the default because it is usually the right size: wide enough to cover a service block, narrow enough that you can still reason about what you just blocked.</p>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap narrow">
-        <p class="eyebrow">Ranges worth a rule</p>
-        <h2>Prefixes that stay put</h2>
-        <p>A rule is only worth writing when the prefix is stable. Regulator-allocated service ranges qualify, because the allocation does not change when an individual operator does.</p>
-        <ul class="ledger">
-          <li><span class="num">+49 900</span><span class="what">German premium rate. Charged per minute or per call, sometimes at several euros a minute.</span></li>
-          <li><span class="num">+49 137</span><span class="what">German televoting and mass call numbers. The range behind competition and phone-in lines.</span></li>
-          <li><span class="num">+49 180</span><span class="what">German shared cost service numbers. Often legitimate, so think before you shut the whole block.</span></li>
-        </ul>
-        <p>Twenty numbers from the first of those ranges, fifteen from the second and fifteen from the third are already in the built-in list, so you get a sample of each without writing anything. A rule turns that sample into the whole range.</p>
-        <div class="note limit">
-          <p><strong>Wide rules catch real callers.</strong> Plenty of ordinary services sit on shared-cost numbers, including support lines you might actually want to reach you. Before writing a rule over a whole block, put the numbers you rely on into the whitelist. Whitelist entries are removed from the published list before iOS ever sees it, so they beat every rule.</p>
-        </div>
+        <p class="call-disclosure">The hidden digits match. Only the selected rule applies. The caller names are fictional labels for this demo.</p>
         <div class="cta">
-        <a class="aso-badge" data-aso-cta="body-ranges" href="https://apps.apple.com/app/id6792562928?ct=body-ranges&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55" loading="lazy"></a>
-        <p class="cta-note">Rules and the whitelist are both part of Nixring Pro.</p>
-      </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap narrow">
-        <p class="eyebrow">Ceiling</p>
-        <h2>300,000 entries, then it stops</h2>
-        <p>The app will not publish more than 300,000 generated numbers in total. Rule expansion stops there rather than growing without limit, which keeps the list rebuild quick and keeps it within what iOS accepts. Three rules at five trailing digits each will reach that ceiling on their own, so wide rules are worth spending carefully.</p>
-        <p>Order matters as well. The built-in list and your own numbers are published first, then rules fill the remaining room. Your explicit numbers are never dropped in favour of a rule.</p>
+          <a class="aso-badge" data-aso-cta="hero-ranges" href="https://apps.apple.com/app/id6792562928?ct=hero-ranges&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="165" height="55"></a>
+          <p class="cta-note">Free for up to 10 custom numbers. Ranges and exceptions require Nixring Pro. iOS 17 or later.</p>
+        </div>
       </div>
     </section>
-
+    <section>
+      <div class="wrap call-guidance">
+        <div>
+          <p class="eyebrow">In Nixring Pro</p>
+          <h2>Give the bike shop one way in</h2>
+          <ol class="steps">
+            <li><h3>Save the exception first</h3>
+              <p>Open <b>Blocklist</b>, then <b>Whitelist</b>. Add the full number you trust, including the country code. Here that’s the number ending in 4217.</p></li>
+            <li><h3>Keep the range narrow</h3>
+              <p>Go to <b>Rules</b>. Enter the complete shared prefix through 421. Set <b>Trailing digits</b> to <b>1</b> and tap <b>Add rule</b>. That leaves just the last digit open.</p></li>
+            <li><h3>Check before you rely on it</h3>
+              <p>Enable Nixring in the iPhone’s Call Blocking &amp; Identification settings and turn on <b>Spam call blocking</b> in Nixring. A number ending in 4231 falls outside this rule.</p></li>
+          </ol>
+        </div>
+        <img src="/shots/04.webp" width="221" height="480" loading="lazy" alt="Nixring Blocklist with Numbers, Whitelist and Rules tabs">
+      </div>
+    </section>
     <section>
       <div class="wrap narrow">
-        <p class="eyebrow">Questions</p>
-        <h2>Frequently asked</h2>
+        <h2>Which numbers will the rule catch?</h2>
         <div class="faq">
-        <div>
-          <h3>Can I block a whole number range on iPhone?</h3>
-          <p>Not with the Phone app, which blocks one number at a time. Apple's Call Directory API has no wildcards either: it accepts explicit numbers only. A range rule works around that by writing out every number in the range for you and handing the whole set to iOS.</p>
+          <div><h3>How do I block a range on iPhone?</h3><p>Nixring Pro expands a prefix and a fixed count of trailing digits into individual phone numbers. Apple’s Call Directory receives those numbers. If your prefix is right but the total length differs, the rule misses that call.</p></div>
+          <div><h3>How many numbers does one rule cover?</h3><p>One trailing digit gives 10 possible numbers. Two give 100, three give 1,000, four give 10,000 and five give 100,000. Each extra digit multiplies the coverage by ten.</p></div>
+          <div><h3>How do I keep one number reachable?</h3><p>Add its full number to Whitelist in Nixring Pro. This excludes it from Nixring’s blocklist, even if another rule covers it. Your carrier and other iPhone settings can still silence a call.</p></div>
+          <div><h3>Can a large rule run out of room?</h3><p>Yes. Expansion stops at 300,000 distinct blocked numbers in the combined list. Built-in, custom and updated entries take space first. Overlapping rules share entries and exceptions leave gaps.</p></div>
         </div>
-        <div>
-          <h3>How many numbers does one rule cover?</h3>
-          <p>Between 10 and 100,000. A rule is a prefix plus a count of trailing digits between 1 and 5, so it covers ten to the power of that count. A prefix of +49 900 with 4 trailing digits covers the 10,000 numbers from +49 900 0000 to +49 900 9999.</p>
+        <p><a href="https://developer.apple.com/documentation/callkit/identifying-and-blocking-calls">How Apple’s Call Directory works</a></p>
+        <div class="cta">
+          <a class="aso-badge" data-aso-cta="body-ranges" href="https://apps.apple.com/app/id6792562928?ct=body-ranges&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="165" height="55"></a>
+          <p class="cta-note">Prefer to block one number? Start in Blocklist under Numbers.</p>
         </div>
-        <div>
-          <h3>What happens if a rule catches a number I need?</h3>
-          <p>Put that number on the whitelist. A whitelist entry is applied before anything else and removes the number from the published list, so it beats every rule and every blocklist. Both the whitelist and range rules are part of Nixring Pro.</p>
-        </div>
-        <div>
-          <h3>Is there a limit on how many numbers I can block?</h3>
-          <p>Yes. The app stops at 300,000 generated entries in total, so that rebuilding the list stays fast and stays inside what iOS will accept. Three rules of 100,000 numbers each will reach that ceiling.</p>
-        </div>
-      </div>
-        <p><a href="/">Back to the Nixring home page</a></p>
       </div>
     </section>
-
     <section>
       <div class="wrap">
         <p class="eyebrow">Related</p>
@@ -181,7 +176,7 @@
         <div class="guides">
         <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Wangiri callback fraud, the prefixes involved, and how to shut the whole range.</span></a>
         <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>Exactly what the free tier blocks, what it does not, and where the paid line sits.</span></a>
-        <a href="/robokiller-alternative-iphone.html"><strong>RoboKiller alternative</strong><span>Why no iPhone app can answer a spam call for you, and what is left that works.</span></a>
+        <a href="/robokiller-alternative-iphone.html"><strong>RoboKiller alternative</strong><span>Compare how the two apps handle unwanted calls.</span></a>
         <a href="/call-blocker-no-contacts-upload.html"><strong>No contacts upload</strong><span>The iOS permission model behind a blocker that never reads your address book.</span></a>
       </div>
       </div>

@@ -3,6 +3,7 @@
 > Nixring is a privacy-first iPhone app that blocks spam and scam phone calls using an on-device blocklist and Apple's Call Directory extension, and filters junk text messages into the Junk folder with a Message Filter extension. Matching runs on your iPhone without an account. Your contacts, calls and messages never leave your iPhone. Free to download, with an optional Nixring Pro subscription that adds junk-text filtering, an auto-updating blocklist, a whitelist, prefix rules, and unlimited blocked numbers.
 
 ## App
+- [Block a number range with exceptions](https://nixring.vercel.app/block-number-ranges-iphone.html): A four-call simulation compares a single blocked number, a prefix rule and a whitelist exception. [German guide](https://nixring.vercel.app/de/nummernbereich-sperren-iphone.html).
 - [Download on the App Store](https://apps.apple.com/us/app/id6792562928): Free to download, iOS 17+, Utilities.
 - [Pricing](https://nixring.vercel.app/pricing.md): Free spam call blocking; optional Nixring Pro subscription ($4.99/week or $29.99/year).
 - [FAQ](https://nixring.vercel.app/#faq): Free blocker, how call blocking works, text filtering, privacy, cost, and setup.

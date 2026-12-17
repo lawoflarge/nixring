@@ -1,0 +1,125 @@
+/* The sample calls and rules share the same three digits. */
+.hero .wrap > h1 { max-width: 25ch; }
+.hero .lede { max-width: 45rem; }
+.call-scene {
+  --signal: #9af6cd;
+  --glow: #145451;
+  overflow: hidden;
+  margin-top: 1.4rem;
+  background: var(--panel-2);
+  border: 1px solid #314661;
+  border-radius: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+}
+.call-scene[data-missed="true"] { --signal: #ffbc94; --glow: #643741; }
+.line-stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 2rem 0;
+  background: radial-gradient(ellipse at 45% 40%, var(--glow), #0c1624 72%);
+}
+.line-stage::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background: repeating-radial-gradient(circle, transparent 0 26px, var(--signal) 27px, transparent 28px);
+  opacity: .18;
+}
+.handset {
+  text-align: center;
+  width: min(14rem, 78%);
+  padding: 1.3rem .7rem 1.1rem;
+  color: var(--ink);
+  border: 4px solid #020814;
+  outline: 1px solid #95aac7;
+  border-radius: 2.25rem;
+  background: radial-gradient(ellipse at center top, var(--glow), #0e1a29 80%);
+  box-shadow: -6px 5px #415570, -8px 7px #182a3d, -15px 24px 25px #0006;
+  transform: perspective(700px) rotateY(14deg) rotate(-7deg);
+}
+.handset::before, .handset::after {
+  content: "";
+  display: block;
+  width: 28%;
+  height: 5px;
+  background: #060e19;
+  margin: 0 auto .85rem;
+  border-radius: 100px;
+}
+.handset::after { margin: 1rem auto 0; width: 42%; background: #97aac3; height: 3px; }
+.handset span, .handset b, .handset svg { display: block; margin: 0 auto; }
+.handset .mono { font-size: .93rem; color: var(--ink-2); }
+.handset svg { color: var(--signal); margin-block: .8rem 1rem; width: 78%; height: auto; }
+.handset strong {
+  color: #070f1d;
+  background: var(--signal);
+  border-radius: 2rem;
+  padding: .39rem 1.1rem;
+  display: inline-block;
+  font-size: .92rem;
+}
+.call-desk { padding: clamp(1rem, 3vw, 1.7rem); }
+.call-desk .eyebrow { font-size: .69rem; line-height: 1.4; letter-spacing: .08em; }
+.call-desk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.call-desk legend { padding: 0; margin-bottom: .8rem; font-weight: 700; }
+.call-desk label { display: flex; align-items: center; gap: .7rem; min-height: 44px; cursor: pointer; }
+.call-desk label:hover { color: var(--brand-soft); }
+.call-desk label b { margin-left: auto; color: var(--ink-2); font-size: .81rem; }
+.call-desk input {
+  accent-color: var(--brand);
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+.call-desk input:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.call-desk ul { padding: 0; margin: .8rem 0; list-style: none; }
+.call-desk li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .15rem .7rem;
+  padding: .55rem 0;
+  align-items: center;
+  font-size: .93rem;
+  border-top: 1px solid var(--line);
+}
+.call-desk .mono { color: var(--ink-2); white-space: nowrap; }
+.call-desk strong { color: #9af6cd; font-size: .84rem; }
+.call-desk [data-blocked="true"] strong { color: #ffbc94; }
+.call-desk [role=status] { margin: 0; line-height: 1.45; color: var(--ink-2); font-size: .97rem; }
+.call-disclosure { margin-top: .9rem; color: var(--ink-3); font-size: .91rem; max-width: 43rem; }
+.call-guidance { display: flex; align-items: center; flex-wrap: wrap; gap: 2.25rem; }
+.call-guidance > div { flex: 1 0 min(100%, 23rem); }
+.call-guidance img { margin: auto; border-radius: 1.6rem; width: 13rem; height: auto; }
+@media (max-width: 49rem) {
+  .call-scene { grid-template-columns: minmax(0, 1fr); }
+  .line-stage { padding: 1.75rem .75rem; }
+  .handset {
+    width: min(21rem, 94%);
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    align-items: center;
+    padding: .9rem .65rem;
+    border-radius: 1.75rem;
+    transform: perspective(700px) rotateY(10deg) rotate(-4deg);
+  }
+  .handset::before, .handset::after { display: none; }
+  .handset svg { grid-column: 1; grid-row: 1 / 4; width: 100%; margin: 0; }
+  .handset strong { justify-self: center; padding: .25rem .55rem; font-size: .82rem; margin-top: .45rem; }
+  .handset b { font-size: .96rem; }
+}
+@media (max-width: 26rem) {
+  .call-desk li { grid-template-columns: 1fr auto; line-height: 1.4; }
+  .call-desk li .mono { grid-row: 2; font-size: .8rem; }
+  .call-desk li strong { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .call-scene[data-missed="false"] .handset { animation: pickup .45s ease-out; }
+  @keyframes pickup { 30% { translate: 0 -5px; rotate: 3deg; } 65% { rotate: -2deg; } }
+}
