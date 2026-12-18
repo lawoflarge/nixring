@@ -43,12 +43,14 @@ final class InterstitialAdManager: NSObject, FullScreenContentDelegate {
 
     private var ad: InterstitialAd?
     private var onDismiss: (() -> Void)?
+    var canRequest: @MainActor () -> Bool = { false }
+    private var loading: Task<Void, Never>?
 
     /// Wie oft in dieser Sitzung bereits ein Interstitial lief. Beginnt bei jedem Start
     /// wieder bei null, absichtlich nicht persistiert.
     private(set) var shownThisSession = 0
 
-    var isReady: Bool { ad != nil }
+    var isReady: Bool { canRequest() && ad != nil && onDismiss == nil }
 
     /// - Parameter suiteName: Name der `UserDefaults`-Suite. Darf nicht der Bundle-Bezeichner
     ///   sein, sonst faellt die Suite auf `.standard` zurueck.
@@ -61,10 +63,19 @@ final class InterstitialAdManager: NSObject, FullScreenContentDelegate {
 
     // MARK: - Laden
 
+    func suspend() {
+        loading?.cancel()
+        loading = nil
+        if onDismiss == nil { ad = nil }
+    }
+
     func preload() {
-        guard ad == nil else { return }
-        Task {
+        guard canRequest(), loading == nil, ad == nil, onDismiss == nil else { return }
+        loading = Task {
+            defer { if !Task.isCancelled { self.loading = nil } }
+            guard !Task.isCancelled, canRequest() else { return }
             let loaded = try? await InterstitialAd.load(with: unitID, request: Request())
+            guard !Task.isCancelled, canRequest() else { return }
             self.ad = loaded
             loaded?.fullScreenContentDelegate = self
         }
@@ -97,10 +108,13 @@ final class InterstitialAdManager: NSObject, FullScreenContentDelegate {
     /// `onDismiss` laeuft in jedem Fall, auch wenn nichts gezeigt wurde. Der Aufrufer
     /// braucht deshalb keinen zweiten Zweig.
     func presentIfAllowed(onDismiss: @escaping () -> Void) {
-        guard isAllowedNow,
-              let ad,
-              let viewController = AdKitWindow.topPresented()
-        else {
+        guard canRequest(), self.onDismiss == nil, isAllowedNow,
+              let viewController = AdKitWindow.topPresented() else {
+            onDismiss()
+            return
+        }
+        guard let ad else {
+            preload()
             onDismiss()
             return
         }
@@ -117,10 +131,10 @@ final class InterstitialAdManager: NSObject, FullScreenContentDelegate {
 
     private func finish() {
         ad = nil
-        preload()
         let callback = onDismiss
         onDismiss = nil
         callback?()
+        preload()
     }
 
     nonisolated func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {

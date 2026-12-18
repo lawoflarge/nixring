@@ -21,30 +21,41 @@ final class AdsController {
 
     private let consent = AdConsentCoordinator()
     private let interstitial: InterstitialAdManager
-    private var didAttemptStart = false
+    private let isFree: @MainActor () -> Bool
+    private var active = false
+    private var starting = false
+    private var resumeRequested = false
 
     /// Werbung ist dauerhaft entfernt. Dann wird auch kein Platz reserviert.
     private(set) var adsRemoved = false
 
-    init(configuration: AdConfiguration) {
+    init(configuration: AdConfiguration, isFree: @escaping @MainActor () -> Bool) {
         self.configuration = configuration
+        self.isFree = isFree
         self.interstitial = InterstitialAdManager(
             unitID: configuration.interstitialUnitID,
             caps: configuration.caps,
             // Eigene Suite, nicht `.standard`. Der Bundle-Bezeichner selbst waere als
             // Suitename ungueltig und faellt still auf `.standard` zurueck, deshalb das Anhaengsel.
             suiteName: (Bundle.main.bundleIdentifier ?? "app") + ".adkit")
+        interstitial.canRequest = { [weak self] in self?.canShowAds == true }
     }
 
     // MARK: - Zustand fuer die Ansichten
 
     /// Einwilligung liegt vor, das SDK laeuft, und Werbung ist nicht entfernt.
     /// Nur wenn das wahr ist, darf ueberhaupt etwas geladen werden.
-    var canShowAds: Bool { consent.canShowAds && !adsRemoved }
+    private var eligible: Bool {
+        active && !adsRemoved && isFree() && UIApplication.shared.applicationState == .active
+    }
+
+    var canShowAds: Bool { eligible && consent.canShowAds }
 
     /// Steuert den Eintrag "Datenschutzeinstellungen" in den App-Einstellungen.
     /// Pflicht nach DSGVO, sobald UMP es verlangt.
-    var isPrivacyOptionsRequired: Bool { consent.isPrivacyOptionsRequired && !adsRemoved }
+    var isPrivacyOptionsRequired: Bool { consent.isPrivacyOptionsRequired || consent.privacyRetry }
+    var privacyRetry: Bool { consent.privacyRetry }
+    var canChangePrivacy: Bool { !starting }
 
     var isInterstitialReady: Bool { interstitial.isReady }
 
@@ -54,25 +65,24 @@ final class AdsController {
     /// aendert. `isPremium == nil` heisst: der Kaufzustand ist noch nicht bekannt, und
     /// dann passiert nichts. Sonst wuerde ein zahlender Nutzer beim Start kurz das
     /// UMP-Formular sehen.
-    func update(isPremium: Bool?, sceneIsActive: Bool) async {
-        guard let isPremium else { return }
-        if isPremium {
-            removeAds()
+    func update(isPremium: Bool?, sceneIsActive: Bool) {
+        active = isPremium == false && sceneIsActive
+        guard eligible else {
+            interstitial.suspend()
             return
         }
-        guard sceneIsActive, !adsRemoved else { return }
-        await start()
+        Task { await start() }
     }
 
     /// Entfernt Werbung dauerhaft fuer diese Sitzung.
     func removeAds() {
         adsRemoved = true
-        consent.disablePermanently()
+        interstitial.suspend()
     }
 
     /// Eine gezaehlte Aktion ist abgeschlossen. Siehe `InterstitialAdManager.recordAction()`.
     func recordAction() {
-        guard !adsRemoved else { return }
+        guard eligible else { return }
         interstitial.recordAction()
     }
 
@@ -88,13 +98,22 @@ final class AdsController {
 
     /// Oeffnet das UMP-Formular erneut. Nur als Antwort auf eine Nutzereingabe aufrufen.
     func showPrivacyOptionsForm() async {
+        guard !starting else { return }
+        starting = true
+        interstitial.suspend()
         await consent.showPrivacyOptionsForm()
+        starting = false
+        if eligible && !consent.privacyRetry { await start() }
     }
 
     // MARK: - Start
 
     private func start() async {
-        guard !didAttemptStart else { return }
+        guard eligible else { return }
+        guard !starting else {
+            resumeRequested = true
+            return
+        }
 
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains(Self.disableArgument) {
@@ -108,8 +127,12 @@ final class AdsController {
         guard configuration.isReleaseConfigured else { return }
         #endif
 
-        didAttemptStart = true
-        await consent.start()
+        starting = true
+        repeat {
+            resumeRequested = false
+            await consent.start { self.eligible }
+        } while resumeRequested && eligible && !consent.canShowAds
+        starting = false
         guard canShowAds else { return }
         interstitial.preload()
     }
@@ -142,7 +165,7 @@ extension View {
     ///
     /// - Parameter isPremium: `nil`, solange der Kaufzustand noch nicht feststeht.
     ///   Das Kit haelt dann alles an. Sobald der Wert `false` wird und die Szene aktiv
-    ///   ist, laeuft die Startsequenz. Wird er `true`, ist Werbung dauerhaft entfernt.
+    ///   Premium and unresolved states suspend all ad requests.
     func adKit(_ ads: AdsController, isPremium: Bool?) -> some View {
         modifier(AdKitModifier(ads: ads, isPremium: isPremium))
     }
@@ -172,7 +195,7 @@ private struct AdKitModifier: ViewModifier {
                 // Bewusst kein `.task(id:)`: dessen Abbruch beim Phasenwechsel wuerde die
                 // Startsequenz mittendrin beenden, und ein zweiter Anlauf findet sie
                 // bereits als begonnen vor.
-                Task { await ads.update(isPremium: new.isPremium, sceneIsActive: new.sceneIsActive) }
+                ads.update(isPremium: new.isPremium, sceneIsActive: new.sceneIsActive)
             }
     }
 }

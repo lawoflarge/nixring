@@ -21,6 +21,7 @@ struct AppPromotionSection: View {
     let store: PromotionStore
     let viewport: CGRect
     @Environment(\.openURL) private var openURL
+    @Environment(AdsController.self) private var ads
     @State private var openFailed = false
 
     var body: some View {
@@ -45,7 +46,9 @@ struct AppPromotionSection: View {
             ) {
                 CrossPromotionIcon(promotion.iconURL)
             } onSelect: { selected in
+                guard ads.canShowAds else { return }
                 openURL(selected.appStoreURL) { accepted in
+                    guard ads.canShowAds else { return }
                     if accepted { store.recordClick(selected) } else { openFailed = true }
                 }
             }

@@ -1,7 +1,6 @@
 import Foundation
 import SwiftUI
 import Observation
-import StoreKit
 import CallKit
 import NixringCore
 
@@ -18,7 +17,12 @@ final class AppModel {
     var counters: NixringCounters = .zero
     var callDirStatus: CXCallDirectoryManager.EnabledStatus = .unknown
     var hasOnboarded: Bool
-    var showPaywall = false
+    private(set) var paywallPresentation: UUID?
+    var showPaywall = false {
+        didSet {
+            if oldValue != showPaywall { paywallPresentation = showPaywall ? UUID() : nil }
+        }
+    }
     private(set) var bundledCount = 0
     private(set) var isUpdatingList = false
 
@@ -28,6 +32,7 @@ final class AppModel {
     init() {
         data = AppGroupStore(groupID: AppModel.appGroupID).load()
         hasOnboarded = UserDefaults.standard.bool(forKey: AppModel.onboardedKey)
+        subs.onEntitlementChanged = { [weak self] in self?.syncProFlag() }
     }
 
     var isPro: Bool {
@@ -37,7 +42,7 @@ final class AppModel {
         return subs.isPro
     }
 
-    /// `isPro`, but nil until the first entitlement check has answered.
+    /// Ads also wait during purchases, restores, and unresolved approvals.
     ///
     /// Only the advertising asks for this. Everything else may read `isPro` and
     /// see a subscriber as free for a moment, because it only unlocks a feature
@@ -47,7 +52,7 @@ final class AppModel {
         #if DEBUG
         if ProcessInfo.processInfo.environment["NIXRING_PRO"] == "1" { return true }
         #endif
-        return subs.hasLoaded ? subs.isPro : nil
+        return subs.isPro ? true : (subs.isVerifiedFree ? false : nil)
     }
 
     /// Initial tab (screenshot automation only; 0 in release).
@@ -73,9 +78,7 @@ final class AppModel {
     func bootstrap() async {
         bundledCount = BundledBlocklist.loadBundled(from: .main).count
         counters = store.loadCounters()
-        await subs.loadProducts()
         await subs.refreshEntitlements()
-        syncProFlag()
         await refreshStatus()
         if data.settings.autoUpdateEnabled && isPro { await updateRemoteList() }
         #if DEBUG
@@ -112,7 +115,6 @@ final class AppModel {
         #endif
         counters = store.loadCounters()
         await subs.refreshEntitlements()
-        syncProFlag()
         await refreshStatus()
     }
 
@@ -209,14 +211,16 @@ final class AppModel {
 
     // MARK: purchases
 
-    func purchase(_ product: Product) async {
-        await subs.purchase(product)
-        syncProFlag()
+    func purchase(_ plan: SubscriptionManager.Plan, comparing plans: [SubscriptionManager.Plan],
+                  presentation: UUID?, isSelected: () -> Bool) async {
+        guard let presentation else { return }
+        await subs.purchase(plan, comparing: plans) {
+            self.paywallPresentation == presentation && isSelected() && UIApplication.shared.applicationState == .active
+        }
         if isPro { showPaywall = false }
     }
     func restore() async {
         await subs.restore()
-        syncProFlag()
         if isPro { showPaywall = false }
     }
 

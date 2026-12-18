@@ -104,7 +104,7 @@ struct HomeView: View {
                     }
                     Text("Unlimited numbers, junk-text filtering, auto-updating blocklist, prefix rules, whitelist, full stats, and no advertising.")
                         .font(.subheadline).foregroundStyle(Palette.textSecondary)
-                    Text("Try 3 days free →")
+                    Text("See plans →")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.accent).padding(.top, 2)
                 }
             }

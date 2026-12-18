@@ -7,6 +7,11 @@ struct SettingsView: View {
     @State private var promotions = AppPromotions.makeStore()
     @Environment(AppModel.self) private var model
     @Environment(AdsController.self) private var ads
+    @Environment(\.scenePhase) private var scenePhase
+
+    private var canShowPromotions: Bool {
+        isActive && scenePhase == .active && ads.canShowAds
+    }
 
     var body: some View {
         NavigationStack {
@@ -43,8 +48,8 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Palette.surface)
 
-                if let promotions {
-                    AppPromotionSection(store: promotions, viewport: isActive && !model.showPaywall ? viewport : .zero)
+                if canShowPromotions, let promotions {
+                    AppPromotionSection(store: promotions, viewport: viewport)
                 }
 
                 Section("Privacy & legal") {
@@ -61,17 +66,25 @@ struct SettingsView: View {
                             HStack(spacing: 12) {
                                 Image(systemName: "slider.horizontal.3")
                                     .foregroundStyle(Palette.accent).frame(width: 24)
-                                Text("Advertising privacy choices").foregroundStyle(Palette.textPrimary)
+                                Text(ads.privacyRetry ? "Retry advertising privacy choices" : "Advertising privacy choices")
+                                    .foregroundStyle(Palette.textPrimary)
                                 Spacer()
                             }
                         }
+                        .disabled(!ads.canChangePrivacy)
                     }
                 }
                 .listRowBackground(Palette.surface)
 
                 Section {
-                    Button("Restore purchases") { Task { await model.restore() } }
+                    Button(model.subs.isRestoring ? "Restoring…" : "Restore purchases") {
+                        Task { await model.restore() }
+                    }
                         .foregroundStyle(Palette.accent)
+                        .disabled(model.subs.busy)
+                    if let message = model.subs.statusMessage {
+                        Text(message).font(.footnote).foregroundStyle(Palette.textSecondary)
+                    }
                 }
                 .listRowBackground(Palette.surface)
 
@@ -89,7 +102,7 @@ struct SettingsView: View {
             // Switches and links, nothing that could be interrupted. As an
             // inset, so the last row stays reachable.
             }
-            .promotionLifecycle(promotions, isActive: isActive && !model.showPaywall)
+            .promotionLifecycle(promotions, isActive: canShowPromotions)
             .safeAreaInset(edge: .bottom) { AdBannerView(ads: ads) }
             .tint(Palette.accent)
             .navigationTitle("Settings")
@@ -116,7 +129,7 @@ struct SettingsView: View {
                     Image(systemName: "sparkles").foregroundStyle(Palette.accent).font(.title3)
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 6) { Text("Unlock Nixring Pro").foregroundStyle(Palette.textPrimary).fontWeight(.semibold); ProBadge() }
-                        Text("3-day free trial. Calls + texts, on-device.").font(.footnote).foregroundStyle(Palette.textSecondary)
+                        Text("Filter calls and texts on your iPhone.").font(.footnote).foregroundStyle(Palette.textSecondary)
                     }
                     Spacer()
                     Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Palette.textMuted)

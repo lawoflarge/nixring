@@ -14,7 +14,9 @@ struct RootView: View {
             }
         }
         .sheet(isPresented: $model.showPaywall) { PaywallView() }
+        .onAppear { model.subs.setSceneActive(scenePhase == .active) }
         .onChange(of: scenePhase) { _, phase in
+            model.subs.setSceneActive(phase == .active)
             if phase == .active { Task { await model.refresh() } }
         }
     }
