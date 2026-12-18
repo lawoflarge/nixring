@@ -1,14 +1,12 @@
 import SwiftUI
-import StoreKit
 import NixringCore
 
 struct PaywallView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
-    @State private var selected = SubscriptionManager.weeklyID
+    @State private var selected: String?
 
     private var subs: SubscriptionManager { model.subs }
-    private var state: PaywallState { subs.paywallState(preferred: selected) }
+    private var state: PaywallState { subs.paywallState(preferred: selected ?? SubscriptionManager.weeklyID) }
 
     var body: some View {
         ScrollView {
@@ -22,15 +20,24 @@ struct PaywallView: View {
                 case .unavailable:
                     unavailableBlock
                 case .ready(let plans, let active):
-                    planCards(plans: plans, active: active)
-                    ctaButton(active: active)
-                    disclosure(plans: plans)
+                    let choice = selected ?? active
+                    planCards(plans: plans, active: choice)
+                    if let plan = subs.plans.first(where: { $0.id == choice }) {
+                        checkout(plan)
+                    } else {
+                        Text("Your selected plan is unavailable. Choose a different plan to continue.")
+                            .font(.footnote).foregroundStyle(Palette.textSecondary)
+                    }
                 }
 
-                if let message = subs.errorMessage {
+                if let message = subs.statusMessage {
                     Text(message)
-                        .font(.footnote).foregroundStyle(Palette.danger)
+                        .font(.footnote).foregroundStyle(subs.pendingApproval ? Palette.textSecondary : Palette.danger)
                         .multilineTextAlignment(.center)
+                }
+                if subs.pendingApproval {
+                    Button("My request was declined") { Task { await subs.requestWasDeclined() } }
+                        .disabled(subs.busy)
                 }
 
                 footerLinks
@@ -40,13 +47,21 @@ struct PaywallView: View {
         }
         .background(Palette.bg.ignoresSafeArea())
         .overlay(alignment: .topTrailing) {
-            Button { dismiss() } label: {
+            Button { model.showPaywall = false } label: {
                 Image(systemName: "xmark.circle.fill").font(.title2).foregroundStyle(Palette.textMuted)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
+            .accessibilityLabel("Close")
             .padding()
         }
-        .task { if subs.products.isEmpty { await subs.loadProducts() } }
-        .onChange(of: model.isPro) { _, isPro in if isPro { dismiss() } }
+        .task(id: subs.isRestoring) {
+            if !subs.isRestoring { await subs.loadProducts() }
+        }
+        .onChange(of: state, initial: true) { _, state in
+            if selected == nil, case .ready(_, let active) = state { selected = active }
+        }
+        .onChange(of: subs.isPro, initial: true) { _, isPro in if isPro { model.showPaywall = false } }
     }
 
     private var header: some View {
@@ -58,7 +73,7 @@ struct PaywallView: View {
             }
             Text("Nixring Pro")
                 .font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(Palette.textPrimary)
-            Text("Full protection. One fair price. Nothing leaves your phone.")
+            Text("Filter junk texts and keep your spam call blocklist up to date.")
                 .font(.subheadline).foregroundStyle(Palette.textSecondary).multilineTextAlignment(.center)
         }
     }
@@ -104,7 +119,7 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Plans unavailable", systemImage: "exclamationmark.triangle.fill")
                 .font(.headline).foregroundStyle(Palette.textPrimary)
-            Text("Nixring couldn't load any plans from the App Store. Check your connection and try again — nothing is charged until you pick a plan.")
+            Text("Nixring couldn’t load plans from the App Store. Check your connection and try again.")
                 .font(.footnote).foregroundStyle(Palette.textSecondary)
             Button {
                 Task { await subs.loadProducts() }
@@ -114,6 +129,7 @@ struct PaywallView: View {
                     .frame(maxWidth: .infinity).padding(.vertical, 12)
             }
             .buttonStyle(.plain)
+            .disabled(subs.busy)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Palette.stroke))
             .foregroundStyle(Palette.accent)
@@ -129,73 +145,76 @@ struct PaywallView: View {
             ForEach(plans, id: \.self) { id in
                 planCard(id: id, isSelected: id == active)
             }
+            if plans.count < NixringProduct.all.count {
+                Button("Check for other plans") { Task { await subs.loadProducts() } }
+                    .font(.footnote)
+            }
         }
+        .disabled(subs.busy || subs.pendingApproval || subs.phase == .loading)
     }
 
     @ViewBuilder
     private func planCard(id: String, isSelected: Bool) -> some View {
-        if let product = subs.products.first(where: { $0.id == id }) {
+        if let plan = subs.plans.first(where: { $0.id == id }) {
             let weekly = id == SubscriptionManager.weeklyID
             Button { selected = id } label: {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
-                        HStack(spacing: 8) {
-                            Text(weekly ? "Weekly" : "Yearly")
-                                .font(.headline).foregroundStyle(Palette.textPrimary)
-                            if !weekly {
-                                Text("SAVE 88%").font(.caption2.weight(.heavy))
-                                    .padding(.horizontal, 6).padding(.vertical, 2)
-                                    .background(Palette.accent.opacity(0.2), in: Capsule())
-                                    .foregroundStyle(Palette.accent)
-                            }
+                        Text(weekly ? "Weekly" : "Yearly")
+                            .font(.headline).foregroundStyle(Palette.textPrimary)
+                        Text(plan.rate).font(.headline).foregroundStyle(Palette.textPrimary)
+                        if let duration = plan.trial {
+                            Text("Free for \(duration), then billed \(weekly ? "weekly" : "yearly")")
+                                .font(.footnote).foregroundStyle(Palette.textSecondary)
                         }
-                        Text(weekly ? "3-day free trial, then billed weekly" : "Billed annually")
-                            .font(.footnote).foregroundStyle(Palette.textSecondary)
+                        if !weekly, let savings = subs.annualSavings {
+                            Text("Save \(savings)% vs. 52 weekly payments")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(Palette.accent)
+                        }
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text(product.displayPrice).font(.headline).foregroundStyle(Palette.textPrimary)
-                        Text(weekly ? "/week" : "/year").font(.caption).foregroundStyle(Palette.textSecondary)
-                    }
                     Image(systemName: isSelected ? "largecircle.fill.circle" : "circle")
                         .foregroundStyle(isSelected ? Palette.accent : Palette.textMuted)
                 }
+                .multilineTextAlignment(.leading)
                 .padding(16)
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .strokeBorder(isSelected ? Palette.accent : Palette.stroke, lineWidth: isSelected ? 2 : 1))
             }
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
         }
     }
 
-    private func ctaButton(active: String) -> some View {
-        PrimaryButton(title: subs.isPurchasing ? "Please wait…" : ctaTitle(for: active),
-                      enabled: !subs.isPurchasing) {
-            Task { await purchase(active) }
+    @ViewBuilder
+    private func checkout(_ plan: SubscriptionManager.Plan) -> some View {
+        if subs.busy || subs.phase == .loading {
+            ProgressView(subs.isPurchasing ? "Confirming purchase…" : "Checking your subscription…")
+        } else if subs.canBuy {
+            let presentation = model.paywallPresentation
+            let displayed = subs.plans
+            let title = plan.trial.map { "Start free trial · \($0)" } ?? "Subscribe for \(plan.rate)"
+            let terms = plan.trial.map { "Free for \($0), then \(plan.rate)." }
+                ?? "Your Apple Account is charged \(plan.rate) starting at confirmation."
+            Text(terms)
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.textPrimary)
+                .multilineTextAlignment(.center)
+            PrimaryButton(title: title) {
+                Task {
+                    await model.purchase(plan, comparing: displayed, presentation: presentation) { selected == plan.id }
+                }
+            }
+            Text("Renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel in App Store settings.")
+                .font(.footnote).foregroundStyle(Palette.textMuted).multilineTextAlignment(.center)
         }
-    }
-
-    private func ctaTitle(for active: String) -> String {
-        active == SubscriptionManager.weeklyID ? "Start 3-day free trial" : "Unlock Nixring Pro"
-    }
-
-    private func purchase(_ id: String) async {
-        guard let product = subs.products.first(where: { $0.id == id }) else { return }
-        await model.purchase(product)
-    }
-
-    private func disclosure(plans: [String]) -> some View {
-        var text = "Payment is charged to your Apple Account at confirmation. The subscription renews automatically unless canceled at least 24 hours before the end of the current period. Manage or cancel any time in App Store settings."
-        if plans.contains(SubscriptionManager.weeklyID) {
-            text += " Any unused portion of a free trial is forfeited when you buy a subscription."
-        }
-        return Text(text)
-            .font(.caption2).foregroundStyle(Palette.textMuted).multilineTextAlignment(.center)
     }
 
     private var footerLinks: some View {
         HStack(spacing: 18) {
-            Button("Restore") { Task { await model.restore() } }
+            Button(subs.isRestoring ? "Restoring…" : "Restore purchases") { Task { await model.restore() } }
+                .disabled(subs.busy)
             Link("Terms", destination: AppLinks.terms)
             Link("Privacy", destination: AppLinks.privacy)
         }

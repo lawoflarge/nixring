@@ -29,7 +29,7 @@ struct AdBannerView: View {
     /// ist nicht die Ansicht: er kennt weder Seitenleisten noch geteilte Fenster, und
     /// `UIScreen.main` ist ab iOS 26 ohnehin veraltet.
     private var adSize: AdSize? {
-        guard !ads.adsRemoved, width > 0 else { return nil }
+        guard ads.canShowAds, width > 0 else { return nil }
         return largeAnchoredAdaptiveBanner(width: width)
     }
 
@@ -43,7 +43,7 @@ struct AdBannerView: View {
             .frame(height: reservedHeight)
             .overlay {
                 if let adSize, ads.canShowAds {
-                    AdKitBannerContainer(adSize: adSize, adUnitID: ads.configuration.bannerUnitID)
+                    AdKitBannerContainer(adSize: adSize, ads: ads)
                 }
             }
             .background {
@@ -61,21 +61,21 @@ struct AdBannerView: View {
 
 private struct AdKitBannerContainer: UIViewRepresentable {
     let adSize: AdSize
-    let adUnitID: String
+    let ads: AdsController
 
     func makeUIView(context: Context) -> BannerView {
         let banner = BannerView(adSize: adSize)
-        banner.adUnitID = adUnitID
+        banner.adUnitID = ads.configuration.bannerUnitID
         // Der Wurzel-Controller, nicht der oberste praesentierte. Das Banner haelt diese
         // Referenz schwach: verschwindet ein Blatt, das hier eingetragen war, klickt das
         // Banner danach ins Leere.
         banner.rootViewController = AdKitWindow.keyWindowRoot()
-        banner.load(Request())
+        if ads.canShowAds { banner.load(Request()) }
         return banner
     }
 
     func updateUIView(_ banner: BannerView, context: Context) {
-        guard banner.adSize.size != adSize.size else { return }
+        guard ads.canShowAds, banner.adSize.size != adSize.size else { return }
         banner.adSize = adSize
         banner.load(Request())
     }
