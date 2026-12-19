@@ -1,8 +1,8 @@
 // These are fictional endings. The hidden prefix is identical for all four calls.
 export function blocksCall(ending, mode) {
-  if (mode === "one") return ending === "4213";
-  if (mode === "except" && ending === "4217") return false;
-  return /^421[0-9]$/.test(ending);
+  if (mode === "one") return ending === "0143";
+  if (mode === "except" && ending === "0142") return false;
+  return /^014[0-9]$/.test(ending);
 }
 
 export function connectCalls(scene) {
@@ -18,7 +18,7 @@ export function connectCalls(scene) {
       line.dataset.blocked = String(blocked);
       line.querySelector("strong").textContent = blocked ? scene.dataset.stop : scene.dataset.pass;
     }
-    const blocked = blocksCall("4217", rule.value);
+    const blocked = blocksCall("0142", rule.value);
     scene.dataset.missed = String(blocked);
     phone.textContent = blocked ? scene.dataset.stop : scene.dataset.pass;
     result.textContent = rule.dataset.explanation;

@@ -6,9 +6,9 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Stop Spam Texts on iPhone: Apple's Filter and Beyond | Nixring</title>
-<meta name="description" content="Switch on Filter Unknown Senders first, then decide whether a message filter extension is worth it. What each one reaches, and the three things no SMS filter on iPhone can do.">
+<meta name="description" content="Use iPhone settings to filter unknown senders. See how Nixring Pro checks SMS and MMS locally, why a login code can be missed, and where to find it.">
 <meta property="og:title" content="How to Stop Spam Texts on iPhone: Apple's Filter and Beyond | Nixring">
-<meta property="og:description" content="Switch on Filter Unknown Senders first, then decide whether a message filter extension is worth it. What each one reaches, and the three things no SMS filter on iPhone can do.">
+<meta property="og:description" content="Use iPhone settings to filter unknown senders. See how Nixring Pro checks SMS and MMS locally, why a login code can be missed, and where to find it.">
 <link rel="stylesheet" href="/aso-tokens.css">
 <link rel="stylesheet" href="/aso-site.css">
 <script type="application/ld+json">
@@ -21,7 +21,7 @@
       "name": "How do I stop spam texts on iPhone without an app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open Settings, Messages, and switch on Filter Unknown Senders. iOS then moves every message from a sender who is not in your contacts and who you have never replied to into a separate Unknown Senders list, and stops the notifications. This is built into iOS, costs nothing, and is the first thing to try."
+        "text": "Open Messages settings and look for the option to screen or filter unknown senders. Check the separate list and notification settings for messages you want to keep. Apple includes these controls with iOS."
       }
     },
     {
@@ -29,7 +29,7 @@
       "name": "What does a Message Filter app add on top of that?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Apple's own filter sorts by whether it knows the sender. A filter extension sorts by what the message says, so a scam text lands in Junk while a two-factor code from an unknown short code can stay in your inbox. Both mechanisms run at the same time."
+        "text": "A message filter can also use message wording and links. Nixring Pro checks eligible SMS and MMS from unknown senders. It can miss scams or flag a legitimate text. It never checks iMessage."
       }
     },
     {
@@ -37,7 +37,7 @@
       "name": "Does Nixring read my text messages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nixring’s extension checks the sender and message body on your iPhone when iOS routes a text from an unknown sender to the filter. It stores only classification counts and the time of the last filtered message. It never uploads or saves the sender or message body."
+        "text": "iOS passes eligible incoming texts from unknown senders to the enabled filter on your iPhone. The extension checks them locally. Nixring does not save or upload the sender or body, read your message history or receive message counts."
       }
     },
     {
@@ -45,7 +45,7 @@
       "name": "Is text filtering free in Nixring?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Text filtering requires Nixring Pro, available weekly or yearly. Apple shows the current local price before you subscribe. Call blocking with the built-in list is free."
+        "text": "No. Text filtering requires Nixring Pro and separate setup in Messages settings. Apple shows the current weekly or yearly price before you subscribe. Blocking up to 10 individual callers is free with ads."
       }
     }
   ]
@@ -99,8 +99,8 @@
           <p class="cta-note">SMS filtering requires Pro. Free call blocking includes ads.</p>
         </div>
         <figure class="receiver">
-          <a class="full-shot" href="/shots/05.webp"><img src="/shots/05-560.webp" srcset="/shots/05-560.webp 560w, /shots/05-840.webp 840w" sizes="(min-width: 811px) 310px, (max-width: 393px) 66vw, 260px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="Example Protection status screen with the call blocking and SMS filter diagnostics in Pro."></a>
-          <figcaption>Pro preview · The status and entry count are examples. Verify the SMS filter in iPhone Settings.</figcaption>
+          <a class="full-shot" href="/shots/05.webp"><img src="/shots/05-560.webp" srcset="/shots/05-560.webp 560w, /shots/05-840.webp 840w" sizes="(min-width: 811px) 310px, (max-width: 393px) 66vw, 260px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="Nixring’s Protection status screen explains how to check the text filter in iOS."></a>
+          <figcaption>Pro 1.1.2 preview · Select Nixring separately in your iPhone’s message filtering settings.</figcaption>
         </figure>
       </div>
       </section>
@@ -110,9 +110,9 @@
         <p class="eyebrow">Step one, no app needed</p>
         <h2>Switch on Filter Unknown Senders</h2>
         <ol class="steps">
-          <li><h3>Settings, then Messages</h3><p>Scroll to the message filtering section.</p></li>
-          <li><h3>Turn on Filter Unknown Senders</h3><p>Messages from anyone not in your contacts, and who you have never replied to, move into a separate list.</p></li>
-          <li><h3>Silence what is left</h3><p>In Settings, Notifications, Messages, Customize Notifications, switch off notifications for unknown senders. The messages still arrive; they stop interrupting you.</p></li>
+          <li><h3>Open Messages settings</h3><p>Find the unknown sender controls. The menu names can vary by iOS version.</p></li>
+          <li><h3>Filter unknown senders</h3><p>Check the separate list in Messages for senders your iPhone doesn’t recognize.</p></li>
+          <li><h3>Check notifications</h3><p>Review your Messages notification settings before silencing unknown senders. A delivery update or a login code may come from a new number.</p></li>
         </ol>
         <p>For many people this is the whole answer, and it is free. Try it for a week before paying anyone for anything.</p>
         <div class="note limit">
@@ -126,11 +126,11 @@
         <p class="eyebrow">Step two</p>
         <h2>What a message filter extension does differently</h2>
         <p>When iOS sends an eligible text from an unknown sender to the Nixring Pro filter, the extension checks the message on your iPhone and returns a classification. It can flag junk or a promotion, or let the message through.</p>
-        <p>The classifier runs offline and looks at three things:</p>
+        <p>Enable the filter in Nixring and select it separately in your iPhone’s message settings. These rules run on your phone.</p>
         <ul class="checks">
-          <li><strong>28 scam phrases.</strong> The wording that carries a smishing attempt, such as asking you to verify an account, warning that a parcel could not be delivered, or announcing a prize.</li>
-          <li><strong>Links.</strong> Every host in the message is extracted, including addresses written without a protocol. 10 known link shorteners and 16 domain endings that scam campaigns rely on send a message straight to Junk. An optional aggressive mode treats any link at all as junk.</li>
-          <li><strong>8 promotional words.</strong> Sales and discount wording gets the softer promotion verdict, which files the message without calling it a scam.</li>
+          <li><strong>Suspicious phrases.</strong> The filter looks for wording such as prize claims. Ordinary texts can also match.</li>
+          <li><strong>Links.</strong> Some shortened links and domain endings can trigger Junk. The optional block-all-links setting can also catch legitimate links, such as a password reset.</li>
+          <li><strong>Promotions.</strong> Offers and discount wording can move a text to Promotions.</li>
         </ul>
         <p>A whitelist of names, a keyword you would like added, or a per-sender exception are not available. The lists above are fixed in the app; the only switch you control is aggressive link mode.</p>
         <div class="cta">
@@ -145,11 +145,11 @@
         <p class="eyebrow">Limits worth knowing before you pay</p>
         <h2>Three limits of Nixring’s SMS filter</h2>
         <ul class="checks minus">
-          <li>The extension can only check messages that iOS routes to it from unknown senders.</li>
+          <li>It checks only eligible SMS and MMS from unknown senders. It never checks iMessage.</li>
           <li>It cannot delete a message, reply to it, or report it to a carrier. The only outcome is which folder the message lands in.</li>
           <li>It cannot learn from your corrections, because it is never told whether its verdict was right.</li>
         </ul>
-        <p>A message wrongly filed as junk is still in the Junk folder in Messages, so nothing is lost. It is worth checking that folder for the first week.</p>
+        <p>If a login code or delivery update is missing, check Junk and Unknown Senders in Messages. Older Nixring filters could flag routine login wording. You can turn off the Nixring filter in iPhone settings while you investigate.</p>
       </div>
     </section>
 
@@ -160,19 +160,19 @@
         <div class="faq">
         <div>
           <h3>How do I stop spam texts on iPhone without an app?</h3>
-          <p>Open Settings, Messages, and switch on Filter Unknown Senders. iOS then moves every message from a sender who is not in your contacts and who you have never replied to into a separate Unknown Senders list, and stops the notifications. This is built into iOS, costs nothing, and is the first thing to try.</p>
+          <p>Open Messages settings and look for the option to screen or filter unknown senders. Check the separate list and notification settings for messages you want to keep. Apple includes these controls with iOS.</p>
         </div>
         <div>
           <h3>What does a Message Filter app add on top of that?</h3>
-          <p>Apple's own filter sorts by whether it knows the sender. A filter extension sorts by what the message says, so a scam text lands in Junk while a two-factor code from an unknown short code can stay in your inbox. Both mechanisms run at the same time.</p>
+          <p>A message filter can also use message wording and links. Nixring Pro checks eligible SMS and MMS from unknown senders. It can miss scams or flag a legitimate text. It never checks iMessage.</p>
         </div>
         <div>
           <h3>Does Nixring read my text messages?</h3>
-          <p>Nixring’s extension checks the sender and message body on your iPhone when iOS routes a text from an unknown sender to the filter. It stores only classification counts and the time of the last filtered message. It never uploads or saves the sender or message body.</p>
+          <p>iOS passes eligible incoming texts from unknown senders to the enabled filter on your iPhone. The extension checks them locally. Nixring does not save or upload the sender or body, read your message history or receive message counts.</p>
         </div>
         <div>
           <h3>Is text filtering free in Nixring?</h3>
-          <p>No. Text filtering requires Nixring Pro, available weekly or yearly. Apple shows the current local price before you subscribe. Call blocking with the built-in list is free.</p>
+          <p>No. Text filtering requires Nixring Pro and separate setup in Messages settings. Apple shows the current weekly or yearly price before you subscribe. Blocking up to 10 individual callers is free with ads.</p>
         </div>
       </div>
         <p><a href="/">Back to the Nixring home page</a></p>
@@ -184,10 +184,10 @@
         <p class="eyebrow">Related</p>
         <h2>Keep reading</h2>
         <div class="guides">
-        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>Exactly what the free tier blocks, what it does not, and where the paid line sits.</span></a>
-        <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Wangiri callback fraud, the prefixes involved, and how to shut the whole range.</span></a>
+        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>See when ten free entries are enough and what Pro adds.</span></a>
+        <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Why a missed call can be bait and how to block just the repeat number.</span></a>
         <a href="/call-blocker-no-contacts-upload.html"><strong>No contacts upload</strong><span>The iOS permission model behind a blocker that never reads your address book.</span></a>
-        <a href="/truecaller-alternative-iphone.html"><strong>Truecaller alternative</strong><span>An honest comparison. Truecaller names unknown callers; Nixring never sees them.</span></a>
+        <a href="/truecaller-alternative-iphone.html"><strong>Truecaller alternative</strong><span>Compare caller ID with a personal list of repeat callers.</span></a>
       </div>
       </div>
     </section>
@@ -197,7 +197,7 @@
       <div class="footcols">
         <div>
           <h2>Nixring</h2>
-          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">A spam call and junk text blocker for iPhone that keeps its list on the phone. Free to download, iOS 17.0 or later.</p>
+          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">Block up to 10 numbers free with ads on iPhone. Pro adds ranges, exceptions and text filtering. iOS 17 or later.</p>
           <p><a data-aso-cta="footer" href="https://apps.apple.com/app/id6792562928?ct=footer&amp;mt=8&amp;pt=128877661">Download on the App Store</a></p>
         </div>
         <div>

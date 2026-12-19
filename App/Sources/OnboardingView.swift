@@ -12,34 +12,34 @@ struct OnboardingView: View {
                 TabView(selection: $page) {
                     OnboardPanel(icon: "lock.shield.fill", title: "Your privacy, by design",
                                  lines: [
-                                    "Nixring blocks spam calls and scam texts 100% on your iPhone.",
-                                    "Your contacts and blocklist never leave your phone. No upload. No tracking. No data sold — ever.",
+                                    "Choose the numbers you want to block. Add up to ten for free.",
+                                    "Matching runs on your iPhone without uploading contacts or messages. The free app includes Google ads.",
                                  ]).tag(0)
 
                     OnboardPanel(icon: "phone.down.fill", title: "Turn on call blocking",
-                                 lines: ["Enable Nixring in Settings so it can silence known spam callers before your phone even rings."],
+                                 lines: ["Enable Nixring in Settings. Then add unwanted callers to your Blocklist using the country code."],
                                  buttonTitle: "Open Call Settings",
                                  buttonAction: { model.openCallSettings() }).tag(1)
 
-                    OnboardPanel(icon: "message.badge.filled.fill", title: "Filter junk texts",
+                    OnboardPanel(icon: "message.badge.filled.fill", title: "Filter texts with Pro",
                                  lines: [
-                                    "Open Settings ▸ Messages ▸ Unknown & Spam and switch on “Nixring” under SMS Filtering.",
-                                    "Scam texts from unknown senders then move to a Junk folder automatically.",
+                                    "Choose Nixring as your message filter in iOS, then turn on the filter in the app.",
+                                    "Nixring checks SMS and MMS from unknown senders. Review Junk for missed messages.",
                                  ],
                                  buttonTitle: "Open Settings",
                                  buttonAction: openAppSettings).tag(2)
 
-                    OnboardPanel(icon: "checkmark.seal.fill", title: "You're protected",
+                    OnboardPanel(icon: "checkmark.seal.fill", title: "Check your rules",
                                  lines: [
-                                    "That's it — Nixring runs quietly in the background.",
-                                    "Add your own numbers, keep real callers whitelisted, and see everything you blocked any time.",
+                                    "Try a number in Shield to see how your list would handle it.",
+                                    "Use Pro for trusted exceptions and ranges. A range can also block real callers.",
                                  ]).tag(3)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .always))
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
 
                 VStack(spacing: 10) {
-                    PrimaryButton(title: page == lastPage ? "Start protecting me" : "Continue",
+                    PrimaryButton(title: page == lastPage ? String(localized: "Open Nixring") : String(localized: "Continue"),
                                   systemImage: page == lastPage ? "checkmark" : nil) {
                         if page == lastPage { model.completeOnboarding() }
                         else { withAnimation { page += 1 } }
@@ -60,27 +60,39 @@ struct OnboardingView: View {
 
 private struct OnboardPanel: View {
     let icon: String
-    let title: String
-    let lines: [String]
-    var buttonTitle: String? = nil
+    let title: LocalizedStringKey
+    let lines: [LocalizedStringKey]
+    var buttonTitle: LocalizedStringKey? = nil
     var buttonAction: (() -> Void)? = nil
 
     var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                content
+                    .frame(minHeight: max(0, proxy.size.height - 76))
+                    .padding(.top, 16)
+                    .padding(.bottom, 60) // Leave space for the page indicator.
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: 24) {
-            Spacer()
             ZStack {
-                Circle().fill(Palette.shieldGlow).frame(width: 220, height: 220)
+                Circle().fill(Palette.shieldGlow).frame(width: 184, height: 184)
                 Image(systemName: icon)
-                    .font(.system(size: 74, weight: .semibold))
+                    .accessibilityHidden(true)
+                    .font(.system(size: 68, weight: .semibold))
                     .foregroundStyle(Palette.accentGradient)
             }
             VStack(spacing: 14) {
                 Text(title)
-                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                    .font(.system(.title, design: .rounded, weight: .bold))
                     .foregroundStyle(Palette.textPrimary)
                     .multilineTextAlignment(.center)
-                ForEach(lines, id: \.self) { line in
-                    Text(line)
+                ForEach(lines.indices, id: \.self) { index in
+                    Text(lines[index])
                         .font(.body)
                         .foregroundStyle(Palette.textSecondary)
                         .multilineTextAlignment(.center)
@@ -91,12 +103,12 @@ private struct OnboardPanel: View {
             if let buttonTitle, let buttonAction {
                 Button(action: buttonAction) {
                     Text(buttonTitle).fontWeight(.semibold)
+                        .multilineTextAlignment(.center)
                         .padding(.horizontal, 22).padding(.vertical, 12)
                         .background(Palette.surfaceHi, in: Capsule())
                         .foregroundStyle(Palette.accent)
                 }
             }
-            Spacer(); Spacer()
         }
         .frame(maxWidth: .infinity)
     }

@@ -72,7 +72,7 @@ public struct CallRule: Codable, Equatable, Sendable, Identifiable {
 }
 
 /// Offline SMS classification rules. Content is never persisted or transmitted — only these
-/// rules leave the user's device (they don't, they're local), and messages are matched in memory.
+/// rules are read by the extension, which never writes to the shared container.
 public struct SmsRules: Codable, Equatable, Sendable {
     public var enabled: Bool
     /// Body contains any of these (case-insensitive) → junk.
@@ -101,6 +101,12 @@ public struct SmsRules: Codable, Equatable, Sendable {
     }
 
     public static let defaultKeywords: [String] = [
+        "your account is suspended", "you have won", "you've won", "claim your prize",
+        "pay a customs fee", "pay a delivery fee", "investment opportunity",
+    ]
+
+    // Only migrate the exact, pre-1.1.2 preset. Leave user-defined rules untouched.
+    static let legacyKeywords = [
         "verify your account", "suspended", "click the link", "urgent", "act now",
         "gift card", "you have won", "you've won", "claim your prize", "congratulations you",
         "bank account", "unusual activity", "confirm your identity", "package could not",
@@ -138,6 +144,11 @@ public struct NixringSettings: Codable, Equatable, Sendable {
     public var smsFilterEnabled: Bool
     public var autoUpdateEnabled: Bool
     public var isPro: Bool
+    public var proUntil: Date?
+
+    public func hasPro(at date: Date = .now) -> Bool {
+        isPro && (proUntil.map { $0 > date } ?? true)
+    }
 
     public init(protectionEnabled: Bool = true, smsFilterEnabled: Bool = true, autoUpdateEnabled: Bool = false, isPro: Bool = false) {
         self.protectionEnabled = protectionEnabled
@@ -174,6 +185,8 @@ public struct NixringData: Codable, Equatable, Sendable {
     public var stats: BlockStats
     /// Numbers pulled from the static remote list (Pro auto-update).
     public var cachedRemote: [BlocklistEntry]
+    /// A missing version denotes the legacy, unverified starter feed.
+    public var remoteVersion: Int? = BundledBlocklist.formatVersion
 
     public init(customBlocklist: [BlocklistEntry] = [],
                 whitelist: [WhitelistEntry] = [],

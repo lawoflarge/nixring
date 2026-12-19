@@ -1,0 +1,23 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSUserTrackingUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nixring can show advertising that fits you instead of advertising picked at random. Say no and nothing changes: the app blocks exactly the same calls either way."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nixring kann dir Werbung zeigen, die zu deinen Interessen passt. Wenn du ablehnst, sperrt Nixring genau dieselben Anrufe."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -6,7 +6,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy | Nixring</title>
-<meta name="description" content="How Nixring handles local call blocking, SMS filtering, ads, app recommendations, and website analytics. Effective December 17, 2026.">
+<meta name="description" content="How Nixring handles local call blocking, SMS filtering, ads, app recommendations, and website analytics. Effective December 19, 2026.">
 
 <style>
   :root{
@@ -95,7 +95,7 @@
 <main class="doc">
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="eff">Effective December 17, 2026</p>
+    <p class="eff">Effective December 19, 2026</p>
 
     <div class="callout">
       <p>Short version: the blocking runs entirely on your device. Your contacts, calls and messages are never collected, uploaded or sold, and there is no account. The free version shows advertising from Google; Nixring Pro removes it. Blocklist updates and optional app recommendations also use a connection as described below.</p>
@@ -116,10 +116,10 @@
 
     <h2>3. How blocking works on-device</h2>
     <p>Nixring supplies a list of numbers to Apple’s <strong>Call Directory</strong>. iOS matches incoming calls against the list without reporting each call to Nixring.</p>
-    <p>When you enable text filtering with Pro, iOS can send a message from an unknown sender to Nixring’s <strong>Message Filter</strong> extension on your device. It checks the message locally and returns a classification. The extension does not save or upload the sender or message body.</p>
+    <p>When you enable text filtering with Pro, iOS can send an eligible SMS or MMS from an unknown sender to Nixring’s <strong>Message Filter</strong> extension on your device. It checks the message locally and returns a classification. The filter never checks iMessage. The extension does not save or upload the sender or message body.</p>
 
     <h2>4. Data stored on your device</h2>
-    <p>Your lists, rules, preferences, and filter statistics stay on your iPhone. Statistics include counts of messages classified as junk or promotions and the time a message was last filtered. They do not include the text or sender.</p>
+    <p>Your lists, rules and preferences stay on your iPhone. Nixring receives no call history or filtered-message totals from iOS. Versions through 1.1.1 displayed a local estimate and attempted to save a count and the last filter time on the device. That estimate could be incomplete. Version 1.1.2 stops collecting and displaying these counters.</p>
 
     <h2>5. Subscriptions and payments</h2>
     <p>Nixring offers an optional auto-renewing subscription. All purchases and subscription management are handled by <strong>Apple's App Store and StoreKit</strong>. We never see or store your payment details. Apple's handling of your purchase is governed by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
@@ -135,7 +135,7 @@
 
 
     <h2>7. Blocklist updates and this website</h2>
-    <p>With Nixring Pro the app downloads one public file, <a href="https://nixring.vercel.app/blocklist.json">blocklist.json</a>, to refresh the spam list. Every user downloads the same file without an account or persistent user identifier. The hosting provider necessarily receives an IP address to deliver the file and secure the service.</p>
+    <p>With Nixring Pro, you can have the app check one public file, <a href="https://nixring.vercel.app/blocklist.json">blocklist.json</a>, for list updates. The app requests the same file for everyone without an account or persistent user identifier. The hosting provider necessarily receives an IP address to deliver the file and secure the service.</p>
     <p>Our marketing pages and guides use <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener noreferrer">Vercel Web Analytics</a> to count visitors, page views, and App Store clicks without cookies. Vercel uses a temporary hash to estimate unique visitors and discards the session after 24 hours. Reports can include the referring site, browser, device type, and approximate location.</p>
     <p>We remove query strings and fragments from the page URL sent to Analytics. App Store click events include the page path and the link placement. The <a href="/block-number-ranges-iphone.html">sample call exercise</a> runs with fictional data in your browser. It sends no rule choices or outcomes to Analytics. The privacy, support, and terms pages do not load Analytics.</p>
 

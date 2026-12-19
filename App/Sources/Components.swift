@@ -3,10 +3,11 @@ import SwiftUI
 /// Big animated status ring on the home screen.
 struct ShieldRing: View {
     let active: Bool
+    let summary: LocalizedStringKey
     var body: some View {
         ZStack {
             if active {
-                Circle().fill(Palette.shieldGlow).frame(width: 320, height: 320)
+                Circle().fill(Palette.shieldGlow).frame(maxWidth: 320).frame(height: 252)
             }
             Circle().stroke(Palette.stroke, lineWidth: 14).frame(width: 196, height: 196)
             Circle()
@@ -20,7 +21,7 @@ struct ShieldRing: View {
                 Image(systemName: active ? "checkmark.shield.fill" : "shield.slash.fill")
                     .font(.system(size: 46, weight: .bold))
                     .foregroundStyle(active ? Palette.accent : Palette.textMuted)
-                Text(active ? "Protected" : "Paused")
+                Text(summary).multilineTextAlignment(.center).frame(maxWidth: 154)
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Palette.textPrimary)
             }
@@ -29,7 +30,7 @@ struct ShieldRing: View {
 }
 
 struct StatTile: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
     let systemImage: String
     var tint: Color = Palette.accent

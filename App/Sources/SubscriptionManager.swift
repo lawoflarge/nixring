@@ -19,7 +19,26 @@ final class SubscriptionManager {
 
         var id: String { product.id }
         var currency: String { product.priceFormatStyle.currencyCode }
-        var rate: String { "\(product.displayPrice)/\(id == NixringProduct.weekly ? "week" : "year")" }
+        var rate: String {
+            id == NixringProduct.weekly
+                ? String(localized: "\(product.displayPrice)/week")
+                : String(localized: "\(product.displayPrice)/year")
+        }
+
+        // Keep the validated trial unchanged for checkout comparisons.
+        var trialDescription: String? {
+            guard let trial, let offer = product.subscription?.introductoryOffer else { return self.trial }
+            // freeTrial has already checked these factors for overflow.
+            let quantity = offer.period.value * offer.periodCount
+            let amount = String(quantity)
+            switch offer.period.unit {
+            case .day: return quantity == 1 ? String(localized: "1 day") : String(localized: "\(amount) days")
+            case .week: return quantity == 1 ? String(localized: "1 week") : String(localized: "\(amount) weeks")
+            case .month: return quantity == 1 ? String(localized: "1 month") : String(localized: "\(amount) months")
+            case .year: return quantity == 1 ? String(localized: "1 year") : String(localized: "\(amount) years")
+            @unknown default: return trial
+            }
+        }
 
         static func == (lhs: Self, rhs: Self) -> Bool {
             lhs.id == rhs.id && lhs.group == rhs.group && lhs.trial == rhs.trial &&
@@ -56,8 +75,8 @@ final class SubscriptionManager {
 
     private(set) var plans: [Plan] = []
     private(set) var phase: StoreLoadPhase = .idle
-    private enum Access { case unknown, free, pro }
-    private var access: Access = .unknown
+    private(set) var access: SubscriptionAccess = .notChecked
+    var extensionDeadline: Date? { receipts.values.map(\.deadline).max() }
     private var checksInFlight = 0
     private var sceneIsActive = true
     private var needsFreshCheck = true
@@ -99,9 +118,9 @@ final class SubscriptionManager {
     var canBuy: Bool { isVerifiedFree && phase == .loaded }
     var statusMessage: String? {
         if let errorMessage { return errorMessage }
-        if pendingApproval { return "Your purchase is waiting for approval. Pro will unlock automatically once approved." }
+        if pendingApproval { return String(localized: "Your purchase is waiting for approval. Pro will unlock automatically once approved.") }
         if !busy && !isPro && (needsVerification || access == .unknown) {
-            return "Your subscription couldn’t be verified. Restore purchases to check again."
+            return String(localized: "Your subscription couldn’t be verified. Restore purchases to check again.")
         }
         return nil
     }
@@ -163,7 +182,7 @@ final class SubscriptionManager {
         // Reconfirm the exact offer the customer saw before invoking StoreKit.
         await fetchPlans()
         guard plans == displayed, let current = plans.first(where: { $0.id == shown.id }) else {
-            errorMessage = "The available plans changed. Review the current terms before subscribing."
+            errorMessage = String(localized: "The available plans changed. Review the current terms before subscribing.")
             return
         }
         await scan()
@@ -175,7 +194,7 @@ final class SubscriptionManager {
             case .success(let result):
                 await receive(result, expected: current.id)
                 if !isPro {
-                    errorMessage = "We couldn’t confirm Pro access. Restore purchases to check again."
+                    errorMessage = String(localized: "We couldn’t confirm Pro access. Restore purchases to check again.")
                 }
             case .pending:
                 if !isPro { pendingApproval = true }
@@ -202,7 +221,7 @@ final class SubscriptionManager {
             guard revision == before else { return }
             await scan(afterRestore: true)
             if !checking, access == .free, !pendingApproval, !needsVerification {
-                errorMessage = "No active Nixring Pro subscription on this Apple Account."
+                errorMessage = String(localized: "No active Nixring Pro subscription on this Apple Account.")
             }
         } catch StoreKitError.userCancelled {
             return

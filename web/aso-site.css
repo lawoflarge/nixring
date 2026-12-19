@@ -152,15 +152,15 @@ section:first-of-type{border-top:0}
 .exercise p:not(.eyebrow){color:var(--ink-2)}
 .bike-card{
   display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;
-  color:#8cf9d7;padding:42px 0;border-radius:2rem;
+  padding:20px 0;border-radius:2rem;
   background:radial-gradient(ellipse at 50% 55%,#145451,#091727);
 }
 .bike-card::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle,#86f9df30 0 1px,transparent 2px 21px)}
-.bike-card svg{display:block;width:62%;height:auto;transform:rotate(-4deg)}
+.bike-card img{display:block;width:100%;height:auto}
 @media(max-width:680px){
   .exercise{grid-template-columns:minmax(0,1fr);gap:24px}
   .bike-card{padding:16px 0}
-  .bike-card svg{max-width:210px}
+  .bike-card img{max-width:408px}
 }
 
 /* ---- screenshots ---- */

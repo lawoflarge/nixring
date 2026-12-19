@@ -15,7 +15,13 @@ class CallDirectoryHandler: CXCallDirectoryProvider {
         context.delegate = self
 
         let store = AppGroupStore(groupID: Self.appGroupID)
-        let data = store.load()
+        let data: NixringData
+        do {
+            data = try store.read()
+        } catch {
+            context.cancelRequest(withError: error)
+            return
+        }
         let bundled = BundledBlocklist.loadBundled(from: Bundle(for: Self.self))
         let lists = CallDirectoryBuilder.build(data: data, bundled: bundled)
 

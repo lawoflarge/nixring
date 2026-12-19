@@ -73,7 +73,7 @@ struct PaywallView: View {
             }
             Text("Nixring Pro")
                 .font(.system(size: 28, weight: .bold, design: .rounded)).foregroundStyle(Palette.textPrimary)
-            Text("Filter junk texts and keep your spam call blocklist up to date.")
+            Text("Block a range, then let a trusted caller through.")
                 .font(.subheadline).foregroundStyle(Palette.textSecondary).multilineTextAlignment(.center)
         }
     }
@@ -82,12 +82,10 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: 12) {
             feature("infinity", "Unlimited blocked numbers")
             feature("message.badge.filled.fill", "Junk & scam text filtering")
-            feature("arrow.triangle.2.circlepath", "Auto-updating spam blocklist")
-            feature("slider.horizontal.3", "Prefix & range rules")
+            feature("slider.horizontal.3", "Block fixed-length ranges")
             feature("checkmark.seal.fill", "Whitelist real callers")
-            feature("chart.bar.fill", "Full protection stats")
-            feature("rectangle.slash", "No advertising")
-            Text("The free version carries a banner on the shield, blocklist and settings screens, and one full screen ad after a number has been added. Never over the keypad. Pro removes all of it.")
+            feature("rectangle.slash", "Remove Google ads")
+            Text("Free includes ten personal numbers and Google ads. SMS and MMS filtering works for unknown senders after setup in iOS. The optional public list currently has no confirmed numbers.")
                 .font(.footnote).foregroundStyle(Palette.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 2)
@@ -95,7 +93,7 @@ struct PaywallView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func feature(_ icon: String, _ text: String) -> some View {
+    private func feature(_ icon: String, _ text: LocalizedStringKey) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon).foregroundStyle(Palette.accent).frame(width: 26)
             Text(text).foregroundStyle(Palette.textPrimary)
@@ -160,15 +158,18 @@ struct PaywallView: View {
             Button { selected = id } label: {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(weekly ? "Weekly" : "Yearly")
+                        Text(weekly ? String(localized: "Weekly") : String(localized: "Yearly"))
                             .font(.headline).foregroundStyle(Palette.textPrimary)
                         Text(plan.rate).font(.headline).foregroundStyle(Palette.textPrimary)
-                        if let duration = plan.trial {
-                            Text("Free for \(duration), then billed \(weekly ? "weekly" : "yearly")")
+                        if let duration = plan.trialDescription {
+                            Text(weekly
+                                 ? String(localized: "Free for \(duration), then billed weekly")
+                                 : String(localized: "Free for \(duration), then billed yearly"))
                                 .font(.footnote).foregroundStyle(Palette.textSecondary)
                         }
                         if !weekly, let savings = subs.annualSavings {
-                            Text("Save \(savings)% vs. 52 weekly payments")
+                            let percentage = String(savings) + "%"
+                            Text("Save \(percentage) vs. 52 weekly payments")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Palette.accent)
                         }
@@ -191,13 +192,16 @@ struct PaywallView: View {
     @ViewBuilder
     private func checkout(_ plan: SubscriptionManager.Plan) -> some View {
         if subs.busy || subs.phase == .loading {
-            ProgressView(subs.isPurchasing ? "Confirming purchase…" : "Checking your subscription…")
+            ProgressView(subs.isPurchasing
+                         ? String(localized: "Confirming purchase…")
+                         : String(localized: "Checking your subscription…"))
         } else if subs.canBuy {
             let presentation = model.paywallPresentation
             let displayed = subs.plans
-            let title = plan.trial.map { "Start free trial · \($0)" } ?? "Subscribe for \(plan.rate)"
-            let terms = plan.trial.map { "Free for \($0), then \(plan.rate)." }
-                ?? "Your Apple Account is charged \(plan.rate) starting at confirmation."
+            let title = plan.trialDescription.map { String(localized: "Start free trial · \($0)") }
+                ?? String(localized: "Subscribe for \(plan.rate)")
+            let terms = plan.trialDescription.map { String(localized: "Free for \($0), then \(plan.rate).") }
+                ?? String(localized: "Your Apple Account is charged \(plan.rate) starting at confirmation.")
             Text(terms)
                 .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.textPrimary)
                 .multilineTextAlignment(.center)
@@ -213,7 +217,7 @@ struct PaywallView: View {
 
     private var footerLinks: some View {
         HStack(spacing: 18) {
-            Button(subs.isRestoring ? "Restoring…" : "Restore purchases") { Task { await model.restore() } }
+            Button(subs.isRestoring ? String(localized: "Restoring…") : String(localized: "Restore purchases")) { Task { await model.restore() } }
                 .disabled(subs.busy)
             Link("Terms", destination: AppLinks.terms)
             Link("Privacy", destination: AppLinks.privacy)

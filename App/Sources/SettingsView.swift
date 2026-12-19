@@ -1,5 +1,6 @@
 import SwiftUI
 import CrossPromotionUI
+import StoreReviewSupport
 import NixringCore
 
 struct SettingsView: View {
@@ -19,7 +20,9 @@ struct SettingsView: View {
             List {
                 if model.isPro { proActiveSection } else { upgradeSection }
 
-                Section("Blocklist updates") {
+                Section {
+                    Text("The public list is separate from numbers you add. It currently has no confirmed spam entries. Pro can check for updates when you open Nixring.")
+                        .font(.footnote).foregroundStyle(Palette.textSecondary)
                     Toggle("Auto-update blocklist",
                            isOn: Binding(get: { model.data.settings.autoUpdateEnabled },
                                          set: { on in Task { await model.setAutoUpdate(on) } }))
@@ -30,21 +33,28 @@ struct SettingsView: View {
                             if model.isUpdatingList { ProgressView() }
                         }
                     }
+                    .disabled(model.isUpdatingList)
+                    if model.updateFailed {
+                        Text("Couldn’t check for updates. Your saved list hasn’t changed.")
+                            .foregroundStyle(Palette.amber)
+                    }
                     if let updated = model.data.stats.lastUpdated {
-                        Text("Last updated \(updated.formatted(date: .abbreviated, time: .shortened))")
+                        Text("Last checked \(updated.formatted(date: .abbreviated, time: .shortened))")
                             .font(.caption).foregroundStyle(Palette.textMuted)
                     }
+                } header: {
+                    Text("Public list · Pro")
                 }
                 .listRowBackground(Palette.surface)
 
                 Section {
-                    Toggle("Aggressive mode: block all links",
+                    Toggle("Send all links to Junk",
                            isOn: Binding(get: { model.data.smsRules.blockAllLinks },
                                          set: { model.setBlockAllLinks($0) }))
                 } header: {
-                    Text("Text filtering")
+                    Text("Text filtering · Pro")
                 } footer: {
-                    Text("When on, any text from an unknown sender that contains a link is filtered as junk.")
+                    Text("Requires Nixring Pro and the iOS message filter. This may hide useful links in SMS and MMS from unknown senders. Check Junk in Messages.")
                 }
                 .listRowBackground(Palette.surface)
 
@@ -56,6 +66,9 @@ struct SettingsView: View {
                     Link(destination: AppLinks.privacy) { linkRow("Privacy Policy", "hand.raised.fill") }
                     Link(destination: AppLinks.terms) { linkRow("Terms of Use (EULA)", "doc.text.fill") }
                     Link(destination: AppLinks.support) { linkRow("Support", "questionmark.circle.fill") }
+                    if let url = writeReviewURL(appID: 6792562928) {
+                        Link(destination: url) { linkRow("Write a review", "square.and.pencil") }
+                    }
                     // Only where consent was asked for, which is what the consent
                     // SDK reports, and only in answer to a tap, which is what it
                     // requires. The answer has to stay changeable.
@@ -66,7 +79,9 @@ struct SettingsView: View {
                             HStack(spacing: 12) {
                                 Image(systemName: "slider.horizontal.3")
                                     .foregroundStyle(Palette.accent).frame(width: 24)
-                                Text(ads.privacyRetry ? "Retry advertising privacy choices" : "Advertising privacy choices")
+                                Text(ads.privacyRetry
+                                     ? String(localized: "Retry advertising privacy choices")
+                                     : String(localized: "Advertising privacy choices"))
                                     .foregroundStyle(Palette.textPrimary)
                                 Spacer()
                             }
@@ -77,7 +92,7 @@ struct SettingsView: View {
                 .listRowBackground(Palette.surface)
 
                 Section {
-                    Button(model.subs.isRestoring ? "Restoring…" : "Restore purchases") {
+                    Button(model.subs.isRestoring ? String(localized: "Restoring…") : String(localized: "Restore purchases")) {
                         Task { await model.restore() }
                     }
                         .foregroundStyle(Palette.accent)
@@ -139,7 +154,7 @@ struct SettingsView: View {
         .listRowBackground(Palette.surface)
     }
 
-    private func linkRow(_ title: String, _ icon: String) -> some View {
+    private func linkRow(_ title: LocalizedStringKey, _ icon: String) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon).foregroundStyle(Palette.accent).frame(width: 24)
             Text(title).foregroundStyle(Palette.textPrimary)

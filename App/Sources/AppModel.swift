@@ -14,23 +14,38 @@ final class AppModel {
     private static let onboardedKey = "nixring.hasOnboarded"
 
     var data: NixringData
-    var counters: NixringCounters = .zero
+    private(set) var hasStorageError = false
+    private(set) var reloadFailed = false
+    private(set) var isReloading = false
+    private var needsReload = false
+    private(set) var updateFailed = false
     var callDirStatus: CXCallDirectoryManager.EnabledStatus = .unknown
-    var hasOnboarded: Bool
+    var hasOnboarded = false
     private(set) var paywallPresentation: UUID?
     var showPaywall = false {
         didSet {
             if oldValue != showPaywall { paywallPresentation = showPaywall ? UUID() : nil }
         }
     }
-    private(set) var bundledCount = 0
+    private(set) var bundled: [BlocklistEntry] = []
     private(set) var isUpdatingList = false
 
     let subs = SubscriptionManager()
     private let store = AppGroupStore(groupID: AppModel.appGroupID)
 
     init() {
-        data = AppGroupStore(groupID: AppModel.appGroupID).load()
+        data = .empty
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["NIXRING_SCREENSHOT"] == "1" {
+            applyScreenshotStateIfNeeded()
+            return
+        }
+        #endif
+        do {
+            data = try store.read()
+        } catch {
+            hasStorageError = true
+        }
         hasOnboarded = UserDefaults.standard.bool(forKey: AppModel.onboardedKey)
         subs.onEntitlementChanged = { [weak self] in self?.syncProFlag() }
     }
@@ -64,26 +79,33 @@ final class AppModel {
         #endif
     }
 
-    /// Explicit numbers actively shielding the user (rule expansions excluded — they can be huge).
-    var shieldedNumberCount: Int {
-        let custom = isPro ? data.customBlocklist.count : min(data.customBlocklist.count, Entitlement.freeCustomNumberLimit)
-        let remote = isPro ? data.cachedRemote.count : 0
-        return bundledCount + custom + remote
+    /// Counts configured numbers once, with trusted exceptions applied. Excludes ranges.
+    var exactCount: Int {
+        var preview = data
+        preview.settings.protectionEnabled = true
+        return CallDirectoryBuilder.build(data: preview, bundled: bundled, maxGenerated: 0).blocked.count
     }
 
-    var callProtectionActive: Bool { data.settings.protectionEnabled && callDirStatus == .enabled }
+    var hasRules: Bool {
+        exactCount > 0 || (data.settings.hasPro() && data.callRules.contains(where: \.enabled))
+    }
+
+    var callProtectionActive: Bool {
+        !hasStorageError && !reloadFailed && !isReloading && !needsReload && hasRules &&
+            data.settings.protectionEnabled && callDirStatus == .enabled
+    }
 
     // MARK: lifecycle
 
     func bootstrap() async {
-        bundledCount = BundledBlocklist.loadBundled(from: .main).count
-        counters = store.loadCounters()
-        await subs.refreshEntitlements()
-        await refreshStatus()
-        if data.settings.autoUpdateEnabled && isPro { await updateRemoteList() }
         #if DEBUG
-        applyScreenshotStateIfNeeded()
+        if ProcessInfo.processInfo.environment["NIXRING_SCREENSHOT"] == "1" { return }
         #endif
+        bundled = BundledBlocklist.loadBundled(from: .main)
+        // Refresh installed CallKit entries after an upgrade even with automatic downloads off.
+        await reloadDirectory()
+        await subs.refreshEntitlements()
+        if data.settings.autoUpdateEnabled && isPro { await updateRemoteList() }
     }
 
     #if DEBUG
@@ -93,14 +115,16 @@ final class AppModel {
         hasOnboarded = true
         data.settings.protectionEnabled = true
         data.settings.smsFilterEnabled = true
-        if data.customBlocklist.isEmpty {
-            data.customBlocklist = [
-                BlocklistEntry(e164: "+18005550142", label: "Robocaller", source: .custom),
-                BlocklistEntry(e164: "+491771234567", source: .custom),
-                BlocklistEntry(e164: "+442071234567", source: .custom),
-            ]
+        data.settings.isPro = isPro
+        data.customBlocklist = [
+            BlocklistEntry(e164: "+12025550144"),
+            BlocklistEntry(e164: "+12025550105"),
+            BlocklistEntry(e164: "+12025550189"),
+        ]
+        if isPro {
+            data.whitelist = [WhitelistEntry(e164: "+12025550142", label: "Bike shop")]
+            data.callRules = [CallRule(prefix: "1202555014", suffixDigits: 1)]
         }
-        counters = NixringCounters(textsFiltered: 47, textsPromotion: 12, lastFiltered: nil)
         callDirStatus = .enabled
         if env["NIXRING_PAYWALL"] == "1" { showPaywall = true }
     }
@@ -108,14 +132,15 @@ final class AppModel {
 
     func refresh() async {
         #if DEBUG
-        if ProcessInfo.processInfo.environment["NIXRING_SCREENSHOT"] == "1" {
-            applyScreenshotStateIfNeeded()
-            return
-        }
+        // The initializer seeded the sample once. Replacing it on activation
+        // changes rule IDs and correctly invalidates an open number check.
+        if ProcessInfo.processInfo.environment["NIXRING_SCREENSHOT"] == "1" { return }
         #endif
-        counters = store.loadCounters()
+        if hasStorageError { await retryStorage() }
         await subs.refreshEntitlements()
+        let previous = callDirStatus
         await refreshStatus()
+        if callDirStatus == .enabled && (previous != .enabled || reloadFailed) { await reloadDirectory() }
     }
 
     func refreshStatus() async {
@@ -129,83 +154,142 @@ final class AppModel {
     }
 
     private func syncProFlag() {
-        guard data.settings.isPro != subs.isPro else { return }
-        data.settings.isPro = subs.isPro
-        persistAndReload()
+        guard let verified = subs.access.extensionGrant else { return }
+        let deadline = subs.extensionDeadline.map {
+            Date(timeIntervalSince1970: $0.timeIntervalSince1970.rounded(.down))
+        }
+        let grant = verified && (deadline ?? .distantPast) > Date.now
+        guard data.settings.isPro != grant || data.settings.proUntil != deadline else { return }
+        apply {
+            $0.settings.isPro = grant
+            $0.settings.proUntil = deadline
+        }
     }
 
-    private func persistAndReload() {
-        store.save(data)
-        Task { try? await ProtectionController.reload(); await refreshStatus() }
+    func retryStorage() async {
+        do {
+            data = try store.read()
+            hasStorageError = false
+            syncProFlag()
+            await reloadDirectory()
+        } catch {
+            hasStorageError = true
+        }
+    }
+
+    @discardableResult
+    private func apply(reload: Bool = true, _ edit: (inout NixringData) -> Void) -> Bool {
+        guard !hasStorageError else { return false }
+        var next = data
+        edit(&next)
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["NIXRING_SCREENSHOT"] == "1" {
+            data = next
+            return true
+        }
+        #endif
+        guard store.save(next) else {
+            hasStorageError = true
+            return false
+        }
+        data = next
+        if reload {
+            needsReload = true
+            Task { await reloadDirectory() }
+        }
+        return true
+    }
+
+    func reloadDirectory() async {
+        guard !hasStorageError else { return }
+        if isReloading { needsReload = true; return }
+        isReloading = true
+        defer { isReloading = false }
+        repeat {
+            needsReload = false
+            await refreshStatus()
+            guard callDirStatus == .enabled else { return }
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["NIXRING_SCREENSHOT"] == "1" { return }
+            #endif
+            do {
+                try await ProtectionController.reload()
+                reloadFailed = false
+            } catch {
+                reloadFailed = true
+            }
+        } while needsReload
     }
 
     func completeOnboarding() {
+        guard apply({ $0.settings.protectionEnabled = true }) else { return }
         hasOnboarded = true
         UserDefaults.standard.set(true, forKey: Self.onboardedKey)
-        data.settings.protectionEnabled = true
-        persistAndReload()
     }
 
     // MARK: mutations
 
-    enum AddResult { case ok, invalid, duplicate, needsPro }
+    enum AddResult { case ok, invalid, duplicate, needsPro, unavailable }
 
     func addCustomNumber(_ raw: String) -> AddResult {
-        guard let e164 = PhoneNumber.normalize(raw) else { return .invalid }
+        guard let e164 = PhoneNumber.international(raw) else { return .invalid }
         if data.customBlocklist.contains(where: { $0.e164 == e164 }) { return .duplicate }
         if !isPro && data.customBlocklist.count >= Entitlement.freeCustomNumberLimit { return .needsPro }
-        data.customBlocklist.append(BlocklistEntry(e164: e164, source: .custom))
-        persistAndReload()
-        return .ok
+        return apply { $0.customBlocklist.append(BlocklistEntry(e164: e164)) } ? .ok : .unavailable
     }
-    func removeCustom(_ offsets: IndexSet) { data.customBlocklist.remove(atOffsets: offsets); persistAndReload() }
+
+    func removeCustom(_ offsets: IndexSet) { apply { $0.customBlocklist.remove(atOffsets: offsets) } }
 
     func addWhitelist(_ raw: String) -> AddResult {
         guard isPro else { return .needsPro }
-        guard let e164 = PhoneNumber.normalize(raw) else { return .invalid }
+        guard let e164 = PhoneNumber.international(raw) else { return .invalid }
         if data.whitelist.contains(where: { $0.e164 == e164 }) { return .duplicate }
-        data.whitelist.append(WhitelistEntry(e164: e164))
-        persistAndReload()
-        return .ok
+        return apply { $0.whitelist.append(WhitelistEntry(e164: e164)) } ? .ok : .unavailable
     }
-    func removeWhitelist(_ offsets: IndexSet) { data.whitelist.remove(atOffsets: offsets); persistAndReload() }
+
+    func removeWhitelist(_ offsets: IndexSet) { apply { $0.whitelist.remove(atOffsets: offsets) } }
 
     func addRule(prefix raw: String, suffixDigits: Int) -> AddResult {
         guard isPro else { return .needsPro }
-        let digits = raw.filter(\.isNumber)
-        guard !digits.isEmpty else { return .invalid }
-        if data.callRules.contains(where: { $0.prefix == digits }) { return .duplicate }
-        data.callRules.append(CallRule(prefix: digits, suffixDigits: suffixDigits, label: raw))
-        persistAndReload()
-        return .ok
+        guard (1...5).contains(suffixDigits),
+              let prefix = PhoneNumber.international(raw, suffixDigits: suffixDigits) else { return .invalid }
+        let digits = String(prefix.dropFirst())
+        if data.callRules.contains(where: { $0.prefix == digits && $0.suffixDigits == suffixDigits }) { return .duplicate }
+        return apply { $0.callRules.append(CallRule(prefix: digits, suffixDigits: suffixDigits)) } ? .ok : .unavailable
     }
-    func removeRule(_ offsets: IndexSet) { data.callRules.remove(atOffsets: offsets); persistAndReload() }
 
-    func setProtection(_ on: Bool) { data.settings.protectionEnabled = on; persistAndReload() }
+    func removeRule(_ offsets: IndexSet) { apply { $0.callRules.remove(atOffsets: offsets) } }
+
+    func setProtection(_ on: Bool) { apply { $0.settings.protectionEnabled = on } }
 
     func setSMSFilter(_ on: Bool) {
         if on && !isPro { showPaywall = true; return }
-        data.settings.smsFilterEnabled = on
-        store.save(data)
+        apply(reload: false) { $0.settings.smsFilterEnabled = on }
     }
 
-    func setBlockAllLinks(_ on: Bool) { data.smsRules.blockAllLinks = on; store.save(data) }
+    func setBlockAllLinks(_ on: Bool) {
+        if on && !isPro { showPaywall = true; return }
+        apply(reload: false) { $0.smsRules.blockAllLinks = on }
+    }
 
     func setAutoUpdate(_ on: Bool) async {
         if on && !isPro { showPaywall = true; return }
-        data.settings.autoUpdateEnabled = on
-        store.save(data)
+        guard apply(reload: false, { $0.settings.autoUpdateEnabled = on }) else { return }
         if on { await updateRemoteList() }
     }
 
     func updateRemoteList() async {
         guard isPro else { showPaywall = true; return }
+        guard !isUpdatingList, !hasStorageError else { return }
         isUpdatingList = true
+        updateFailed = false
         defer { isUpdatingList = false }
-        if let entries = await RemoteBlocklist.fetch() {
-            data.cachedRemote = entries
-            data.stats.lastUpdated = Date()
-            persistAndReload()
+        guard let entries = await RemoteBlocklist.fetch() else { updateFailed = true; return }
+        guard isPro else { return }
+        apply(reload: entries != data.cachedRemote) {
+            $0.cachedRemote = entries
+            $0.remoteVersion = BundledBlocklist.formatVersion
+            $0.stats.lastUpdated = Date()
         }
     }
 

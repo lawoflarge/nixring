@@ -1,33 +1,27 @@
-// Generate a conservative, clearly-labelled starter blocklist for Nixring.
-// Deterministic (no RNG) so it is reproducible. We deliberately only seed
-// German *service* ranges that are never personal numbers (0900 premium-rate,
-// 0137 televoting, 0180 shared-cost) plus a few well-known international
-// ping-call prefixes — minimising any risk of blocking a real person's phone.
-// The live, growing list is served from the public nixring-blocklist repo.
-import fs from 'fs';
+// Publish the reviewed list verbatim. Never generate or infer spam numbers.
+import { readFileSync, writeFileSync } from 'node:fs';
 
-const entries = [];
-const push = (e164, label) => entries.push({ e164, label });
-
-// German 0900 premium-rate (commonly abused for scams) -> +49900...
-for (let i = 0; i < 20; i++) push(`+49900${(100000 + i * 137).toString().padStart(6, '0')}`, 'Premium-rate spam');
-// German 0137 televoting / ping-call -> +49137...
-for (let i = 0; i < 15; i++) push(`+49137${(700000 + i * 211).toString().padStart(6, '0')}`, 'Televoting spam');
-// German 0180 shared-cost (often abused) -> +49180...
-for (let i = 0; i < 15; i++) push(`+491805${(100000 + i * 173).toString().padStart(6, '0')}`, 'Shared-cost spam');
-// Known international ping-call prefixes (Wangiri fraud)
-const intl = ['216','223','225','234','233','371','373','252','881','679'];
-intl.forEach((cc, k) => {
-  for (let i = 0; i < 3; i++) push(`+${cc}${(9000000 + i * 373 + k).toString()}`, 'Ping-call fraud');
-});
-
-const file = {
-  version: 1,
-  updated: '2026-07-19',
-  note: 'Nixring starter blocklist — German service ranges + known Wangiri prefixes. Grows via updates and your own additions.',
-  entries,
-};
-
-const out = process.argv[2] || 'Resources/blocklist.json';
-fs.writeFileSync(out, JSON.stringify(file, null, 2));
-console.log(`wrote ${entries.length} entries -> ${out}`);
+const source = new URL('../Resources/blocklist.json', import.meta.url);
+const destination = new URL('../web/blocklist.json', import.meta.url);
+const content = readFileSync(source, 'utf8');
+const list = JSON.parse(content);
+if (content !== JSON.stringify(list, null, 2) + '\n') throw new Error('Use canonical JSON without duplicate keys');
+const { version, updated, entries } = list;
+if (typeof updated !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(updated)
+    || !Number.isFinite(Date.parse(updated)) || new Date(updated).toISOString().slice(0, 10) !== updated) {
+  throw new Error('Expected the review date in YYYY-MM-DD format');
+}
+if (version !== 2 || !Array.isArray(entries) || entries.length > 300_000
+    || Object.keys(list).some(key => !['version', 'updated', 'entries'].includes(key))) {
+  throw new Error('Unsupported list format or size');
+}
+const numbers = new Set();
+for (const entry of entries) {
+  if (entry?.confirmed !== true || typeof entry.e164 !== 'string' || Object.keys(entry).length !== 2
+      || !/^\+[1-9][0-9]{3,14}$/.test(entry.e164) || numbers.has(entry.e164)) {
+    throw new Error('List entries need unique, confirmed international numbers');
+  }
+  numbers.add(entry.e164);
+}
+writeFileSync(destination, content);
+console.log(`Published ${entries.length} reviewed entries to the website source.`);

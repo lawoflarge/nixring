@@ -37,9 +37,33 @@ public final class AppGroupStore {
         return e
     }
 
+    /// A fresh installation is empty. A locked or corrupt file must never be treated
+    /// as a fresh installation and then overwritten by a toggle or purchase refresh.
+    public func read() throws -> NixringData {
+        guard let url = fileURL else { throw CocoaError(.fileReadNoPermission) }
+        let bytes: Data
+        do {
+            bytes = try Data(contentsOf: url)
+        } catch CocoaError.fileReadNoSuchFile {
+            return .empty
+        }
+        var value = try Self.makeDecoder().decode(NixringData.self, from: bytes)
+        // Legacy installations saved only a Boolean. Do not infer a subscription
+        // deadline while the host app has not yet verified the current receipt.
+        if value.settings.proUntil == nil { value.settings.isPro = false }
+        if value.remoteVersion != BundledBlocklist.formatVersion {
+            value.cachedRemote.removeAll()
+            value.stats.lastUpdated = nil
+            value.remoteVersion = BundledBlocklist.formatVersion
+        }
+        if value.smsRules.keywords == SmsRules.legacyKeywords {
+            value.smsRules.keywords = SmsRules.defaultKeywords
+        }
+        return value
+    }
+
     public func load() -> NixringData {
-        guard let url = fileURL, let data = try? Data(contentsOf: url) else { return .empty }
-        return (try? Self.makeDecoder().decode(NixringData.self, from: data)) ?? .empty
+        (try? read()) ?? .empty
     }
 
     @discardableResult
@@ -57,7 +81,7 @@ public final class AppGroupStore {
     /// Load, mutate, save, and return the new value.
     @discardableResult
     public func update(_ transform: (inout NixringData) -> Void) -> NixringData {
-        var d = load()
+        guard var d = try? read() else { return .empty }
         transform(&d)
         save(d)
         return d

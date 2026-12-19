@@ -16,6 +16,7 @@ final class AppGroupStoreTests: XCTestCase {
 
         var d = NixringData()
         d.settings.isPro = true
+        d.settings.proUntil = Date(timeIntervalSince1970: 3_155_760_000)
         d.customBlocklist = [BlocklistEntry(e164: "+4930111", label: "Spam", source: .custom)]
         d.whitelist = [WhitelistEntry(e164: "+4930999", label: "Mom")]
         d.stats = BlockStats(callsBlocked: 5, textsFiltered: 2, lastUpdated: Date(timeIntervalSince1970: 1_000_000))
@@ -61,7 +62,9 @@ final class AppGroupStoreTests: XCTestCase {
         let store = AppGroupStore(containerURL: dir)
         // saving config must not wipe counters and vice versa
         store.bumpTextsFiltered(promotion: false)
-        store.save(NixringData(settings: NixringSettings(isPro: true)))
+        var settings = NixringSettings(isPro: true)
+        settings.proUntil = Date(timeIntervalSince1970: 3_155_760_000)
+        store.save(NixringData(settings: settings))
         XCTAssertEqual(store.loadCounters().textsFiltered, 1)
         XCTAssertTrue(store.load().settings.isPro)
     }
