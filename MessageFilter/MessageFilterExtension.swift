@@ -19,7 +19,7 @@ extension MessageFilterExtension: ILMessageFilterQueryHandling {
         let data = store.load()
 
         // SMS filtering is a Pro feature and can be toggled off.
-        guard data.settings.smsFilterEnabled, data.settings.isPro, data.smsRules.enabled else {
+        guard data.settings.smsFilterEnabled, data.settings.hasPro(), data.smsRules.enabled else {
             response.action = .allow
             completion(response)
             return
@@ -33,10 +33,8 @@ extension MessageFilterExtension: ILMessageFilterQueryHandling {
             response.action = .allow
         case .junk:
             response.action = .junk
-            store.bumpTextsFiltered(promotion: false)
         case .promotion:
             response.action = .promotion
-            store.bumpTextsFiltered(promotion: true)
         }
         completion(response)
     }

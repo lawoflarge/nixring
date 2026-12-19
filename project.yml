@@ -9,8 +9,8 @@ options:
 settings:
   base:
     CROSS_PROMOTION_BASE_URL: "https://zovzimsewjkjmazckhua.supabase.co/functions/v1/cross-promotion"
-    MARKETING_VERSION: "1.1.1"
-    CURRENT_PROJECT_VERSION: "7"
+    MARKETING_VERSION: "1.1.2"
+    CURRENT_PROJECT_VERSION: "1797656446"
     DEVELOPMENT_TEAM: R95M36AU2X
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
@@ -26,7 +26,7 @@ settings:
 packages:
   CrossPromotion:
     url: https://github.com/lawoflarge/lawoflarge.app.git
-    revision: 168dd73615cde4a62f92b0064aee3048c628c5a4
+    revision: 485f604ec878089e494ad921dea933fb0dd53ab6
   NixringCore:
     path: Packages/NixringCore
   GoogleMobileAds:
@@ -61,6 +61,8 @@ targets:
         product: CrossPromotionCore
       - package: CrossPromotion
         product: CrossPromotionUI
+      - package: CrossPromotion
+        product: StoreReviewSupport
       - package: NixringCore
       - target: NixringCallDirectory
       - target: NixringMessageFilter

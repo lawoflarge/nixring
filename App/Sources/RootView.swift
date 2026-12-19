@@ -7,7 +7,15 @@ struct RootView: View {
     var body: some View {
         @Bindable var model = model
         Group {
-            if model.hasOnboarded {
+            if model.hasStorageError {
+                ContentUnavailableView {
+                    Label("Couldn’t open your rules", systemImage: "externaldrive.badge.exclamationmark")
+                } description: {
+                    Text("The last change may not have been saved. Unlock your iPhone and check your stored list before trying again.")
+                } actions: {
+                    Button("Reload my list") { Task { await model.retryStorage() } }
+                }
+            } else if model.hasOnboarded {
                 MainTabView()
             } else {
                 OnboardingView()
@@ -28,7 +36,7 @@ struct MainTabView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            HomeView()
+            HomeView(isActive: tab == 0)
                 .tag(0)
                 .tabItem { Label("Shield", systemImage: "checkmark.shield.fill") }
             BlocklistView()

@@ -26,12 +26,26 @@ public struct CallDirectoryLists: Equatable, Sendable {
 /// blocking — pure and fully unit-tested — so the extension itself can stay trivial.
 public enum CallDirectoryBuilder {
 
+    public enum Match: Equatable, Sendable {
+        case trusted, blocked, noMatch
+    }
+
+    /// Preview configured rules independently of whether iOS currently has blocking on.
+    /// Use the same capped expansion as CallKit so a prefix alone never guarantees a hit.
+    public static func preview(_ number: String, data: NixringData, bundled: [BlocklistEntry]) async -> Match? {
+        guard let formatted = PhoneNumber.international(number), let n = PhoneNumber.int64(formatted) else { return nil }
+        if data.whitelist.contains(where: { PhoneNumber.int64($0.e164) == n }) { return .trusted }
+        var preview = data
+        preview.settings.protectionEnabled = true
+        return build(data: preview, bundled: bundled).blocked.contains(n) ? .blocked : .noMatch
+    }
+
     public static func build(data: NixringData,
                              bundled: [BlocklistEntry],
                              freeLimit: Int = Entitlement.freeCustomNumberLimit,
                              maxGenerated: Int = Entitlement.maxGeneratedEntries) -> CallDirectoryLists {
         guard data.settings.protectionEnabled else { return .empty }
-        let isPro = data.settings.isPro
+        let isPro = data.settings.hasPro()
 
         // Whitelist beats every blocklist and rule.
         let white = Set(data.whitelist.compactMap { PhoneNumber.int64($0.e164) })
@@ -48,7 +62,7 @@ public enum CallDirectoryBuilder {
             }
         }
 
-        // Bundled database is the always-on free base protection.
+        // The current bundle has no entries. Only reviewed lists qualify.
         bundled.forEach(consider)
 
         // Custom numbers: free tier honours only the first `freeLimit`.
@@ -57,7 +71,7 @@ public enum CallDirectoryBuilder {
 
         // Remote auto-update list and prefix rules are Pro-only.
         if isPro {
-            data.cachedRemote.forEach(consider)
+            if data.remoteVersion == BundledBlocklist.formatVersion { data.cachedRemote.forEach(consider) }
             for rule in data.callRules where rule.enabled {
                 if blockedSet.count >= maxGenerated { break }
                 expand(rule: rule, into: &blockedSet, whitelist: white, cap: maxGenerated)

@@ -15,6 +15,31 @@ public struct BlocklistFile: Codable, Sendable {
 /// Loads and normalizes blocklist JSON (from the app bundle or a remote fetch).
 public enum BundledBlocklist {
 
+    public static let formatVersion = 2
+
+    private struct List: Decodable {
+        struct Item: Decodable {
+            let e164: String
+            let confirmed: Bool
+        }
+        let version: Int
+        let entries: [Item]
+    }
+
+    /// An empty current list revokes the previous feed. Invalid or legacy responses do not.
+    public static func reviewed(_ data: Data, source: EntrySource) -> [BlocklistEntry]? {
+        guard let file = try? JSONDecoder().decode(List.self, from: data),
+              file.version == formatVersion, file.entries.count <= Entitlement.maxGeneratedEntries else { return nil }
+        var numbers = Set<String>()
+        var items: [BlocklistEntry] = []
+        for item in file.entries {
+            guard item.confirmed, PhoneNumber.international(item.e164) == item.e164,
+                  numbers.insert(item.e164).inserted else { return nil }
+            items.append(BlocklistEntry(e164: item.e164, source: source))
+        }
+        return items
+    }
+
     /// Decode raw JSON `Data` into entries, stamping every entry with `source`.
     public static func decode(_ data: Data, source: EntrySource = .bundled) -> [BlocklistEntry] {
         guard let file = try? JSONDecoder().decode(BlocklistFile.self, from: data) else { return [] }
@@ -31,6 +56,6 @@ public enum BundledBlocklist {
     public static func loadBundled(from bundle: Bundle, resource: String = "blocklist", ext: String = "json") -> [BlocklistEntry] {
         guard let url = bundle.url(forResource: resource, withExtension: ext),
               let data = try? Data(contentsOf: url) else { return [] }
-        return decode(data, source: .bundled)
+        return reviewed(data, source: .bundled) ?? []
     }
 }

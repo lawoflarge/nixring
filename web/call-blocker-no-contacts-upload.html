@@ -21,7 +21,7 @@
       "name": "Why do call blocker apps want my contacts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Two reasons. To tell a known caller from an unknown one before deciding what to do, and to grow a directory that maps numbers to names. The second is what makes a large caller ID database possible, and it is the reason the question comes up so often."
+        "text": "Some apps use contacts to recognize familiar numbers. A caller ID service may also use directory data to look up names. Check the provider’s privacy policy for how it handles your address book."
       }
     },
     {
@@ -37,7 +37,7 @@
       "name": "What does the Call Directory extension see?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A list of numbers from a file on your phone, and nothing else. iOS starts it, asks for the list, receives it, and shuts it down. It is not started when a call arrives, is not told who called, and is not told what was rejected."
+        "text": "The extension reads your call rules and lists from local storage and gives iOS the resulting numbers. It receives no history of incoming or blocked calls."
       }
     },
     {
@@ -45,7 +45,7 @@
       "name": "Does anything leave the phone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The free app loads Google ads. Pro list updates fetch a public file. Optional recommendations and App Store purchases also use the network. Your contacts, incoming calls, and message contents are never uploaded by Nixring."
+        "text": "The free app loads Google ads. Pro can check a public list. Optional recommendations and App Store purchases also use the network. Nixring never uploads your contacts, incoming calls or message contents."
       }
     }
   ]
@@ -99,8 +99,8 @@
           <p class="cta-note">Free call blocking with ads. Pro removes ads.</p>
         </div>
         <figure class="receiver">
-          <a class="full-shot" href="/shots/06.webp"><img src="/shots/06-560.webp" srcset="/shots/06-560.webp 560w, /shots/06-840.webp 840w" sizes="(min-width: 811px) 310px, (max-width: 393px) 66vw, 260px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="Nixring Pro Settings with controls for list updates, link filtering, privacy, and support."></a>
-          <figcaption>Pro preview · Choose whether to download list updates.</figcaption>
+          <a class="full-shot" href="/shots/06.webp"><img src="/shots/06-560.webp" srcset="/shots/06-560.webp 560w, /shots/06-840.webp 840w" sizes="(min-width: 811px) 310px, (max-width: 393px) 66vw, 260px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="Nixring Pro Settings with controls for link filtering and support."></a>
+          <figcaption>Pro preview · Optional list checks ask for the same public file for everyone. It has no confirmed spam entries.</figcaption>
         </figure>
       </div>
       </section>
@@ -115,14 +115,14 @@
           <li><h3>It reads a file and hands over numbers</h3><p>The extension opens a JSON file in the app's shared container, builds the two sorted lists iOS requires, one for blocking and one for labeling, and passes them across. It makes no network request.</p></li>
           <li><h3>iOS takes over and the extension ends</h3><p>From then on iOS matches incoming calls itself. The extension is not woken for a call, receives no callback, and is told nothing about what happened.</p></li>
         </ol>
-        <p>That is why there is no call history in the app, and why the shield screen counts numbers rather than blocked calls. There is nothing to count, because nothing is ever reported back.</p>
+        <p>iOS never reports who called or how many calls it blocked. An entry on your list can match zero, one or several calls.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap narrow">
         <p class="eyebrow">Permissions</p>
-        <h2>What the app asks for, and what it does not</h2>
+        <h2>Which permissions does Nixring need?</h2>
         <ul class="checks minus">
           <li><strong>Contacts.</strong> Never requested. The app declares no contacts usage description and contains no address book code, so the prompt never appears.</li>
           <li><strong>Microphone, calls, call history.</strong> Nixring never requests them.</li>
@@ -131,11 +131,11 @@
         </ul>
         <p>The free app includes Google ads and may request permission for tracking. You can decline tracking. Pro removes the ads. Both versions include optional app recommendations, which use aggregate counts of views and opens.</p>
         <div class="note">
-          <p><strong>Neither version has an account.</strong> There is no sign up, no email, no password and no server holding a profile. Nixring Pro is unlocked through your App Store purchase, which the app checks with Apple rather than with a service of its own.</p>
+          <p><strong>No Nixring account is required.</strong> The app checks your Pro purchase with Apple.</p>
         </div>
         <div class="cta">
         <a class="aso-badge" data-aso-cta="body-privacy" href="https://apps.apple.com/app/id6792562928?ct=body-privacy&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55" loading="lazy"></a>
-        <p class="cta-note">Nothing to sign up for. Switch it on in Settings and it works.</p>
+        <p class="cta-note">Add a number and enable Nixring in Call Blocking &amp; Identification.</p>
       </div>
       </div>
     </section>
@@ -144,7 +144,7 @@
       <div class="wrap narrow">
         <p class="eyebrow">The trade</p>
         <h2>What this design gives up</h2>
-        <p>Refusing the data means refusing the product it makes possible. Nixring cannot name an unknown caller, cannot warn you about a number nobody has told it about, and cannot learn from what you block. Those features are not missing because of a small team. They are missing because they require exactly the pipeline this design leaves out.</p>
+        <p>If a new caller uses a different number, a rule for one exact number will miss it. A Pro range can cover several numbers that share a prefix and length, including numbers you might want to keep. Nixring does not look up caller names.</p>
         <p>The <a href="/truecaller-alternative-iphone.html">comparison with Truecaller</a> sets out where that trade goes against Nixring, and <a href="/free-spam-call-blocker-iphone.html">the free tier page</a> shows how small the starting list really is.</p>
       </div>
     </section>
@@ -156,7 +156,7 @@
         <div class="faq">
         <div>
           <h3>Why do call blocker apps want my contacts?</h3>
-          <p>Two reasons. To tell a known caller from an unknown one before deciding what to do, and to grow a directory that maps numbers to names. The second is what makes a large caller ID database possible, and it is the reason the question comes up so often.</p>
+          <p>Some apps use contacts to recognize familiar numbers. A caller ID service may also use directory data to look up names. Check the provider’s privacy policy for how it handles your address book.</p>
         </div>
         <div>
           <h3>Does Nixring ask for contacts access?</h3>
@@ -164,11 +164,11 @@
         </div>
         <div>
           <h3>What does the Call Directory extension see?</h3>
-          <p>A list of numbers from a file on your phone, and nothing else. iOS starts it, asks for the list, receives it, and shuts it down. It is not started when a call arrives, is not told who called, and is not told what was rejected.</p>
+          <p>The extension reads your call rules and lists from local storage and gives iOS the resulting numbers. It receives no history of incoming or blocked calls.</p>
         </div>
         <div>
           <h3>Does anything leave the phone?</h3>
-          <p>The free app loads Google ads. Pro list updates fetch a public file. Optional recommendations and App Store purchases also use the network. Your contacts, incoming calls, and message contents are never uploaded by Nixring.</p>
+          <p>The free app loads Google ads. Pro can check a public list. Optional recommendations and App Store purchases also use the network. Nixring never uploads your contacts, incoming calls or message contents.</p>
         </div>
       </div>
         <p><a href="/">Back to the Nixring home page</a></p>
@@ -180,10 +180,10 @@
         <p class="eyebrow">Related</p>
         <h2>Keep reading</h2>
         <div class="guides">
-        <a href="/truecaller-alternative-iphone.html"><strong>Truecaller alternative</strong><span>An honest comparison. Truecaller names unknown callers; Nixring never sees them.</span></a>
-        <a href="/robokiller-alternative-iphone.html"><strong>RoboKiller alternative</strong><span>Why no iPhone app can answer a spam call for you, and what is left that works.</span></a>
-        <a href="/block-spam-texts-iphone.html"><strong>Stop spam texts</strong><span>Apple's own filter first, then what a Message Filter extension adds on top of it.</span></a>
-        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>Exactly what the free tier blocks, what it does not, and where the paid line sits.</span></a>
+        <a href="/truecaller-alternative-iphone.html"><strong>Truecaller alternative</strong><span>Compare caller ID with a personal list of repeat callers.</span></a>
+        <a href="/robokiller-alternative-iphone.html"><strong>RoboKiller alternative</strong><span>How on-device call matching works without forwarding your calls.</span></a>
+        <a href="/block-spam-texts-iphone.html"><strong>Stop spam texts</strong><span>Check unknown sender settings and learn when Pro can filter SMS and MMS.</span></a>
+        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>See when ten free entries are enough and what Pro adds.</span></a>
       </div>
       </div>
     </section>
@@ -193,7 +193,7 @@
       <div class="footcols">
         <div>
           <h2>Nixring</h2>
-          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">A spam call and junk text blocker for iPhone that keeps its list on the phone. Free to download, iOS 17.0 or later.</p>
+          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">Block up to 10 numbers free with ads on iPhone. Pro adds ranges, exceptions and text filtering. iOS 17 or later.</p>
           <p><a data-aso-cta="footer" href="https://apps.apple.com/app/id6792562928?ct=footer&amp;mt=8&amp;pt=128877661">Download on the App Store</a></p>
         </div>
         <div>

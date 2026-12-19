@@ -50,7 +50,7 @@
       "name": "Can a large rule run out of room?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Expansion stops at 300,000 distinct blocked numbers in the combined list. Built-in, custom and updated entries take space first. Overlapping rules share entries and exceptions leave gaps."
+        "text": "Yes. Expansion stops at 300,000 distinct blocked numbers in the combined list. Individual entries take space first. Overlapping ranges share matches and trusted numbers are excluded."
       }
     }
   ]
@@ -99,60 +99,49 @@
           <div class="line-stage" aria-hidden="true">
             <div class="handset">
               <b>Bike shop</b>
-              <span class="mono">••• 4217</span>
-              <svg viewBox="0 0 180 124" width="180" height="124" fill="none">
-                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M13 113H167M26 120H70M122 120H148" opacity=".4" stroke-width="2"/>
-                  <path d="M26 24h13M32.5 17.5v13M155 38h10M160 33v10M83 14h8M87 10v8" stroke-width="3"/>
-                  <g stroke-width="5">
-                    <circle cx="43" cy="81" r="29"/><circle cx="138" cy="81" r="29"/>
-                    <path d="M43 81 72 42 91 82H43L71 42 116 38 91 82M64 27l8 15M54 26h23M138 81 110 18h18q14 0 7 9" stroke="white"/>
-                    <circle cx="91" cy="82" r="8" fill="#0e1a29"/>
-                    <path d="m91 82 9 12h7M43 80v2M138 80v2"/>
-                  </g>
-                </g>
-              </svg>
+              <span class="mono">••• 0142</span>
+              <img src="/bike-shop-480.webp" srcset="/bike-shop-480.webp 480w, /bike-shop-960.webp 960w" sizes="(max-width: 784px) 100px, 220px" loading="lazy" decoding="async" width="960" height="640" alt="">
               <strong>Blocked</strong>
             </div>
           </div>
           <div class="call-desk">
             <fieldset hidden>
               <legend>Which rule would you use?</legend>
-              <label><input type="radio" name="rule" value="one" data-explanation="You blocked one sales line. The bike shop gets through, and so does the second sales line.">Block only 4213<b>Free</b></label>
-              <label><input type="radio" name="rule" value="range" data-explanation="All ten endings from 4210 to 4219 are blocked. That catches both sales calls and the bike shop." checked>Block 4210 to 4219<b>Pro</b></label>
-              <label><input type="radio" name="rule" value="except" data-explanation="The bike shop gets through on 4217. The other nine endings stay blocked, including both sales lines.">Same range, allow 4217<b>Pro</b></label>
+              <label><input type="radio" name="rule" value="one" data-explanation="You blocked one sales line. The bike shop gets through, and so does the second sales line.">Block only 0143<b>Free</b></label>
+              <label><input type="radio" name="rule" value="range" data-explanation="All ten endings from 0140 to 0149 are blocked. That catches both sales calls and the bike shop." checked>Block 0140 to 0149<b>Pro</b></label>
+              <label><input type="radio" name="rule" value="except" data-explanation="The bike shop gets through on 0142. The other nine endings stay blocked, including both sales lines.">Same range, allow 0142<b>Pro</b></label>
             </fieldset>
             <ul>
-              <li data-ending="4213" data-blocked="true"><span class="mono">••• 4213</span> <span>Sales call</span> <strong>Blocked</strong></li>
-              <li data-ending="4217" data-blocked="true"><span class="mono">••• 4217</span> <span>Bike shop</span> <strong>Blocked</strong></li>
-              <li data-ending="4218" data-blocked="true"><span class="mono">••• 4218</span> <span>Sales retry</span> <strong>Blocked</strong></li>
-              <li data-ending="4231" data-blocked="false"><span class="mono">••• 4231</span> <span>Neighbor</span> <strong>Gets through</strong></li>
+              <li data-ending="0143" data-blocked="true"><span class="mono">••• 0143</span> <span>Sales call</span> <strong>Blocked</strong></li>
+              <li data-ending="0142" data-blocked="true"><span class="mono">••• 0142</span> <span>Bike shop</span> <strong>Blocked</strong></li>
+              <li data-ending="0144" data-blocked="true"><span class="mono">••• 0144</span> <span>Sales retry</span> <strong>Blocked</strong></li>
+              <li data-ending="0123" data-blocked="false"><span class="mono">••• 0123</span> <span>Neighbor</span> <strong>Gets through</strong></li>
             </ul>
-            <p role="status" aria-atomic="true">All ten endings from 4210 to 4219 are blocked. That catches both sales calls and the bike shop.</p>
+            <p role="status" aria-atomic="true">All ten endings from 0140 to 0149 are blocked. That catches both sales calls and the bike shop.</p>
           </div>
         </div>
         <p class="call-disclosure">This browser example uses four fictional callers with the same hidden digits. The selected rule applies only to these samples. It makes no calls and changes no setting on your iPhone.</p>
         <div class="cta">
           <a class="aso-badge" data-aso-cta="hero-ranges" href="https://apps.apple.com/app/id6792562928?ct=hero-ranges&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="165" height="55"></a>
-          <p class="cta-note">Free for up to 10 custom numbers. Ranges and exceptions require Nixring Pro. iOS 17 or later.</p>
+          <p class="cta-note">Free with ads for up to 10 custom numbers. Ranges and exceptions require Nixring Pro. iOS 17 or later.</p>
         </div>
       </div>
     </section>
     <section>
       <div class="wrap call-guidance">
         <div>
-          <p class="eyebrow">In Nixring Pro</p>
+          <p class="eyebrow">Nixring Pro · 1.1.2 preview</p>
           <h2>Give the bike shop one way in</h2>
           <ol class="steps">
             <li><h3>Save the exception first</h3>
-              <p>Open <b>Blocklist</b>, then <b>Whitelist</b>. Add the full number you trust, including the country code. Here that’s the number ending in 4217.</p></li>
+              <p>Open <b>Blocklist</b>, then <b>Whitelist</b>. Add the full number you trust, starting with + and the country code. Here that’s the number ending in 0142.</p></li>
             <li><h3>Keep the range narrow</h3>
-              <p>Go to <b>Rules</b>. Enter the complete shared prefix through 421. Set <b>Trailing digits</b> to <b>1</b> and tap <b>Add rule</b>. That leaves just the last digit open.</p></li>
+              <p>Go to <b>Rules</b>. Enter the full shared prefix, including the country code, through 014. Set <b>Trailing digits</b> to <b>1</b> and tap <b>Add rule</b>. That leaves just the last digit open.</p></li>
             <li><h3>Check before you rely on it</h3>
-              <p>Enable Nixring in the iPhone’s Call Blocking &amp; Identification settings and turn on <b>Spam call blocking</b> in Nixring. A number ending in 4231 falls outside this rule.</p></li>
+              <p>Enable Nixring in the iPhone’s Call Blocking &amp; Identification settings and turn on <b>Spam call blocking</b> in Nixring. The rule leaves 0123 alone. If a call is missing, disable Nixring in Settings while you check. Versions through 1.1.1 included 80 unverified, generated entries.</p></li>
           </ol>
         </div>
-        <a class="full-shot" href="/shots/04.webp"><img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w" sizes="(max-width: 360px) 70vw, 252px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro Rules tab with an empty prefix and one trailing digit, covering ten possible endings."></a>
+        <a class="full-shot" href="/shots/04.webp"><img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w" sizes="(max-width: 360px) 70vw, 252px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro Rules tab for choosing a shared prefix and the number of trailing digits."></a>
       </div>
     </section>
     <section>
@@ -162,7 +151,7 @@
           <div><h3>How do I block a range on iPhone?</h3><p>Nixring Pro expands a prefix and a fixed count of trailing digits into individual phone numbers. Apple’s Call Directory receives those numbers. If your prefix is right but the total length differs, the rule misses that call.</p></div>
           <div><h3>How many numbers does one rule cover?</h3><p>One trailing digit gives 10 possible numbers. Two give 100, three give 1,000, four give 10,000 and five give 100,000. Each extra digit multiplies the coverage by ten.</p></div>
           <div><h3>How do I keep one number reachable?</h3><p>Add its full number to Whitelist in Nixring Pro. This excludes it from Nixring’s blocklist, even if another rule covers it. Your carrier and other iPhone settings can still silence a call.</p></div>
-          <div><h3>Can a large rule run out of room?</h3><p>Yes. Expansion stops at 300,000 distinct blocked numbers in the combined list. Built-in, custom and updated entries take space first. Overlapping rules share entries and exceptions leave gaps.</p></div>
+          <div><h3>Can a large rule run out of room?</h3><p>Yes. Expansion stops at 300,000 distinct blocked numbers in the combined list. Individual entries take space first. Overlapping ranges share matches and trusted numbers are excluded.</p></div>
         </div>
         <p><a href="https://developer.apple.com/documentation/callkit/identifying-and-blocking-calls">How Apple’s Call Directory works</a></p>
         <div class="cta">
@@ -176,8 +165,8 @@
         <p class="eyebrow">Related</p>
         <h2>Keep reading</h2>
         <div class="guides">
-        <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Wangiri callback fraud, the prefixes involved, and how to shut the whole range.</span></a>
-        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>Exactly what the free tier blocks, what it does not, and where the paid line sits.</span></a>
+        <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Why a missed call can be bait and how to block just the repeat number.</span></a>
+        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>See when ten free entries are enough and what Pro adds.</span></a>
         <a href="/robokiller-alternative-iphone.html"><strong>RoboKiller alternative</strong><span>Compare how the two apps handle unwanted calls.</span></a>
         <a href="/call-blocker-no-contacts-upload.html"><strong>No contacts upload</strong><span>The iOS permission model behind a blocker that never reads your address book.</span></a>
       </div>
@@ -189,7 +178,7 @@
       <div class="footcols">
         <div>
           <h2>Nixring</h2>
-          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">A spam call and junk text blocker for iPhone that keeps its list on the phone. Free to download, iOS 17.0 or later.</p>
+          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">Block up to 10 numbers free with ads on iPhone. Pro adds ranges, exceptions and text filtering. iOS 17 or later.</p>
           <p><a data-aso-cta="footer" href="https://apps.apple.com/app/id6792562928?ct=footer&amp;mt=8&amp;pt=128877661">Download on the App Store</a></p>
         </div>
         <div>

@@ -10,11 +10,11 @@ struct DiagnosticsView: View {
             VStack(spacing: 14) {
                 DiagCard(title: "Spam call blocking",
                          detail: callDetail,
-                         ok: model.callDirStatus == .enabled,
+                         ok: model.callProtectionActive,
                          actionTitle: model.callDirStatus == .enabled ? nil : "Open Settings",
                          action: { model.openCallSettings() })
 
-                DiagCard(title: "Junk text filter",
+                DiagCard(title: "In-app text filter",
                          detail: smsDetail,
                          ok: model.isPro && model.data.settings.smsFilterEnabled,
                          actionTitle: nil, action: nil)
@@ -23,16 +23,18 @@ struct DiagnosticsView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("How SMS filtering is verified")
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.textPrimary)
-                        Text("iOS doesn't report SMS-filter status to apps. Enable it under Settings ▸ Messages ▸ Unknown & Spam ▸ SMS Filtering ▸ Nixring. Real blocking is only visible on a physical iPhone.")
+                        Text("iOS doesn’t share filter status or message counts with Nixring. Select Nixring in the Messages filtering settings. The filter only handles SMS and MMS from unknown senders. It doesn’t filter iMessage.")
                             .font(.footnote).foregroundStyle(Palette.textSecondary)
                     }
                 }
 
-                PrimaryButton(title: reloading ? "Reloading…" : "Reload protection", systemImage: "arrow.clockwise") {
+                Text("After an update or renewal, reopen Nixring to verify Pro. SMS filtering can pause until verification. Call rules change when iOS reloads the list.")
+                    .font(.footnote).foregroundStyle(Palette.textSecondary)
+
+                PrimaryButton(title: reloading ? String(localized: "Reloading…") : String(localized: "Reload protection"), systemImage: "arrow.clockwise") {
                     Task {
                         reloading = true
-                        try? await ProtectionController.reload()
-                        await model.refreshStatus()
+                        await model.reloadDirectory()
                         reloading = false
                     }
                 }
@@ -45,12 +47,14 @@ struct DiagnosticsView: View {
         .task { await model.refreshStatus() }
     }
 
-    private var callDetail: String {
+    private var callDetail: LocalizedStringKey {
         switch model.callDirStatus {
         case .enabled:
-            return model.data.settings.protectionEnabled
-                ? "Active — shielding \(model.shieldedNumberCount) known spam numbers."
-                : "Enabled in Settings, but paused in the app."
+            if model.reloadFailed { return "iOS couldn’t load your latest rules. Try reloading below." }
+            if model.isReloading { return "Updating your rules…" }
+            if !model.data.settings.protectionEnabled { return "Enabled in Settings, but paused in the app." }
+            if !model.hasRules { return "Enabled. Add a number or range to start blocking." }
+            return "Your rules are enabled. Use Check a number on Shield to test a specific caller."
         case .disabled:
             return "Turned off in Settings. Tap below to enable Nixring."
         case .unknown:
@@ -60,19 +64,19 @@ struct DiagnosticsView: View {
         }
     }
 
-    private var smsDetail: String {
+    private var smsDetail: LocalizedStringKey {
         if !model.isPro { return "Junk text filtering is a Pro feature." }
         return model.data.settings.smsFilterEnabled
-            ? "On. Make sure Nixring is enabled under Settings ▸ Messages ▸ Unknown & Spam."
+            ? "Enabled here. Check that Nixring is also selected as your message filter in iOS."
             : "Turned off in the app."
     }
 }
 
 private struct DiagCard: View {
-    let title: String
-    let detail: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
     let ok: Bool
-    var actionTitle: String?
+    var actionTitle: LocalizedStringKey?
     var action: (() -> Void)?
 
     var body: some View {

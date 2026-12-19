@@ -5,6 +5,24 @@ import Foundation
 /// dependency-free so it runs identically in the app and both extensions.
 public enum PhoneNumber {
 
+    /// New entries must include the country code. Never guess one from a local number.
+    public static func international(_ raw: String, suffixDigits: Int = 0) -> String? {
+        let input = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let rest: Substring
+        if input.hasPrefix("+") { rest = input.dropFirst() }
+        else if input.hasPrefix("00") { rest = input.dropFirst(2) }
+        else { return nil }
+
+        guard (0...5).contains(suffixDigits), !rest.contains("(0)") else { return nil }
+        var digits = ""
+        for char in rest where !" ()-.\u{00a0}\u{202f}".contains(char) {
+            guard char.isASCII, char.isNumber else { return nil }
+            digits.append(char)
+        }
+        guard !digits.isEmpty, digits.first != "0", (4...15).contains(digits.count + suffixDigits) else { return nil }
+        return "+" + digits
+    }
+
     /// Normalize a raw user/string number to `+<countrycode><national>` form.
     ///
     /// - `+49 170 123` → `+49170123`

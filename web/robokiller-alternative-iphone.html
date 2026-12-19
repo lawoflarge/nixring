@@ -18,10 +18,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Can any iPhone app answer a spam call for me?",
+      "name": "Can Nixring answer or screen a call for me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not through the Call Directory API, which is what an app uses to block numbers. Apps that answer calls do it by routing your calls through their own telephone service, which is a different mechanism with different requirements. Nixring does not do this and has no service to route anything through."
+        "text": "No. Nixring supplies your blocklist to iOS in advance. It never picks up or forwards your calls."
       }
     },
     {
@@ -29,7 +29,7 @@
       "name": "Is Nixring cheaper than RoboKiller?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nixring includes its starter blocklist and 10 personal entries for free with ads. Pro renews weekly or yearly. Compare Apple’s local price and renewal period for each app before subscribing."
+        "text": "Nixring lets you add up to 10 numbers for free with ads. Pro renews weekly or yearly. Compare Apple’s local prices and renewal periods before subscribing."
       }
     },
     {
@@ -37,12 +37,12 @@
       "name": "Which one blocks more calls?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The products use different sources. Nixring starts with 80 numbers and your own entries. Neither database size nor a marketing total tells you how many of your calls a service will block."
+        "text": "That depends on the numbers calling you. Nixring works from the numbers and rules you choose. Its public list currently has no confirmed spam entries. A marketing total cannot predict how many of your calls will match."
       }
     },
     {
       "@type": "Question",
-      "name": "Why would anyone pick the smaller list?",
+      "name": "When would a personal list be enough?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "If you want to manage a small list without forwarding calls or giving an app contact access, Nixring offers that option. The free version includes ads. Pro removes them and adds exceptions and range rules."
@@ -108,18 +108,18 @@
     <section>
       <div class="wrap">
         <p class="eyebrow">Side by side</p>
-        <h2>Two different machines</h2>
+        <h2>How each app handles a call</h2>
         <div class="tablewrap">
           <table>
-            <caption>Based on the U.S. App Store listings from September 2, 2026. Features and prices can change.</caption>
+            <caption>RoboKiller details reflect its U.S. App Store listing on September 2, 2026. Check the latest listing for changes.</caption>
             <thead><tr><th scope="col">&nbsp;</th><th scope="col">RoboKiller</th><th scope="col">Nixring</th></tr></thead>
             <tbody>
               <tr><th scope="row">Answers spam calls</th><td class="yes">Yes, answer bots</td><td class="no">No</td></tr>
-              <tr><th scope="row">Database</th><td class="yes">Described as 1.4 billion analyzed calls</td><td>80 numbers plus your own</td></tr>
-              <tr><th scope="row">Local list matching without call forwarding</th><td class="no">No</td><td class="yes">Yes, iOS matches the list on the phone</td></tr>
-              <tr><th scope="row">Privacy label lists contacts</th><td>Yes</td><td class="yes">No</td></tr>
-              <tr><th scope="row">Privacy label lists audio or user content</th><td>Yes</td><td class="yes">No</td></tr>
-              <tr><th scope="row">Free call blocking</th><td>Free to download with paid tiers</td><td class="yes">Yes, with the built-in list</td></tr>
+              <tr><th scope="row">List coverage</th><td class="yes">Spam detection service</td><td>Numbers and rules you choose</td></tr>
+              <tr><th scope="row">Call forwarding for answer bots</th><td>Check carrier requirements</td><td>No forwarding. iOS checks your list locally.</td></tr>
+              <tr><th scope="row">Contacts access</th><td>Check current permissions</td><td class="yes">Never requested</td></tr>
+              <tr><th scope="row">Call audio</th><td>Check the privacy label</td><td>Nixring receives no call audio</td></tr>
+              <tr><th scope="row">Free call blocking</th><td>Free to download with paid tiers</td><td class="yes">Up to 10 numbers with ads</td></tr>
               <tr><th scope="row">Paid tier</th><td>See current offers on the App Store</td><td>Weekly or yearly. Apple shows the local price before purchase.</td></tr>
             </tbody>
           </table>
@@ -134,19 +134,19 @@
         <p>Nixring uses Apple’s Call Directory extension. It supplies a list ahead of time, then iOS checks incoming calls locally. The extension does not pick up calls, play audio, or receive a record of who called.</p>
         <p>Nixring works without call forwarding. If you want someone to pick up and screen calls on your behalf, you need a different service.</p>
         <div class="note limit">
-          <p><strong>Reading the Shield screen.</strong> Numbers Shielded refers to explicit list entries. Nixring receives no blocked-call count. Texts Filtered counts messages classified as junk.</p>
+          <p><strong>Checking your settings.</strong> iOS gives Nixring no record of blocked calls or filtered-message totals. If you miss a callback, check your saved numbers and any Pro rules.</p>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap narrow">
-        <p class="eyebrow">What is left that works</p>
+        <p class="eyebrow">On your iPhone</p>
         <h2>The parts a list still does well</h2>
         <ul class="checks">
-          <li><strong>Repeated patterns.</strong> Use a narrow range and add exceptions for legitimate callers. See <a href="/block-number-ranges-iphone.html">how a prefix rule expands</a>.</li>
-          <li><strong>Callback bait.</strong> The starter list includes 30 individual callback-bait numbers, described in <a href="/stop-one-ring-scam-calls-iphone.html">the one ring page</a>.</li>
-          <li><strong>Your own repeat offenders.</strong> The number that calls you every Tuesday goes in once and stays blocked.</li>
+          <li><strong>Repeated patterns.</strong> With Pro, use a narrow range and add exceptions for callers you trust. See <a href="/block-number-ranges-iphone.html">how a prefix rule expands</a>.</li>
+          <li><strong>Callback bait.</strong> A single missed call doesn’t prove fraud. See <a href="/stop-one-ring-scam-calls-iphone.html">how one-ring scams work</a> before calling back.</li>
+          <li><strong>Repeat callers.</strong> Add the full number, including the country code, then enable Nixring in Call Blocking &amp; Identification.</li>
           <li><strong>Local matching.</strong> iOS checks the list without a network lookup for each incoming call.</li>
         </ul>
         <div class="cta">
@@ -162,19 +162,19 @@
         <h2>Frequently asked</h2>
         <div class="faq">
         <div>
-          <h3>Can any iPhone app answer a spam call for me?</h3>
-          <p>Not through the Call Directory API, which is what an app uses to block numbers. Apps that answer calls do it by routing your calls through their own telephone service, which is a different mechanism with different requirements. Nixring does not do this and has no service to route anything through.</p>
+          <h3>Can Nixring answer or screen a call for me?</h3>
+          <p>No. Nixring supplies your blocklist to iOS in advance. It never picks up or forwards your calls.</p>
         </div>
         <div>
           <h3>Is Nixring cheaper than RoboKiller?</h3>
-          <p>Nixring includes its starter blocklist and 10 personal entries for free with ads. Pro renews weekly or yearly. Compare Apple’s local price and renewal period for each app before subscribing.</p>
+          <p>Nixring lets you add up to 10 numbers for free with ads. Pro renews weekly or yearly. Compare Apple’s local prices and renewal periods before subscribing.</p>
         </div>
         <div>
           <h3>Which one blocks more calls?</h3>
-          <p>The products use different sources. Nixring starts with 80 numbers and your own entries. Neither database size nor a marketing total tells you how many of your calls a service will block.</p>
+          <p>That depends on the numbers calling you. Nixring works from the numbers and rules you choose. Its public list currently has no confirmed spam entries. A marketing total cannot predict how many of your calls will match.</p>
         </div>
         <div>
-          <h3>Why would anyone pick the smaller list?</h3>
+          <h3>When would a personal list be enough?</h3>
           <p>If you want to manage a small list without forwarding calls or giving an app contact access, Nixring offers that option. The free version includes ads. Pro removes them and adds exceptions and range rules.</p>
         </div>
       </div>
@@ -187,10 +187,10 @@
         <p class="eyebrow">Related</p>
         <h2>Keep reading</h2>
         <div class="guides">
-        <a href="/truecaller-alternative-iphone.html"><strong>Truecaller alternative</strong><span>An honest comparison. Truecaller names unknown callers; Nixring never sees them.</span></a>
-        <a href="/block-number-ranges-iphone.html"><strong>Block a number range</strong><span>Premium-rate prefixes, how a range rule expands, and what it costs you in accuracy.</span></a>
-        <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Wangiri callback fraud, the prefixes involved, and how to shut the whole range.</span></a>
-        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>Exactly what the free tier blocks, what it does not, and where the paid line sits.</span></a>
+        <a href="/truecaller-alternative-iphone.html"><strong>Truecaller alternative</strong><span>Compare caller ID with a personal list of repeat callers.</span></a>
+        <a href="/block-number-ranges-iphone.html"><strong>Block a number range</strong><span>See how to save the bike shop’s callback with a trusted exception.</span></a>
+        <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Why a missed call can be bait and how to block just the repeat number.</span></a>
+        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>See when ten free entries are enough and what Pro adds.</span></a>
       </div>
       </div>
     </section>
@@ -200,7 +200,7 @@
       <div class="footcols">
         <div>
           <h2>Nixring</h2>
-          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">A spam call and junk text blocker for iPhone that keeps its list on the phone. Free to download, iOS 17.0 or later.</p>
+          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">Block up to 10 numbers free with ads on iPhone. Pro adds ranges, exceptions and text filtering. iOS 17 or later.</p>
           <p><a data-aso-cta="footer" href="https://apps.apple.com/app/id6792562928?ct=footer&amp;mt=8&amp;pt=128877661">Download on the App Store</a></p>
         </div>
         <div>

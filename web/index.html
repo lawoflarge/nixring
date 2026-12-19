@@ -6,9 +6,9 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spam Call Blocker for iPhone, On Device | Nixring</title>
-<meta name="description" content="Nixring blocks spam calls and junk texts on iPhone from a list held on the phone. No account, no contacts upload, no call history. Free to download, iOS 17 or later.">
+<meta name="description" content="Block up to 10 phone numbers free with ads on iPhone. Try four sample calls to see how Pro ranges and exceptions work. No contacts upload or account.">
 <meta property="og:title" content="Spam Call Blocker for iPhone, On Device | Nixring">
-<meta property="og:description" content="Nixring blocks spam calls and junk texts on iPhone from a list held on the phone. No account, no contacts upload, no call history. Free to download, iOS 17 or later.">
+<meta property="og:description" content="Block up to 10 phone numbers free with ads on iPhone. Try four sample calls to see how Pro ranges and exceptions work. No contacts upload or account.">
 <link rel="stylesheet" href="/aso-tokens.css">
 <link rel="stylesheet" href="/aso-site.css">
 <script type="application/ld+json">
@@ -18,10 +18,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How many numbers does the built-in blocklist contain?",
+      "name": "Does Nixring include a verified spam database?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The built-in list has 80 exact entries. It includes 20 German premium-rate numbers, 15 shared-cost numbers, 15 televoting numbers, and 30 international callback-bait entries. The free app lets you add 10 more numbers."
+        "text": "No. The public list has no confirmed spam numbers. Versions through 1.1.1 included 80 generated entries. If a call is missing, disable Nixring in Call Blocking & Identification while you check your numbers and rules."
       }
     },
     {
@@ -37,7 +37,7 @@
       "name": "Can Nixring see who is calling me?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. That is the point. iOS asks the Call Directory extension for a list of numbers and then does the blocking itself. The extension is never told that a call came in, who called, or whether anything was blocked. Nixring cannot build a call history because it is never handed one."
+        "text": "No. Nixring supplies a list to iOS. The system checks it locally without telling Nixring who called or which calls it blocked."
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Is spam call blocking free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The built-in list of 80 numbers works in the free version, and you can add up to 10 numbers of your own. The free version shows advertising from Google. Junk text filtering, unlimited numbers, the whitelist, prefix rules and the auto-updating list are part of Nixring Pro."
+        "text": "Yes. Add up to 10 numbers for free with Google ads. Pro removes ads and the ten-number limit, and adds trusted exceptions, fixed-length ranges, optional public list checks and text filtering."
       }
     },
     {
@@ -66,10 +66,10 @@
     },
     {
       "@type": "Question",
-      "name": "Why does the app not show a count of blocked calls?",
+      "name": "Can I see counts of blocked calls or filtered texts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nixring receives no record of calls blocked by iOS. Numbers Shielded counts list entries before duplicates and exceptions are removed. It excludes generated ranges. Texts Filtered counts messages classified as junk."
+        "text": "iOS does not give Nixring call history or message counts. Through version 1.1.1, Texts Filtered was a local estimate that could be incomplete. Version 1.1.2 removes it. Check Junk in Messages for individual texts."
       }
     },
     {
@@ -77,7 +77,7 @@
       "name": "How do I switch Nixring on after installing it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open Nixring and enable Spam call blocking. In iPhone Settings, find Call Blocking and Identification and turn on Nixring. For texts, enable the Pro junk text filter and select Nixring in the Messages filtering settings."
+        "text": "Add a number and enable call blocking in Nixring. In iPhone Settings, find Call Blocking and Identification and turn on Nixring. For texts, enable the Pro filter in the app and select Nixring separately in message filtering settings."
       }
     }
   ]
@@ -110,8 +110,8 @@
   "operatingSystem": "iOS 17.0 or later",
   "applicationCategory": "UtilitiesApplication",
   "url": "https://nixring.vercel.app",
-  "installUrl": "https://apps.apple.com/app/id6792562928?ct=schema&mt=8",
-  "downloadUrl": "https://apps.apple.com/app/id6792562928?ct=schema&mt=8",
+  "installUrl": "https://apps.apple.com/app/id6792562928?pt=128877661&ct=schema&mt=8",
+  "downloadUrl": "https://apps.apple.com/app/id6792562928?pt=128877661&ct=schema&mt=8",
   "image": "https://nixring.vercel.app/og-image.png",
   "offers": {
     "@type": "Offer",
@@ -129,7 +129,8 @@
     "https://nixring.vercel.app/shots/03.webp",
     "https://nixring.vercel.app/shots/04.webp",
     "https://nixring.vercel.app/shots/05.webp",
-    "https://nixring.vercel.app/shots/06.webp"
+    "https://nixring.vercel.app/shots/06.webp",
+    "https://nixring.vercel.app/shots/07.webp"
   ]
 }
 </script>
@@ -153,8 +154,8 @@
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Spam call blocker for iPhone</p>
-          <h1>Block spam calls. <span class="hl">Keep contacts private.</span></h1>
-          <p class="lede">Nixring gives your iPhone a list of numbers to block. Add up to 10 of your own for free, without sharing your address book or creating an account.</p>
+          <h1>Block repeat calls. <span class="hl">Keep contacts private.</span></h1>
+          <p class="lede">Choose up to 10 numbers to block for free. Your iPhone checks the list without sharing your contacts or asking you to create an account.</p>
           <div class="cta">
             <a class="aso-badge" data-aso-cta="hero" href="https://apps.apple.com/app/id6792562928?ct=hero&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55"></a>
             <a class="entry-link" href="/block-number-ranges-iphone.html">Try four sample calls <span aria-hidden="true">→</span></a>
@@ -162,14 +163,14 @@
           <p class="cta-note">Free with ads · iOS 17 or later. Text filtering, exceptions, and number ranges require Pro.</p>
         </div>
         <figure class="receiver">
-          <a class="full-shot" href="/shots/01.webp"><img src="/shots/01-560.webp" srcset="/shots/01-560.webp 560w, /shots/01-840.webp 840w" sizes="(min-width: 811px) 310px, (max-width: 393px) 66vw, 260px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="Nixring’s Shield preview shows sample totals of 83 list entries and 47 texts filtered."></a>
-          <figcaption>Sample screen · 83 list entries and 47 filtered texts. Nixring receives no blocked-call count.</figcaption>
+          <a class="full-shot" href="/shots/01.webp"><img src="/shots/01-560.webp" srcset="/shots/01-560.webp 560w, /shots/01-840.webp 840w" sizes="(min-width: 811px) 310px, (max-width: 393px) 66vw, 260px" width="1320" height="2868" decoding="async" fetchpriority="high" alt="Nixring’s Shield screen with local call blocking controls."></a>
+          <figcaption>Nixring Pro 1.1.2 preview · iOS checks your list on the phone. Nixring receives no call history.</figcaption>
         </figure>
       </div>
       <div class="wrap specs">
         <dl class="facts">
-          <div><dt>Starter list</dt><dd>80 exact numbers</dd></div>
-          <div><dt>Free additions</dt><dd>10 numbers</dd></div>
+          <div><dt>Call rules</dt><dd>You choose</dd></div>
+          <div><dt>Free with ads</dt><dd>10 numbers</dd></div>
           <div><dt>Matching</dt><dd>On your iPhone</dd></div>
           <div><dt>Account</dt><dd>None required</dd></div>
         </dl>
@@ -178,18 +179,7 @@
 
     <section aria-labelledby="sample-title">
       <div class="wrap exercise">
-        <div class="bike-card" aria-hidden="true"><svg viewBox="0 0 180 124" width="180" height="124" fill="none">
-                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M13 113H167M26 120H70M122 120H148" opacity=".4" stroke-width="2"></path>
-                  <path d="M26 24h13M32.5 17.5v13M155 38h10M160 33v10M83 14h8M87 10v8" stroke-width="3"></path>
-                  <g stroke-width="5">
-                    <circle cx="43" cy="81" r="29"></circle><circle cx="138" cy="81" r="29"></circle>
-                    <path d="M43 81 72 42 91 82H43L71 42 116 38 91 82M64 27l8 15M54 26h23M138 81 110 18h18q14 0 7 9" stroke="white"></path>
-                    <circle cx="91" cy="82" r="8" fill="#0e1a29"></circle>
-                    <path d="m91 82 9 12h7M43 80v2M138 80v2"></path>
-                  </g>
-                </g>
-              </svg></div>
+        <div class="bike-card" aria-hidden="true"><img src="/bike-shop-480.webp" srcset="/bike-shop-480.webp 480w, /bike-shop-960.webp 960w" sizes="(max-width: 680px) 90vw, 396px" loading="lazy" decoding="async" width="960" height="640" alt=""></div>
         <div>
           <p class="eyebrow">Four fictional calls</p>
           <h2 id="sample-title">Can the bike shop still get through?</h2>
@@ -203,30 +193,30 @@
       <div class="wrap screens">
         <p class="eyebrow">Inside the app</p>
         <h2>See what each setting changes</h2>
-        <p>Open a sample screen to view the full-resolution capture.</p>
+        <p>Preview Nixring Pro 1.1.2 with fictional numbers. Open any screen at full resolution.</p>
         <div class="shots">
-          <figure><a class="full-shot" href="/shots/02.webp"><img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w" sizes="(min-width: 1120px) 246px, (min-width: 960px) calc((100vw - 136px) / 4), (max-width: 359px) 78vw, 280px" width="1320" height="2868" decoding="async" loading="lazy" alt="The free Numbers tab shows three fictional examples and a limit of ten personal entries."></a><figcaption><strong>Free · Numbers</strong>Add up to ten individual numbers. The three shown here are fictional.</figcaption></figure>
-          <figure><a class="full-shot" href="/shots/03.webp"><img src="/shots/03-560.webp" srcset="/shots/03-560.webp 560w, /shots/03-840.webp 840w" sizes="(min-width: 1120px) 246px, (min-width: 960px) calc((100vw - 136px) / 4), (max-width: 359px) 78vw, 280px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro Whitelist tab with a field for adding a trusted caller."></a><figcaption><strong>Pro · Whitelist</strong>Keep a trusted number out of Nixring’s blocklist, even if it matches a rule.</figcaption></figure>
-          <figure><a class="full-shot" href="/shots/04.webp"><img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w" sizes="(min-width: 1120px) 246px, (min-width: 960px) calc((100vw - 136px) / 4), (max-width: 359px) 78vw, 280px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro Rules tab with an empty prefix and one trailing digit, covering ten possible endings."></a><figcaption><strong>Pro · Rules</strong>One trailing digit covers ten possible numbers. Add another digit to cover a hundred.</figcaption></figure>
-          <figure><a class="full-shot" href="/shots/06.webp"><img src="/shots/06-560.webp" srcset="/shots/06-560.webp 560w, /shots/06-840.webp 840w" sizes="(min-width: 1120px) 246px, (min-width: 960px) calc((100vw - 136px) / 4), (max-width: 359px) 78vw, 280px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro Settings with controls for list updates, link filtering, privacy, and support."></a><figcaption><strong>Pro · Settings</strong>Choose automatic updates or refresh the list on demand.</figcaption></figure>
+          <figure><a class="full-shot" href="/shots/02.webp"><img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w" sizes="(min-width: 1120px) 246px, (min-width: 960px) calc((100vw - 136px) / 4), (max-width: 359px) 78vw, 280px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring’s Numbers tab for managing the free list of up to ten personal entries."></a><figcaption><strong>Free · Numbers</strong>Enter the full number, including the country code.</figcaption></figure>
+          <figure><a class="full-shot" href="/shots/07.webp"><img src="/shots/07-560.webp" srcset="/shots/07-560.webp 560w, /shots/07-840.webp 840w" sizes="(min-width: 1120px) 246px, (min-width: 960px) calc((100vw - 136px) / 4), (max-width: 359px) 78vw, 280px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring recognizes the number ending in 0142 as a trusted exception."></a><figcaption><strong>Pro · Trusted exception</strong>The bike shop ends in 0142. Add it to Whitelist and check that Nixring lets it through.</figcaption></figure>
+          <figure><a class="full-shot" href="/shots/04.webp"><img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w" sizes="(min-width: 1120px) 246px, (min-width: 960px) calc((100vw - 136px) / 4), (max-width: 359px) 78vw, 280px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro Rules tab for choosing a shared prefix and the number of trailing digits."></a><figcaption><strong>Pro · Rules</strong>One trailing digit covers ten possible numbers. Add another digit to cover a hundred.</figcaption></figure>
+          <figure><a class="full-shot" href="/shots/06.webp"><img src="/shots/06-560.webp" srcset="/shots/06-560.webp 560w, /shots/06-840.webp 840w" sizes="(min-width: 1120px) 246px, (min-width: 960px) calc((100vw - 136px) / 4), (max-width: 359px) 78vw, 280px" width="1320" height="2868" decoding="async" loading="lazy" alt="Nixring Pro Settings with controls for link filtering and support."></a><figcaption><strong>Pro · Settings</strong>Control list checks and how the filter handles links.</figcaption></figure>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <p class="eyebrow">Starter list</p>
-        <h2>The built-in list holds 80 numbers</h2>
-        <p>The starter list covers the individual numbers below. A number with the same country code or first few digits can still get through.</p>
+        <p class="eyebrow">Choosing a rule</p>
+        <h2>Which numbers would you block?</h2>
+        <p>Imagine two sales lines ending in 0143 and 0144. They share the same first digits as your bike shop. Compare two free entries with a Pro range.</p>
         <ul class="ledger">
-        <li><span class="num">+49 900</span><span class="qty">20</span><span class="what">German premium-rate numbers</span></li>
-        <li><span class="num">+49 180</span><span class="qty">15</span><span class="what">German shared-cost numbers</span></li>
-        <li><span class="num">+49 137</span><span class="qty">15</span><span class="what">German televoting numbers</span></li>
-        <li><span class="num">10 codes</span><span class="qty">30</span><span class="what">Callback-bait entries across +216, +223, +225, +233, +234, +252, +371, +373, +679 and +881, three per code</span></li>
-        <li class="total"><span class="num">Total</span><span class="qty">80</span><span class="what">numbers in the list every install starts with</span></li>
+        <li><span class="num">0143</span><span class="qty">1</span><span class="what">Block just this sales line with a free entry.</span></li>
+        <li><span class="num">0144</span><span class="qty">2</span><span class="what">Add the second line for free. The bike shop can still call.</span></li>
+        <li><span class="num">0140–49</span><span class="qty">10</span><span class="what">One Pro range covers every ending from 0140 through 0149, including the shop.</span></li>
+        <li><span class="num">0142</span><span class="qty">−1</span><span class="what">Put the shop’s full number in Whitelist to exclude it from the range.</span></li>
+        <li class="total"><span class="num">Pro rule</span><span class="qty">9</span><span class="what">possible matches after the exception. Other legitimate callers can still match.</span></li>
       </ul>
         <div class="note limit">
-          <p><strong>Already getting calls from another number?</strong> Add the complete number to your own list. For a group of similar numbers, try the <a href="/block-number-ranges-iphone.html">range exercise</a> before you decide whether to use Pro.</p>
+          <p><strong>Missing an important call?</strong> Turn off Nixring in Call Blocking &amp; Identification while you check. Versions through 1.1.1 included 80 generated entries that were never verified as spam. See <a href="/support.html">how to check your settings</a> or try the <a href="/block-number-ranges-iphone.html">range exercise</a>.</p>
         </div>
       </div>
     </section>
@@ -246,20 +236,20 @@
           </div>
           <div class="row">
             <h3>Junk and scam text filtering<span class="tag pro">Pro</span></h3>
-            <p>The optional message filter looks for suspicious phrases and links in eligible texts from unknown senders. It classifies messages locally without saving or uploading their contents.</p>
+            <p>Select Nixring separately in iPhone message settings. It checks eligible SMS and MMS from unknown senders for suspicious wording and links on your iPhone. It never filters iMessage.</p>
           </div>
           <div class="row">
             <h3>Prefix and range rules<span class="tag pro">Pro</span></h3>
-            <p>Choose a shared beginning and exactly one to five trailing digits. That gives 10 to 100,000 possible matches. Expansion stops when the combined list reaches 300,000 distinct blocked numbers.</p>
+            <p>Pick a shared prefix and one to five trailing digits. A rule can cover 10 to 100,000 numbers, including legitimate callers. Expansion stops at 300,000 distinct blocked numbers in the combined list.</p>
           </div>
           <div class="row">
-            <h3>List updates<span class="tag pro">Pro</span></h3>
-            <p>Pro refreshes the list from one public file at <code>nixring.vercel.app/blocklist.json</code>. The app checks for changes when you open it with automatic updates enabled. If you are offline, it keeps the previous list.</p>
+            <h3>Optional list checks<span class="tag pro">Pro</span></h3>
+            <p>Pro can check a public list when you open the app or request a refresh. The file has no confirmed spam numbers at present. Your own entries work without a public list.</p>
           </div>
         </div>
         <div class="cta">
         <a class="aso-badge" data-aso-cta="features" href="https://apps.apple.com/app/id6792562928?ct=features&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55" loading="lazy"></a>
-        <p class="cta-note">Call blocking with the built-in list is free. Pro is optional.</p>
+        <p class="cta-note">Block up to 10 numbers for free with ads.</p>
       </div>
       </div>
     </section>
@@ -283,26 +273,26 @@
             <p>iOS checks calls against the list locally. It does not give the Nixring extension a record of the caller or of rejected calls.</p>
           </li>
         </ol>
-        <p>The same design keeps the app modest. Nixring cannot tell you the name of an unknown caller, and it cannot flag a number nobody has reported yet. If that is what you need, a lookup service is the better tool, and <a href="/truecaller-alternative-iphone.html">the comparison page</a> says so plainly.</p>
+        <p>Want to see a name for an unfamiliar number? Nixring doesn’t look up callers. See <a href="/truecaller-alternative-iphone.html">how a caller ID service differs</a>.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap narrow">
         <p class="eyebrow">Setup</p>
-        <h2>Two switches in Settings</h2>
+        <h2>Set up calls and texts separately</h2>
         <ol class="steps">
           <li>
             <h3>Open Nixring once</h3>
-            <p>The first launch registers both extensions with iOS. Until you do this, the switches below will not appear.</p>
+            <p>Add a number you want to block, starting with + and its country code, and turn on call blocking in Nixring.</p>
           </li>
           <li>
             <h3>Settings, Apps, Phone, Call Blocking and Identification</h3>
-            <p>Switch on Nixring. Call blocking starts immediately and keeps working whether or not the app is open.</p>
+            <p>Switch on Nixring and check its status in the app. Once iOS loads your list, it can match calls even when the app is closed.</p>
           </li>
           <li>
-            <h3>Settings, Messages, Unknown and Spam, SMS Filtering</h3>
-            <p>Switch on Nixring for junk text filtering. This step needs Nixring Pro, because the filter itself is a Pro feature.</p>
+            <h3>Messages settings for SMS filtering</h3>
+            <p>For Pro text filtering, enable the filter in Nixring and select it in iPhone message settings. Menu names vary by iOS version.</p>
           </li>
         </ol>
       </div>
@@ -314,12 +304,12 @@
         <h2>What Nixring cannot do</h2>
         <ul class="checks minus">
           <li>It cannot name an unknown caller. There is no lookup and no directory of names.</li>
-          <li>It cannot answer a call, record one, or waste a scammer's time. iOS gives no third-party app that power.</li>
+          <li>It cannot answer or record calls for you.</li>
           <li>It cannot count blocked calls, because iOS reports none back.</li>
           <li>It cannot block a number that is not on your list or inside one of your rules.</li>
-          <li>The message filter checks only the texts iOS passes to it from unknown senders.</li>
+          <li>The Pro filter checks eligible SMS and MMS from unknown senders. It leaves iMessage alone.</li>
         </ul>
-        <p>Everything above is a limit of the iOS APIs, not a feature waiting in a later release. Any app promising otherwise on iPhone is describing something else.</p>
+        <p>When you expect an important call, review any ranges that might cover it. If a text goes missing, check Junk and Unknown Senders in Messages.</p>
       </div>
     </section>
 
@@ -332,12 +322,12 @@
             <caption>Apple shows your local price and billing period before you confirm a subscription.</caption>
             <thead><tr><th scope="col">&nbsp;</th><th scope="col">Free</th><th scope="col">Nixring Pro</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Built-in list of 80 numbers</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Local call matching</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
               <tr><th scope="row">Numbers you add yourself</th><td>First 10</td><td class="yes">Unlimited</td></tr>
-              <tr><th scope="row">Junk and scam text filter</th><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Unknown-sender SMS and MMS filter</th><td class="no">No</td><td class="yes">Yes</td></tr>
               <tr><th scope="row">Whitelist</th><td class="no">No</td><td class="yes">Yes</td></tr>
               <tr><th scope="row">Prefix and range rules</th><td class="no">No</td><td class="yes">Yes</td></tr>
-              <tr><th scope="row">List updates</th><td class="no">No</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Optional public list checks</th><td class="no">No</td><td class="yes">Yes</td></tr>
               <tr><th scope="row">Advertising</th><td>Google ads</td><td class="yes">None</td></tr>
               <tr><th scope="row">Billing</th><td>Free</td><td>Weekly or yearly subscription</td></tr>
             </tbody>
@@ -353,8 +343,8 @@
         <h2>Frequently asked</h2>
         <div class="faq">
         <div>
-          <h3>How many numbers does the built-in blocklist contain?</h3>
-          <p>The built-in list has 80 exact entries. It includes 20 German premium-rate numbers, 15 shared-cost numbers, 15 televoting numbers, and 30 international callback-bait entries. The free app lets you add 10 more numbers.</p>
+          <h3>Does Nixring include a verified spam database?</h3>
+          <p>No. The public list has no confirmed spam numbers. Versions through 1.1.1 included 80 generated entries. If a call is missing, disable Nixring in Call Blocking &amp; Identification while you check your numbers and rules.</p>
         </div>
         <div>
           <h3>Does Nixring block every spam call?</h3>
@@ -362,7 +352,7 @@
         </div>
         <div>
           <h3>Can Nixring see who is calling me?</h3>
-          <p>No. That is the point. iOS asks the Call Directory extension for a list of numbers and then does the blocking itself. The extension is never told that a call came in, who called, or whether anything was blocked. Nixring cannot build a call history because it is never handed one.</p>
+          <p>No. Nixring supplies a list to iOS. The system checks it locally without telling Nixring who called or which calls it blocked.</p>
         </div>
         <div>
           <h3>Does Nixring upload my contacts?</h3>
@@ -370,19 +360,19 @@
         </div>
         <div>
           <h3>Is spam call blocking free?</h3>
-          <p>Yes. The built-in list of 80 numbers works in the free version, and you can add up to 10 numbers of your own. The free version shows advertising from Google. Junk text filtering, unlimited numbers, the whitelist, prefix rules and the auto-updating list are part of Nixring Pro.</p>
+          <p>Yes. Add up to 10 numbers for free with Google ads. Pro removes ads and the ten-number limit, and adds trusted exceptions, fixed-length ranges, optional public list checks and text filtering.</p>
         </div>
         <div>
           <h3>How much does Nixring Pro cost?</h3>
           <p>Nixring Pro offers a weekly or yearly subscription. Apple’s purchase sheet shows the current local price and any applicable offer before you confirm. Both plans renew automatically until canceled and include the same features.</p>
         </div>
         <div>
-          <h3>Why does the app not show a count of blocked calls?</h3>
-          <p>Nixring receives no record of calls blocked by iOS. Numbers Shielded counts list entries before duplicates and exceptions are removed. It excludes generated ranges. Texts Filtered counts messages classified as junk.</p>
+          <h3>Can I see counts of blocked calls or filtered texts?</h3>
+          <p>iOS does not give Nixring call history or message counts. Through version 1.1.1, Texts Filtered was a local estimate that could be incomplete. Version 1.1.2 removes it. Check Junk in Messages for individual texts.</p>
         </div>
         <div>
           <h3>How do I switch Nixring on after installing it?</h3>
-          <p>Open Nixring and enable Spam call blocking. In iPhone Settings, find Call Blocking and Identification and turn on Nixring. For texts, enable the Pro junk text filter and select Nixring in the Messages filtering settings.</p>
+          <p>Add a number and enable call blocking in Nixring. In iPhone Settings, find Call Blocking and Identification and turn on Nixring. For texts, enable the Pro filter in the app and select Nixring separately in message filtering settings.</p>
         </div>
       </div>
       </div>
@@ -392,7 +382,7 @@
       <div class="wrap">
         <div class="cta-band">
           <h2>Start with the free version</h2>
-          <p>Call blocking with the built-in list costs nothing and takes a minute to switch on. Decide about Pro afterwards.</p>
+          <p>Add a repeat caller’s number, switch on Nixring in Settings, and let your iPhone match future calls.</p>
           <div class="cta">
         <a class="aso-badge" data-aso-cta="faq" href="https://apps.apple.com/app/id6792562928?ct=faq&amp;mt=8&amp;pt=128877661"><img src="/app-store-badge-white.svg" alt="Download Nixring on the App Store" width="164" height="55" loading="lazy"></a>
         <p class="cta-note">Free download. iOS 17.0 or later.</p>
@@ -401,12 +391,12 @@
         <p class="eyebrow" style="margin-top:2.6rem">Guides</p>
         <h2>Read before you install</h2>
         <div class="guides">
-        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>Exactly what the free tier blocks, what it does not, and where the paid line sits.</span></a>
-        <a href="/block-spam-texts-iphone.html"><strong>Stop spam texts</strong><span>Apple's own filter first, then what a Message Filter extension adds on top of it.</span></a>
-        <a href="/truecaller-alternative-iphone.html"><strong>Truecaller alternative</strong><span>An honest comparison. Truecaller names unknown callers; Nixring never sees them.</span></a>
-        <a href="/robokiller-alternative-iphone.html"><strong>RoboKiller alternative</strong><span>Why no iPhone app can answer a spam call for you, and what is left that works.</span></a>
+        <a href="/free-spam-call-blocker-iphone.html"><strong>Free spam call blocker</strong><span>See when ten free entries are enough and what Pro adds.</span></a>
+        <a href="/block-spam-texts-iphone.html"><strong>Stop spam texts</strong><span>Check unknown sender settings and learn when Pro can filter SMS and MMS.</span></a>
+        <a href="/truecaller-alternative-iphone.html"><strong>Truecaller alternative</strong><span>Compare caller ID with a personal list of repeat callers.</span></a>
+        <a href="/robokiller-alternative-iphone.html"><strong>RoboKiller alternative</strong><span>How on-device call matching works without forwarding your calls.</span></a>
         <a href="/block-number-ranges-iphone.html"><strong>Which calls get through?</strong><span>Try four fictional calls and see how one exception saves the bike shop’s callback.</span></a>
-        <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Wangiri callback fraud, the prefixes involved, and how to shut the whole range.</span></a>
+        <a href="/stop-one-ring-scam-calls-iphone.html"><strong>Stop one ring scams</strong><span>Why a missed call can be bait and how to block just the repeat number.</span></a>
         <a href="/call-blocker-no-contacts-upload.html"><strong>No contacts upload</strong><span>The iOS permission model behind a blocker that never reads your address book.</span></a>
       </div>
       </div>
@@ -417,7 +407,7 @@
       <div class="footcols">
         <div>
           <h2>Nixring</h2>
-          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">A spam call and junk text blocker for iPhone that keeps its list on the phone. Free to download, iOS 17.0 or later.</p>
+          <p style="color:var(--ink-3);font-size:.94rem;max-width:22rem">Block up to 10 numbers free with ads on iPhone. Pro adds ranges, exceptions and text filtering. iOS 17 or later.</p>
           <p><a data-aso-cta="footer" href="https://apps.apple.com/app/id6792562928?ct=footer&amp;mt=8&amp;pt=128877661">Download on the App Store</a></p>
         </div>
         <div>

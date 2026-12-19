@@ -1,6 +1,6 @@
 # Nixring: Spam Call Blocker
 
-> Nixring is a privacy-first iPhone app that blocks spam and scam phone calls using an on-device blocklist and Apple's Call Directory extension, and filters junk text messages into the Junk folder with a Message Filter extension. Matching runs on your iPhone without an account. Your contacts, calls and messages never leave your iPhone. Free to download, with an optional Nixring Pro subscription that adds junk-text filtering, an auto-updating blocklist, a whitelist, prefix rules, and unlimited blocked numbers.
+> Nixring lets you block repeat callers on iPhone without an account or access to Contacts. The free app supports up to 10 personal numbers with Google ads. Nixring Pro removes the ads and the ten-number limit, and adds fixed-length ranges, trusted exceptions, optional public list checks and filtering for eligible SMS and MMS.
 
 ## App
 - [Block a number range with exceptions](https://nixring.vercel.app/block-number-ranges-iphone.html): A four-call simulation compares a single blocked number, a prefix rule and a whitelist exception. [German guide](https://nixring.vercel.app/de/nummernbereich-sperren-iphone.html).
@@ -9,13 +9,13 @@
 - [FAQ](https://nixring.vercel.app/#faq): Free blocker, how call blocking works, text filtering, privacy, cost, and setup.
 
 ## How it works
-- Spam call blocking: Nixring registers a Call Directory extension so iOS rejects known spam and scam numbers before your phone rings. The starter list has 80 exact entries. The free version also covers ten individual numbers you add.
-- Junk text filtering (Nixring Pro): a Message Filter extension routes junk and scam texts from unknown senders into the Junk folder, quietly and without a notification.
-- Nixring Pro removes ads and the ten-number limit. It adds list updates, a whitelist, and rules with one to five trailing digits. The combined list has a 300,000-entry cutoff for expanding rules.
-- Setup: open Nixring once, then enable it under Settings, Apps, Phone, Call Blocking and Identification; enable under Settings, Messages for junk-text filtering.
+- Enter full numbers with country codes, enable call blocking in Nixring and turn on the extension in Call Blocking & Identification. Your iPhone checks the list locally.
+- Select Nixring separately in iPhone message settings to use Pro text filtering. The filter checks eligible SMS and MMS from unknown senders for suspicious wording and links on the device. It never checks iMessage. Legitimate messages can land in Junk, especially when filtering all links.
+- A Pro range covers a shared prefix and one to five trailing digits. Expansion stops at 300,000 distinct numbers in the combined list. A trusted exception excludes a number from Nixring’s rules. Broad ranges can affect legitimate callers.
+- The optional public file currently has no confirmed spam entries. Versions through 1.1.1 included 80 generated numbers. If you miss a call, disable Nixring in Call Blocking & Identification while checking your settings.
 
 ## Privacy
-- Matching runs locally. Optional app recommendations use aggregate view and open counts. The free version loads advertising from Google; Nixring Pro removes it.
-- Nixring never requests your contacts or receives a call log. The optional message filter processes eligible texts on the iPhone. Only filter counts and a timestamp are saved locally.
+- Matching runs locally. Optional app recommendations use aggregate view and open counts. The free version loads advertising from Google. Nixring Pro removes it.
+- Nixring never requests your contacts or receives call history or filtered-message totals. The message filter does not store or upload the sender or message body.
 - [Privacy Policy](https://nixring.vercel.app/privacy.html)
 - Contact: levin.schwab@gmx.de

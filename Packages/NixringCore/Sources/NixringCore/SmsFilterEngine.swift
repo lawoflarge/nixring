@@ -14,11 +14,17 @@ public enum SmsFilterEngine {
     public static func classify(sender: String, body: String, rules: SmsRules) -> SmsAction {
         guard rules.enabled else { return .allow }
         let lower = body.lowercased()
+        func matches(_ phrase: String) -> Bool {
+            let term = phrase.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            guard !term.isEmpty else { return false }
+            let escaped = NSRegularExpression.escapedPattern(for: term)
+            let start = term.first.map { $0.isLetter || $0.isNumber } == true ? "(?<![\\p{L}\\p{N}])" : ""
+            let end = term.last.map { $0.isLetter || $0.isNumber } == true ? "(?![\\p{L}\\p{N}])" : ""
+            return lower.range(of: start + escaped + end, options: .regularExpression) != nil
+        }
 
         // 1) Junk keywords (scam/smishing phrasing).
-        for kw in rules.keywords where !kw.isEmpty {
-            if lower.contains(kw.lowercased()) { return .junk }
-        }
+        if rules.keywords.contains(where: matches) { return .junk }
 
         // 2) Links — smishing usually rides on a URL.
         let hosts = extractHosts(from: body)
@@ -36,9 +42,7 @@ public enum SmsFilterEngine {
         }
 
         // 3) Promotions (soft filter, not scam).
-        for kw in rules.promoKeywords where !kw.isEmpty {
-            if lower.contains(kw.lowercased()) { return .promotion }
-        }
+        if rules.promoKeywords.contains(where: matches) { return .promotion }
         return .allow
     }
 

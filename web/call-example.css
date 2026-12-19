@@ -53,9 +53,9 @@
   border-radius: 100px;
 }
 .handset::after { margin: 1rem auto 0; width: 42%; background: #97aac3; height: 3px; }
-.handset span, .handset b, .handset svg { display: block; margin: 0 auto; }
+.handset span, .handset b, .handset img { display: block; margin: 0 auto; }
 .handset .mono { font-size: .93rem; color: var(--ink-2); }
-.handset svg { color: var(--signal); margin-block: .8rem 1rem; width: 78%; height: auto; }
+.handset img { margin-block: .8rem 1rem; width: 100%; height: auto; }
 .handset strong {
   color: #070f1d;
   background: var(--signal);
@@ -115,7 +115,7 @@
     transform: none;
   }
   .handset::before, .handset::after { display: none; }
-  .handset svg { grid-column: 1; grid-row: 1 / 4; width: 100%; margin: 0; }
+  .handset img { grid-column: 1; grid-row: 1 / 4; width: 100%; margin: 0; }
   .handset strong { justify-self: center; padding: .25rem .55rem; font-size: .82rem; margin-top: .45rem; }
   .handset b { font-size: .96rem; }
 }
