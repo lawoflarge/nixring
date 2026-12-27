@@ -128,10 +128,7 @@ struct SettingsView: View {
         Section {
             HStack(spacing: 12) {
                 Image(systemName: "checkmark.seal.fill").foregroundStyle(Palette.accent).font(.title3)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Nixring Pro active").foregroundStyle(Palette.textPrimary).fontWeight(.semibold)
-                    Text("Full protection unlocked. Thank you.").font(.footnote).foregroundStyle(Palette.textSecondary)
-                }
+                Text("Nixring Pro active").foregroundStyle(Palette.textPrimary).fontWeight(.semibold)
             }
         }
         .listRowBackground(Palette.surface)
@@ -147,7 +144,7 @@ struct SettingsView: View {
                         Text("Filter calls and texts on your iPhone.").font(.footnote).foregroundStyle(Palette.textSecondary)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Palette.textMuted)
+                    Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(Palette.textMuted)
                 }
             }
         }

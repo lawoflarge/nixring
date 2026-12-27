@@ -7,13 +7,283 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nixring can show advertising that fits you instead of advertising picked at random. Say no and nothing changes: the app blocks exactly the same calls either way."
+            "value": "If you allow tracking, our ad partners can use your activity across apps and websites to personalize ads. Declining tracking does not affect call blocking."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nixring kann dir Werbung zeigen, die zu deinen Interessen passt. Wenn du ablehnst, sperrt Nixring genau dieselben Anrufe."
+            "value": "Wenn du Tracking erlaubst, können unsere Werbepartner deine Aktivitäten in Apps und auf Websites nutzen, um Werbung zu personalisieren. Wenn du das Tracking ablehnst, ändert sich an der Anrufsperre nichts."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا سمحت بالتتبع، يمكن لشركائنا الإعلانيين استخدام نشاطك عبر التطبيقات والمواقع الإلكترونية لتخصيص الإعلانات. رفض التتبع لا يؤثر في حظر المكالمات."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ট্র্যাকিংয়ের অনুমতি দিলে আমাদের বিজ্ঞাপন সহযোগীরা বিভিন্ন অ্যাপ ও ওয়েবসাইটে আপনার কার্যকলাপ অনুযায়ী বিজ্ঞাপন দেখাতে পারবে। ট্র্যাকিংয়ের অনুমতি না দিলেও কল ব্লক করার সুবিধা একইভাবে কাজ করবে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si permets el seguiment, els nostres socis publicitaris poden utilitzar la teva activitat en diferents apps i llocs web per personalitzar els anuncis. Si rebutges el seguiment, el bloqueig de trucades funcionarà igual."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokud sledování povolíte, naši reklamní partneři můžou používat údaje o vaší aktivitě v různých aplikacích a na webech k přizpůsobení reklam. Odmítnutí sledování nemá vliv na blokování hovorů."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvis du tillader sporing, kan vores annoncepartnere bruge din aktivitet på tværs af apps og websteder til at tilpasse annoncer. Hvis du afviser sporing, virker opkaldsblokering på samme måde."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αν επιτρέψεις την ανίχνευση, οι διαφημιστικοί συνεργάτες μας μπορούν να χρησιμοποιούν τη δραστηριότητά σου σε εφαρμογές και ιστότοπους για να εξατομικεύουν τις διαφημίσεις. Αν αρνηθείς την ανίχνευση, ο αποκλεισμός κλήσεων θα λειτουργεί με τον ίδιο τρόπο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si permites el rastreo, nuestros socios publicitarios pueden usar tu actividad en apps y sitios web para personalizar los anuncios. Si rechazas el rastreo, el bloqueo de llamadas seguirá funcionando igual."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si permites el rastreo, nuestros socios publicitarios pueden usar tu actividad en distintas apps y sitios web para personalizar los anuncios. Si rechazas el rastreo, el bloqueo de llamadas seguirá funcionando igual."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jos sallit seurannan, mainoskumppanimme voivat käyttää toimintaasi eri apeissa ja verkkosivustoilla mainosten yksilöintiin. Seurannan kieltäminen ei vaikuta puhelujen estoon."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu autorises le suivi, nos partenaires publicitaires peuvent utiliser ton activité dans les apps et sur les sites Web pour personnaliser les annonces. Si tu refuses le suivi, le blocage des appels fonctionnera de la même façon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si tu autorises le suivi, nos partenaires publicitaires peuvent utiliser ton activité dans les apps et sur les sites web pour personnaliser les publicités. Si tu refuses le suivi, le blocage des appels fonctionnera de la même manière."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમે ટ્રૅક કરવાની પરવાનગી આપો તો અમારા જાહેરાત ભાગીદારો જુદી જુદી ઍપ અને વેબસાઇટ પરની તમારી પ્રવૃત્તિનો ઉપયોગ તમને અનુરૂપ જાહેરાતો બતાવવા માટે કરી શકે છે. ટ્રૅક કરવાની પરવાનગી ન આપો તો પણ કૉલ બ્લૉક કરવાની સુવિધા એ જ રીતે કામ કરશે."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אם יינתן אישור למעקב, שותפי הפרסום שלנו יוכלו להשתמש בפעילות שלך ביישומים ובאתרים שונים כדי להתאים לך מודעות. סירוב למעקב לא ישפיע על חסימת שיחות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अगर आप ट्रैकिंग की अनुमति देते हैं, तो हमारे विज्ञापन पार्टनर अलग-अलग ऐप्स और वेबसाइटों पर आपकी गतिविधि का इस्तेमाल विज्ञापनों को आपकी रुचि के मुताबिक़ ढालने के लिए कर सकते हैं। ट्रैकिंग की अनुमति न देने से कॉल ब्लॉक करने पर कोई असर नहीं पड़ता।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ako dopustiš praćenje, naši oglašivački partneri mogu upotrebljavati podatke o tvojoj aktivnosti u različitim aplikacijama i na web-stranicama za prilagodbu oglasa. Ako odbiješ praćenje, blokiranje poziva radit će jednako."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha engedélyezed a követést, hirdetési partnereink felhasználhatják a különböző appokban és webhelyeken végzett tevékenységedet a hirdetések személyre szabásához. A követés elutasítása nem befolyásolja a hívástiltást."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika Anda mengizinkan pelacakan, mitra iklan kami dapat menggunakan aktivitas Anda di berbagai app dan situs web untuk mempersonalisasi iklan. Menolak pelacakan tidak memengaruhi pemblokiran panggilan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se consenti il tracciamento, i nostri partner pubblicitari possono usare la tua attività su app e siti web per personalizzare gli annunci. Se rifiuti il tracciamento, il blocco delle chiamate continuerà a funzionare allo stesso modo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "トラッキングを許可すると、提携する広告会社が複数のアプリやWebサイトでの利用状況をもとに、広告をパーソナライズできるようになります。トラッキングを許可しなくても、着信拒否の動作は変わりません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನೀವು ಟ್ರ್ಯಾಕಿಂಗ್‌ಗೆ ಅನುಮತಿ ನೀಡಿದರೆ, ನಿಮಗೆ ತಕ್ಕ ಜಾಹೀರಾತುಗಳನ್ನು ತೋರಿಸಲು ನಮ್ಮ ಜಾಹೀರಾತು ಪಾಲುದಾರರು ವಿವಿಧ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿನ ನಿಮ್ಮ ಚಟುವಟಿಕೆಯನ್ನು ಬಳಸಬಹುದು. ಟ್ರ್ಯಾಕಿಂಗ್‌ಗೆ ಅನುಮತಿ ನೀಡದಿದ್ದರೂ ಕರೆ ಬ್ಲಾಕಿಂಗ್ ಅದೇ ರೀತಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "추적을 허용하면 광고 파트너가 여러 앱과 웹사이트에서의 활동을 맞춤형 광고에 사용할 수 있습니다. 추적을 허용하지 않아도 전화 차단 기능은 그대로 작동합니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ട്രാക്കിങ് അനുവദിച്ചാൽ, നിങ്ങൾക്ക് അനുയോജ്യമായ പരസ്യങ്ങൾ കാണിക്കാൻ ഞങ്ങളുടെ പരസ്യ പങ്കാളികൾക്ക് വിവിധ ആപ്പുകളിലും വെബ്സൈറ്റുകളിലുമുള്ള നിങ്ങളുടെ പ്രവർത്തനം ഉപയോഗിക്കാം. ട്രാക്കിങ് അനുവദിച്ചില്ലെങ്കിലും കോൾ ബ്ലോക്കിങ് അതേപടി പ്രവർത്തിക്കും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही ट्रॅकिंगला परवानगी दिल्यास, आमचे जाहिरात भागीदार तुमच्या आवडीनुसार जाहिराती दाखवण्यासाठी तुम्ही विविध ॲप्समध्ये आणि वेबसाइटवर काय करता याची माहिती वापरू शकतात. ट्रॅकिंगची परवानगी न दिल्याने कॉल ब्लॉक करण्यावर परिणाम होत नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jika anda membenarkan penjejakan, rakan pengiklanan kami boleh menggunakan aktiviti anda merentas app dan tapak web untuk memperibadikan iklan. Jika anda menolak penjejakan, sekatan panggilan tidak terjejas."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je tracking toestaat, kunnen onze advertentiepartners je activiteit in apps en op websites gebruiken om advertenties op jou af te stemmen. Als je tracking weigert, verandert er niets aan de oproepblokkering."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvis du tillater sporing, kan annonsepartnerne våre bruke aktiviteten din på tvers av apper og nettsteder til å tilpasse annonser. Hvis du sier nei til sporing, fungerer anropsblokkering som før."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣ ଟ୍ରାକିଂ ପାଇଁ ଅନୁମତି ଦେଲେ, ଆମ ବିଜ୍ଞାପନ ସହଯୋଗୀମାନେ ଆପଣଙ୍କ ପସନ୍ଦ ଅନୁସାରେ ବିଜ୍ଞାପନ ଦେଖାଇବା ପାଇଁ ବିଭିନ୍ନ ଆପ୍ ଓ ୱେବସାଇଟରେ ଆପଣଙ୍କ କାର୍ଯ୍ୟକଳାପର ତଥ୍ୟ ବ୍ୟବହାର କରିପାରିବେ। ଟ୍ରାକିଂ ପାଇଁ ଅନୁମତି ନ ଦେଲେ ମଧ୍ୟ କଲ୍ ବ୍ଲକିଂ ପୂର୍ବଭଳି କାମ କରିବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜੇ ਤੁਸੀਂ ਟ੍ਰੈਕਿੰਗ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਤਾਂ ਸਾਡੇ ਇਸ਼ਤਿਹਾਰ ਭਾਈਵਾਲ ਵੱਖ-ਵੱਖ ਐਪਾਂ ਤੇ ਵੈੱਬਸਾਈਟਾਂ ’ਤੇ ਤੁਹਾਡੀ ਸਰਗਰਮੀ ਨੂੰ ਤੁਹਾਡੀ ਪਸੰਦ ਮੁਤਾਬਕ ਇਸ਼ਤਿਹਾਰ ਦਿਖਾਉਣ ਲਈ ਵਰਤ ਸਕਦੇ ਹਨ। ਟ੍ਰੈਕਿੰਗ ਦੀ ਇਜਾਜ਼ਤ ਨਾ ਦੇਣ ਨਾਲ ਕਾਲਾਂ ਬਲੌਕ ਕਰਨ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli zezwolisz na śledzenie, nasi partnerzy reklamowi będą mogli wykorzystywać Twoją aktywność w różnych aplikacjach i witrynach do personalizacji reklam. Brak zgody na śledzenie nie wpływa na blokowanie połączeń."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você permitir o rastreamento, nossos parceiros de publicidade poderão usar sua atividade em apps e sites para personalizar os anúncios. Se você recusar o rastreamento, o bloqueio de ligações continuará funcionando da mesma forma."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se permitires o seguimento, os nossos parceiros de publicidade podem usar a tua atividade em apps e sites para personalizar os anúncios. Se recusares o seguimento, o bloqueio de chamadas continuará a funcionar da mesma forma."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dacă permiți urmărirea, partenerii noștri de publicitate pot folosi activitatea ta din aplicații și de pe site-uri pentru a personaliza reclamele. Dacă refuzi urmărirea, blocarea apelurilor va funcționa la fel."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если вы разрешите отслеживание, наши рекламные партнёры смогут использовать ваши действия в разных приложениях и на сайтах для персонализации рекламы. Отказ от отслеживания не влияет на блокировку звонков."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ak povolíte sledovanie, naši reklamní partneri môžu vašu aktivitu v rôznych apkách a na webových stránkach použiť na prispôsobenie reklám. Odmietnutie sledovania nemá vplyv na blokovanie hovorov."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Če dovoliš sledenje, lahko naši oglaševalski partnerji tvojo dejavnost v aplikacijah in na spletnih mestih uporabijo za prilagajanje oglasov. Če sledenje zavrneš, bo blokiranje klicev delovalo enako."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om du tillåter spårning kan våra annonspartner använda uppgifter om din aktivitet i olika appar och på webbplatser för att anpassa annonser till dig. Om du nekar spårning fungerar samtalsblockeringen som vanligt."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கண்காணிப்பை அனுமதித்தால், எங்கள் விளம்பரக் கூட்டாளர்கள் பல்வேறு செயலிகளிலும் இணையதளங்களிலும் உங்கள் செயல்பாட்டைப் பயன்படுத்தி உங்களுக்கு ஏற்ற விளம்பரங்களைக் காட்டலாம். கண்காணிப்புக்கு அனுமதி அளிக்காவிட்டாலும் அழைப்புத் தடை அதேபோல் செயல்படும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు ట్రాకింగ్‌కు అనుమతిస్తే, మా ప్రకటన భాగస్వాములు వివిధ యాప్‌లు, వెబ్‌సైట్లలో మీ కార్యకలాపాలను ఉపయోగించి ప్రకటనలను మీ ఆసక్తులకు అనుగుణంగా మార్చవచ్చు. ట్రాకింగ్‌కు అనుమతి ఇవ్వకపోయినా కాల్ బ్లాకింగ్‌ యథావిధిగా పనిచేస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากคุณอนุญาตให้ติดตาม พันธมิตรโฆษณาของเราสามารถใช้กิจกรรมของคุณในแอปและเว็บไซต์ต่าง ๆ เพื่อปรับโฆษณาให้เหมาะกับคุณได้ การปฏิเสธการติดตามจะไม่มีผลต่อการบล็อกสายเรียกเข้า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takibe izin verirseniz reklam iş ortaklarımız, reklamları kişiselleştirmek için uygulamalardaki ve web sitelerindeki etkinliklerinizi kullanabilir. Takibi reddetmek arama engellemeyi etkilemez."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Якщо ви дозволите відстеження, наші рекламні партнери зможуть використовувати ваші дії в різних програмах і на сайтах для персоналізації реклами. Відмова від відстеження не впливає на блокування викликів."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اگر آپ ٹریکنگ کی اجازت دیں تو ہمارے اشتہاری شراکت دار مختلف ایپس اور ویب سائٹس پر آپ کی سرگرمی استعمال کر کے آپ کی پسند کے مطابق اشتہارات دکھا سکتے ہیں۔ ٹریکنگ کی اجازت نہ دینے سے کالیں بلاک کرنے پر کوئی اثر نہیں پڑتا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu bạn cho phép theo dõi, các đối tác quảng cáo của chúng tôi có thể dùng hoạt động của bạn trên các ứng dụng và trang web để cá nhân hóa quảng cáo. Việc từ chối theo dõi không ảnh hưởng đến tính năng chặn cuộc gọi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果你允许跟踪，我们的广告合作伙伴可以利用你在不同 App 和网站上的活动来提供个性化广告。拒绝跟踪不会影响来电拦截。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果你允許追蹤，我們的廣告合作夥伴可以使用你在不同 App 和網站上的活動來提供個人化廣告。拒絕追蹤不會影響來電封鎖功能。"
           }
         }
       }

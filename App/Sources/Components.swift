@@ -112,7 +112,7 @@ struct ProUpsellRow: View {
                     Text(subtitle).font(.footnote).foregroundStyle(Palette.textSecondary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Palette.textMuted)
+                Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(Palette.textMuted)
             }
         }
     }

@@ -30,12 +30,11 @@ final class SubscriptionManager {
             guard let trial, let offer = product.subscription?.introductoryOffer else { return self.trial }
             // freeTrial has already checked these factors for overflow.
             let quantity = offer.period.value * offer.periodCount
-            let amount = String(quantity)
             switch offer.period.unit {
-            case .day: return quantity == 1 ? String(localized: "1 day") : String(localized: "\(amount) days")
-            case .week: return quantity == 1 ? String(localized: "1 week") : String(localized: "\(amount) weeks")
-            case .month: return quantity == 1 ? String(localized: "1 month") : String(localized: "\(amount) months")
-            case .year: return quantity == 1 ? String(localized: "1 year") : String(localized: "\(amount) years")
+            case .day: return String(localized: "\(quantity) days")
+            case .week: return String(localized: "\(quantity) weeks")
+            case .month: return String(localized: "\(quantity) months")
+            case .year: return String(localized: "\(quantity) years")
             @unknown default: return trial
             }
         }

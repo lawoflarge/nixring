@@ -93,7 +93,7 @@ struct HomeView: View {
                             .font(.footnote).foregroundStyle(Palette.textSecondary)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Palette.textMuted)
+                    Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(Palette.textMuted)
                 }
                 .padding(14)
                 .background(Palette.amber.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -125,7 +125,7 @@ struct HomeView: View {
                     HStack {
                         Label("Protection status", systemImage: "waveform.path.ecg")
                         Spacer()
-                        Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Palette.textMuted)
+                        Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(Palette.textMuted)
                     }
                 }
             }

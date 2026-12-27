@@ -51,6 +51,7 @@ private struct NumbersList: View {
                 HStack {
                     TextField("Add a number to block", text: $input)
                         .keyboardType(.phonePad)
+                        .environment(\.layoutDirection, .leftToRight)
                         .focused($isTyping)
                         .foregroundStyle(Palette.textPrimary)
                     Button("Add") { add() }
@@ -74,6 +75,7 @@ private struct NumbersList: View {
                     ForEach(Array(model.data.customBlocklist.enumerated()), id: \.element.id) { index, entry in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(entry.e164).foregroundStyle(Palette.textPrimary)
+                                .environment(\.layoutDirection, .leftToRight)
                             if model.data.whitelist.contains(where: { $0.e164 == entry.e164 }) {
                                 Text("Trusted exception").font(.caption).foregroundStyle(Palette.success)
                             } else if !model.data.settings.hasPro() && index >= Entitlement.freeCustomNumberLimit {
@@ -136,6 +138,7 @@ private struct WhitelistList: View {
                         HStack {
                             TextField("Add a trusted number", text: $input)
                                 .keyboardType(.phonePad).foregroundStyle(Palette.textPrimary)
+                                .environment(\.layoutDirection, .leftToRight)
                             Button("Add") { add() }
                                 .disabled(input.isEmpty)
                                 .foregroundStyle(input.isEmpty ? Palette.textMuted : Palette.accent)
@@ -159,6 +162,7 @@ private struct WhitelistList: View {
                     } else {
                         ForEach(model.data.whitelist) { entry in
                             Text(entry.e164).foregroundStyle(Palette.textPrimary)
+                                .environment(\.layoutDirection, .leftToRight)
                                 .listRowBackground(Palette.surface)
                         }
                         .onDelete { model.removeWhitelist($0) }
@@ -201,6 +205,7 @@ private struct RulesList: View {
                     Section("Add a prefix rule") {
                         TextField("Prefix, e.g. +1 202 555 014", text: $prefix)
                             .keyboardType(.phonePad).foregroundStyle(Palette.textPrimary)
+                            .environment(\.layoutDirection, .leftToRight)
                             .listRowBackground(Palette.surface)
                         Stepper("Trailing digits: \(suffix)  (\(rangeSize) numbers)", value: $suffix, in: 1...5)
                             .foregroundStyle(Palette.textPrimary)
@@ -233,7 +238,13 @@ private struct RulesList: View {
                     } else {
                         ForEach(model.data.callRules) { rule in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(rule.label ?? "+\(rule.prefix)").foregroundStyle(Palette.textPrimary)
+                                if let label = rule.label {
+                                    Text(label).foregroundStyle(Palette.textPrimary)
+                                } else {
+                                    Text(verbatim: "+" + rule.prefix)
+                                        .foregroundStyle(Palette.textPrimary)
+                                        .environment(\.layoutDirection, .leftToRight)
+                                }
                                 Text("Range +\(rule.prefix) and \(rule.suffixDigits) more digits")
                                     .font(.caption).foregroundStyle(Palette.textSecondary)
                             }

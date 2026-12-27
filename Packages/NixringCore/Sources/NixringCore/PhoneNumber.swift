@@ -7,7 +7,16 @@ public enum PhoneNumber {
 
     /// New entries must include the country code. Never guess one from a local number.
     public static func international(_ raw: String, suffixDigits: Int = 0) -> String? {
-        let input = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Phone keyboards can enter local decimal digits. Normalize before checking
+        // the 00 prefix and (0) trunk marker. Reject fractions and decorated digits.
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let input = String(trimmed.map { character -> Character in
+            if character == "＋" { return "+" }
+            guard !character.isASCII, character.unicodeScalars.count == 1,
+                  character.unicodeScalars.first?.properties.generalCategory == .decimalNumber,
+                  let digit = character.wholeNumberValue else { return character }
+            return Character(String(digit))
+        })
         let rest: Substring
         if input.hasPrefix("+") { rest = input.dropFirst() }
         else if input.hasPrefix("00") { rest = input.dropFirst(2) }
