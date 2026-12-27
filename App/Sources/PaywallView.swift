@@ -80,12 +80,12 @@ struct PaywallView: View {
 
     private var featureList: some View {
         VStack(alignment: .leading, spacing: 12) {
-            feature("infinity", "Unlimited blocked numbers")
+            feature("person.badge.plus", "Block more than ten personal numbers")
             feature("message.badge.filled.fill", "Junk & scam text filtering")
             feature("slider.horizontal.3", "Block fixed-length ranges")
             feature("checkmark.seal.fill", "Whitelist real callers")
             feature("rectangle.slash", "Remove Google ads")
-            Text("Free includes ten personal numbers and Google ads. SMS and MMS filtering works for unknown senders after setup in iOS. The optional public list currently has no confirmed numbers.")
+            Text("Free includes ten personal numbers and Google ads. With Pro, set up filtering in iOS for SMS and MMS from unknown senders. The optional public list currently has no confirmed numbers.")
                 .font(.footnote).foregroundStyle(Palette.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 2)

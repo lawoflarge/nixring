@@ -27,7 +27,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Nixring can show advertising that fits you instead of advertising picked at random. Say no and nothing changes: the app blocks exactly the same calls either way.</string>
+	<string>If you allow tracking, our ad partners can use your activity across apps and websites to personalize ads. Declining tracking does not affect call blocking.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

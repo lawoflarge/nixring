@@ -22,6 +22,7 @@ struct CheckNumberView: View {
                             Text("Check a number against your rules without adding it to your list.")
                                 .foregroundStyle(Palette.textSecondary)
                             TextField("+1 202 555 0142", text: $input)
+                                .environment(\.layoutDirection, .leftToRight)
                                 .keyboardType(.phonePad).focused($focused)
                                 .textContentType(.telephoneNumber)
                                 .font(.title3.monospacedDigit())
@@ -102,6 +103,7 @@ struct CheckNumberView: View {
                     Text("None of your current Nixring blocks match this number.")
                 }
                 Text(number).font(.headline.monospacedDigit())
+                    .environment(\.layoutDirection, .leftToRight)
                 Text(model.callProtectionActive
                      ? String(localized: "This checks Nixring rules only. Other iPhone settings can still silence calls.")
                      : String(localized: "Preview only. Check Protection status before relying on these rules."))
