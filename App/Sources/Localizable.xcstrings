@@ -43930,67 +43930,67 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "قائمة السماح"
+            "value": "المسموح"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "অনুমোদিত তালিকা"
+            "value": "অনুমোদিত"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Llista de permesos"
+            "value": "Permesos"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seznam povolených"
+            "value": "Povolená"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tilladte numre"
+            "value": "Tilladte"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Λίστα επιτρεπόμενων"
+            "value": "Εξαιρέσεις"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lista de permitidos"
+            "value": "Permitidos"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lista de permitidos"
+            "value": "Permitidos"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sallitut numerot"
+            "value": "Sallitut"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Liste d’autorisations"
+            "value": "Autorisés"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Liste d’autorisations"
+            "value": "Autorisés"
           }
         },
         "gu": {
@@ -44002,7 +44002,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "רשימת המורשים"
+            "value": "מורשים"
           }
         },
         "hi": {
@@ -44014,13 +44014,13 @@
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Popis dopuštenih"
+            "value": "Dopušteni"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Engedélyezett számok"
+            "value": "Kivételek"
           }
         },
         "id": {
@@ -44032,7 +44032,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elenco dei consentiti"
+            "value": "Consentiti"
           }
         },
         "ja": {
@@ -44056,133 +44056,133 @@
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "അനുവദിച്ചവരുടെ പട്ടിക"
+            "value": "അനുവദിച്ചവ"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "परवानगी यादी"
+            "value": "अपवाद"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Senarai Dibenarkan"
+            "value": "Dibenarkan"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toegestane nummers"
+            "value": "Toegestaan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tillatte numre"
+            "value": "Tillatte"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଅନୁମତି ତାଲିକା"
+            "value": "ଅନୁମୋଦିତ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਸੂਚੀ"
+            "value": "ਮਨਜ਼ੂਰ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lista dozwolonych"
+            "value": "Dozwolone"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lista de permissões"
+            "value": "Permitidos"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lista de permissões"
+            "value": "Permitidos"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Numere permise"
+            "value": "Permise"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Список разрешённых"
+            "value": "Исключения"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zoznam povolených"
+            "value": "Povolené"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seznam dovoljenih"
+            "value": "Dovoljene"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tillåtna nummer"
+            "value": "Tillåtna"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "அனுமதிப் பட்டியல்"
+            "value": "விலக்குகள்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "అనుమతి జాబితా"
+            "value": "నమ్మినవి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "รายการอนุญาต"
+            "value": "ข้อยกเว้น"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İzin Verilenler"
+            "value": "İstisnalar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Список дозволених"
+            "value": "Дозволені"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "اجازت کی فہرست"
+            "value": "اجازت یافتہ"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Danh sách cho phép"
+            "value": "Được phép"
           }
         },
         "zh-Hans": {
