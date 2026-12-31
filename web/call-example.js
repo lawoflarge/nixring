@@ -1,6 +1,7 @@
 // These are fictional endings. The hidden prefix is identical for all four calls.
 export function blocksCall(ending, mode) {
   if (mode === "one") return ending === "0143";
+  if (mode === "pair") return ending === "0143" || ending === "0144";
   if (mode === "except" && ending === "0142") return false;
   return /^014[0-9]$/.test(ending);
 }
